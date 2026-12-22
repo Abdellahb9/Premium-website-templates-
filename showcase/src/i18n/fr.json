@@ -1,0 +1,28 @@
+{
+  "languageName": "Français", "languageShort": "FR", "skip": "Aller au contenu", "languages": "Langues",
+  "meta": { "title": "cinq sites web prêts à votre nom", "description": "Restaurant, clinique, librairie, pièces auto, matériel de chantier : cinq sites complets à essayer, en français, en arabe et en anglais." },
+  "title": "Cinq métiers, cinq sites.",
+  "lead": "Trouvez le vôtre et essayez-le comme le ferait un client. Ensuite, nous le mettons à votre nom.",
+  "slices": "Choisir un métier",
+  "whatsapp": "Écrire sur WhatsApp",
+  "open": "Ouvrir la démo", "openHint": "nouvel onglet",
+  "ask": "Demander ce site sur WhatsApp",
+  "askMessage": "Bonjour, votre site de démonstration « {site} » ({sector}) m’intéresse. J’aimerais en parler pour mon entreprise.",
+  "helloMessage": "Bonjour, j’ai vu vos sites de démonstration. J’aimerais parler d’un site pour mon entreprise.",
+  "altDesktop": "Page d’accueil de {site} sur ordinateur", "altPhone": "Page d’accueil de {site} sur téléphone",
+  "caption": "Sur ordinateur en {desktop}, sur téléphone en {phone}.",
+  "in": { "fr": "français", "ar": "arabe", "en": "anglais" },
+  "offer": {
+    "title": "Le même site, à votre nom.",
+    "text": "Nous remplaçons le nom, le logo, les couleurs, les photos, les textes, les produits et les horaires. Ce qui fait marcher le site reste en place.",
+    "items": [
+      ["Trois langues", "Français, arabe et anglais. En arabe, toute la page se lit de droite à gauche."],
+      ["WhatsApp d’abord", "Réservations, commandes et devis s’ouvrent dans WhatsApp, le message déjà écrit. Le client n’a plus qu’à l’envoyer."],
+      ["Pensé pour le téléphone", "Chaque page a été vérifiée du petit écran de téléphone au grand écran de bureau."],
+      ["Rapide", "Sur les pages testées des cinq démos, Google Lighthouse donne entre 93 et 100 sur 100 en performance mobile."]
+    ]
+  },
+  "contact": { "title": "Votre métier n’est pas dans la liste ?", "text": "Dites-nous ce que vous faites et ce que vos clients vous demandent le plus souvent.", "phone": "Téléphone", "email": "E-mail", "missing": "à compléter" },
+  "demoNote": "Les cinq entreprises présentées sont inventées pour la démonstration.",
+  "notFound": { "title": "Cette page n’existe pas.", "link": "Voir les cinq sites" }
+}

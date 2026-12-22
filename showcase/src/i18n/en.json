@@ -1,0 +1,28 @@
+{
+  "languageName": "English", "languageShort": "EN", "skip": "Skip to content", "languages": "Languages",
+  "meta": { "title": "five websites ready for your name", "description": "Restaurant, clinic, bookshop, auto parts, construction equipment: five complete websites to try, in French, Arabic and English." },
+  "title": "Five trades, five websites.",
+  "lead": "Find yours and try it the way a customer would. Then we put your name on it.",
+  "slices": "Choose a trade",
+  "whatsapp": "Write on WhatsApp",
+  "open": "Open the demo", "openHint": "new tab",
+  "ask": "Ask for this site on WhatsApp",
+  "askMessage": "Hello, I am interested in your demo website “{site}” ({sector}). I would like to talk about one for my business.",
+  "helloMessage": "Hello, I have seen your demo websites. I would like to talk about a website for my business.",
+  "altDesktop": "Home page of {site} on a computer", "altPhone": "Home page of {site} on a phone",
+  "caption": "On a computer in {desktop}, on a phone in {phone}.",
+  "in": { "fr": "French", "ar": "Arabic", "en": "English" },
+  "offer": {
+    "title": "The same site, in your name.",
+    "text": "We replace the name, logo, colours, photos, texts, products and opening hours. What makes the site work stays in place.",
+    "items": [
+      ["Three languages", "French, Arabic and English. In Arabic, the whole page reads from right to left."],
+      ["WhatsApp first", "Bookings, orders and quote requests open in WhatsApp with the message already written. The customer only has to send it."],
+      ["Made for phones", "Every page was checked from a small phone screen to a large desktop one."],
+      ["Fast", "On the pages tested across the five demos, Google Lighthouse gives 93 to 100 out of 100 for mobile performance."]
+    ]
+  },
+  "contact": { "title": "Is your trade not on the list?", "text": "Tell us what you do and what your customers ask you most often.", "phone": "Phone", "email": "Email", "missing": "to be added" },
+  "demoNote": "The five businesses shown here are invented for the demonstration.",
+  "notFound": { "title": "This page does not exist.", "link": "See the five websites" }
+}

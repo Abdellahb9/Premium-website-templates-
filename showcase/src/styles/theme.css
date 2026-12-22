@@ -1,0 +1,44 @@
+/*
+ * THE LOOK OF THE SHOWCASE LIVES HERE: colours, fonts, spacing, and the colours of each site shown.
+ */
+@font-face { font-family: 'Madefor'; src: url('../assets/fonts/wix-madefor-display.woff2') format('woff2-variations'); font-weight: 400 800; font-display: swap; }
+@font-face { font-family: 'Vazirmatn'; src: url('../assets/fonts/vazirmatn-arabic.woff2') format('woff2-variations'); font-weight: 400 800; font-display: swap; unicode-range: U+0600-06FF, U+200C-200F; }
+@font-face { font-family: 'Madefor Fallback'; src: local('Arial'); size-adjust: 103%; }
+
+/* The lettering of each site. These files hold ONLY the letters of its name: replace them if the name changes (see README). */
+@font-face { font-family: 'name-restaurant'; src: url('../assets/fonts/name-restaurant.woff2') format('woff2'); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: 'name-restaurant'; src: url('../assets/fonts/name-restaurant-ar.woff2') format('woff2'); font-weight: 400 900; font-display: swap; unicode-range: U+0600-06FF; }
+@font-face { font-family: 'name-clinic'; src: url('../assets/fonts/name-clinic.woff2') format('woff2'); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: 'name-clinic'; src: url('../assets/fonts/name-clinic-ar.woff2') format('woff2'); font-weight: 400 900; font-display: swap; unicode-range: U+0600-06FF; }
+@font-face { font-family: 'name-bookshop'; src: url('../assets/fonts/name-bookshop.woff2') format('woff2'); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: 'name-bookshop'; src: url('../assets/fonts/name-bookshop-ar.woff2') format('woff2'); font-weight: 400 900; font-display: swap; unicode-range: U+0600-06FF; }
+@font-face { font-family: 'name-auto-parts'; src: url('../assets/fonts/name-auto-parts.woff2') format('woff2'); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: 'name-auto-parts'; src: url('../assets/fonts/name-auto-parts-ar.woff2') format('woff2'); font-weight: 400 900; font-display: swap; unicode-range: U+0600-06FF; }
+@font-face { font-family: 'name-construction-equipment'; src: url('../assets/fonts/name-construction-equipment.woff2') format('woff2'); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: 'name-construction-equipment'; src: url('../assets/fonts/name-construction-equipment-ar.woff2') format('woff2'); font-weight: 400 900; font-display: swap; unicode-range: U+0600-06FF; }
+
+@theme {
+  --color-*: initial;
+  --color-studio: #e4e4e4;   /* page ground */
+  --color-paper: #ffffff;
+  --color-ink: #000000;
+  --color-quiet: #4a4a4a;    /* secondary text */
+
+  --font-text: 'Madefor', 'Vazirmatn', 'Madefor Fallback', sans-serif;
+
+  --radius-control: 0.25rem;
+  --spacing-gutter: clamp(1.25rem, 4vw, 4.5rem);
+  --spacing-row: clamp(3.5rem, 8vw, 7.5rem);   /* space above and below each site */
+
+  --text-hero: clamp(2.35rem, 5.4vw, 5.4rem);
+  --text-title: clamp(1.9rem, 3.6vw, 3.4rem);
+  --text-name: clamp(3rem, 5.6vw, 5.8rem);
+  --text-lead: clamp(1.1rem, 1.45vw, 1.4rem);
+}
+
+/* One block per site. ground/ink: the row. action/on-action: the main button. scale: size of the name in its lettering. */
+[data-site='restaurant'] { --ground: #23281b; --on-ground: #f1f2ee; --action: #f2c230; --on-action: #23281b; --name-font: 'name-restaurant'; --scale: 1; --scale-ar: 1.1; }
+[data-site='clinic'] { --ground: #e4eff0; --on-ground: #0a3540; --action: #0f4c5c; --on-action: #ffffff; --name-font: 'name-clinic'; --scale: 0.94; --scale-ar: 1; }
+[data-site='bookshop'] { --ground: #1f1a5c; --on-ground: #ffffff; --action: #ffcf33; --on-action: #1f1a5c; --name-font: 'name-bookshop'; --scale: 1.08; --scale-ar: 1.3; }
+[data-site='auto-parts'] { --ground: #12d978; --on-ground: #262c31; --action: #262c31; --on-action: #ffffff; --name-font: 'name-auto-parts'; --scale: 1.75; --scale-ar: 1.35; }
+[data-site='construction-equipment'] { --ground: #d8330f; --on-ground: #ffffff; --action: #1a1a1a; --on-action: #ffffff; --name-font: 'name-construction-equipment'; --scale: 0.84; --scale-ar: 0.95; }

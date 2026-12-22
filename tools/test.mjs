@@ -1,8 +1,8 @@
 // Usage: node test.mjs <site> [static|flows|axe] [1/3]   Checks the built site in a real browser. Large sites: run static and axe in parts, one after another.
 import { chromium } from 'playwright'; import { AxeBuilder } from '@axe-core/playwright'; import fs from 'node:fs/promises'; import path from 'node:path'; import { serve } from './serve.mjs';
-const [site, only, part = '1/1'] = process.argv.slice(2), dist = path.resolve(`../${site}/dist`), s = await serve(dist), browser = await chromium.launch({ channel: 'chrome' });
+const [site, only, part = '1/1'] = process.argv.slice(2), dist = path.resolve(site === 'showcase' ? '../collection' : `../${site}/dist`) /* the showcase is tested with its demos: run collection.mjs first */, s = await serve(dist), browser = await chromium.launch({ channel: 'chrome' });
 let failed = 0, checked = 0; const ok = (c, m, extra = '') => { if (!c) failed++; if (!c || process.env.VERBOSE) console.log(c ? 'ok  ' : 'FAIL', m, c ? '' : extra); };
-const routes = (await fs.readdir(dist, { recursive: true })).filter((f) => f.endsWith('index.html')).map((f) => '/' + f.replaceAll('\\', '/').replace(/index\.html$/, ''));
+const routes = (await fs.readdir(dist, { recursive: true })).filter((f) => f.endsWith('index.html')).map((f) => '/' + f.replaceAll('\\', '/').replace(/index\.html$/, '')).filter((r) => site !== 'showcase' || !/^\/(restaurant|clinic|bookshop|auto-parts|construction-equipment)\//.test(r));
 const pool = async (items, n, fn) => { const q = [...items]; await Promise.all(Array.from({ length: n }, async () => { for (let i; (i = q.shift()) !== undefined; ) await fn(i); })); };
 const watch = (page, name) => { page.on('console', (m) => { if (['error', 'warning'].includes(m.type())) ok(false, `console ${name}`, m.text()); }); page.on('pageerror', (e) => ok(false, `script ${name}`, e.message)); };
 const now = '2026-12-22T13:30:00Z'; // a Tuesday

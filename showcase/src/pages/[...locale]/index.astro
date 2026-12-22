@@ -1,0 +1,79 @@
+---
+import { Image } from 'astro:assets';
+import AgencyName from '../../components/AgencyName.astro';
+import ContactLinks from '../../components/ContactLinks.astro';
+import SiteRow from '../../components/SiteRow.astro';
+import { site, type Locale } from '../../config/site';
+import Base from '../../layouts/Base.astro';
+import { getList } from '../../lib/content';
+import { pick, useTexts } from '../../lib/i18n';
+import { whatsappLink } from '../../lib/message';
+import { home, localePaths } from '../../lib/routes';
+import { screen } from '../../lib/screens';
+
+export const getStaticPaths = localePaths;
+const { locale } = Astro.props as { locale: Locale };
+const t = useTexts(locale), sites = await getList('sites'), hello = whatsappLink(t.helloMessage, site.contact.whatsapp);
+---
+<Base locale={locale}>
+    <header class="wrap flex min-h-19 flex-wrap items-center justify-between gap-x-8 gap-y-1 py-3">
+      <a href={home(locale)} class="inline-flex min-h-11 items-center text-[1.1rem] font-bold"><AgencyName locale={locale} /></a>
+      <div class="flex items-center gap-x-6">
+        {site.locales.length > 1 && (
+          <nav aria-label={t.languages}><ul class="flex">
+            {site.locales.filter((l) => l !== locale).map((l) => <li><a href={home(l)} lang={l} hreflang={l} class="inline-flex min-h-11 min-w-11 items-center justify-center font-semibold underline-offset-[0.3em] hover:underline"><span class="sm:hidden">{useTexts(l).languageShort}</span><span class="max-sm:sr-only sm:px-2"> {useTexts(l).languageName}</span></a></li>)}
+          </ul></nav>
+        )}
+        <a class="btn max-lg:hidden" href={hello} target="_blank" rel="noopener">{t.whatsapp}</a>
+      </div>
+    </header>
+
+  <main id="main" tabindex="-1" class="outline-none">
+    <div class="flex min-h-[calc(100svh-4.75rem)] flex-col lg:max-h-[63rem]">
+    <div class="wrap grid items-end gap-x-16 gap-y-4 pt-5 pb-8 lg:grid-cols-[auto_minmax(18rem,30rem)] lg:justify-between lg:pt-9 lg:pb-11">
+      <h1 class="text-hero">{t.title}</h1>
+      <p class="text-lead">{t.lead}</p>
+    </div>
+    <nav aria-label={t.slices} class="flex flex-1">
+      <ul class="slices flex-1">
+        {sites.map(({ id, data }) => (
+          <li data-site={id} style={`--x:${data.slice.x}%;--y:${data.slice.y}%`}>
+            <a href={`#${id}`}>
+              <span class="view"><Image src={screen(id, 'desktop', locale)} alt="" widths={[480, 800, 1200, 1800]} sizes="(min-width: 56rem) 60rem, 100vw" format="webp" quality={76} loading="eager" class="absolute inset-0" /></span>
+              <span class="label">{pick(data.sector, locale)}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    </div>
+
+    {sites.map((entry) => <SiteRow entry={entry} locale={locale} />)}
+
+    <section class="wrap grid gap-x-16 gap-y-10 py-row lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+      <div>
+        <h2 class="text-title">{t.offer.title}</h2>
+        <p class="mt-5 max-w-[34rem] text-lead">{t.offer.text}</p>
+      </div>
+      <dl class="grid gap-7">
+        {t.offer.items.map(([term, detail]) => <div class="grid gap-x-8 gap-y-1 sm:grid-cols-[13rem_minmax(0,1fr)]"><dt class="text-[1.08rem] font-bold">{term}</dt><dd class="text-[1.08rem]">{detail}</dd></div>)}
+      </dl>
+    </section>
+
+    <section class="bg-paper">
+      <div class="wrap grid gap-x-16 gap-y-8 py-row lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+        <h2 class="text-title">{t.contact.title}</h2>
+        <div>
+          <p class="max-w-[34rem] text-lead">{t.contact.text}</p>
+          <p class="mt-7 mb-5"><a class="btn" href={hello} target="_blank" rel="noopener">{t.whatsapp}</a></p>
+          <ContactLinks locale={locale} />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap flex flex-wrap items-center justify-between gap-x-10 gap-y-2 py-7">
+    <p class="font-bold"><AgencyName locale={locale} /></p>
+    <p class="text-quiet">{t.demoNote}</p>
+  </footer>
+</Base>

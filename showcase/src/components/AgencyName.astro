@@ -1,0 +1,10 @@
+---
+import { Image } from 'astro:assets';
+import { site, type Locale } from '../config/site';
+import { pick } from '../lib/i18n';
+const { locale } = Astro.props as { locale: Locale };
+const logos = import.meta.glob<{ default: ImageMetadata }>('../assets/*.{svg,png,webp}', { eager: true });
+const logo = site.logo ? logos[`../assets/${site.logo}`]?.default : undefined;
+if (site.logo && !logo) throw new Error(`Logo not found: src/assets/${site.logo}`);
+---
+{logo ? <Image src={logo} alt={pick(site.name, locale)} class="h-9 w-auto" loading="eager" /> : pick(site.name, locale)}

@@ -1,0 +1,15 @@
+---
+import { site, type Locale } from '../config/site';
+import { useTexts } from '../lib/i18n';
+const { locale } = Astro.props as { locale: Locale };
+const t = useTexts(locale).contact;
+const { phone, email, website } = site.contact;
+const colon = locale === 'fr' ? ' : ' : ': ';
+const social = Object.entries(site.social).filter(([, url]) => url);
+---
+<ul class="grid justify-items-start">
+  <li class="flex min-h-11 items-center">{phone ? <a class="link" href={`tel:${phone.replace(/[^\d+]/g, '')}`}><bdi dir="ltr">{phone}</bdi></a> : <span>{t.phone}{colon}{t.missing}</span>}</li>
+  <li class="flex min-h-11 items-center">{email ? <a class="link break-all" href={`mailto:${email}`}>{email}</a> : <span>{t.email}{colon}{t.missing}</span>}</li>
+  {website && <li class="flex min-h-11 items-center"><a class="link" href={website}><bdi dir="ltr">{new URL(website).hostname}</bdi></a></li>}
+  {social.map(([network, url]) => <li class="flex min-h-11 items-center"><a class="link capitalize" href={url} rel="noopener">{network}</a></li>)}
+</ul>

@@ -8,8 +8,8 @@
 | 3a. Clinic (`clinic/`) | Done. No changes requested |
 | 3b. Bookshop (`bookshop/`) | Done. No changes requested |
 | 3c. Auto parts (`auto-parts/`) | Done. No changes requested |
-| 3d. Construction (`construction-equipment/`) | Built and tested, **waiting for feedback** |
-| 4. Showcase | Not started. Needs agency name, WhatsApp, email, website |
+| 3d. Construction (`construction-equipment/`) | Done. No changes requested |
+| 4. Showcase | Built and tested with placeholder agency details, **waiting for feedback** and for the real name, WhatsApp, phone, email, website |
 
 ## Decisions
 - Stack: Astro 7.5, Tailwind 4.3, TypeScript 6.0 (`@astrojs/check` does not accept TypeScript 7 yet). Preact and MiniSearch only where planned. Restaurant and clinic use neither; the bookshop and auto parts use MiniSearch only (Preact was planned for auto parts but plain TypeScript was enough). Construction also uses plain TypeScript only (Preact was planned).
@@ -26,6 +26,8 @@
 - Morocco returned to GMT permanently on 20 September 2026: use `timeZone: 'UTC'`.
 - Demos ship with `noindex: true`. Lighthouse SEO is measured with it off.
 
+- Showcase: no JavaScript. Its links point to `/restaurant/` and so on, so it is tested and shown together with the demos: `node tools/collection.mjs --serve` builds all six into `collection/` (git-ignored) from temporary copies, without changing the sites. Screenshots come from `tools/captures.mjs`.
+
 ## Design direction for the showcase
 - **Showcase**: neutral; each row takes the palette of the site it presents.
 - Check each name for an existing business first. Never reuse the layout of a finished site (restaurant: magazine, clinic: side rail, bookshop: notebook margin and index tabs, auto parts: search header, pinned vehicle strip, dense rows, construction: concrete wall, scale line-up, black bar cut into cells, flat slabs).
@@ -33,6 +35,7 @@
 ## How to check a site
 From `tools/` (after `npm install`, uses the installed Chrome): build the site, then
 `node test.mjs <site> static`, `... axe`, `... flows` (static and flows can run together; run axe by itself, and both in parts on a large site: `axe 1/6` ... `6/6`, `static 1/2`, `2/2`), `node shots.mjs <site> home carte ar`, and `node lighthouse.mjs ../<site>/dist home carte` (alone).
+The showcase is tested inside `collection/`: run `node collection.mjs --only showcase` first.
 `node look.mjs <site> name=path@width` and `montage.mjs` make quick screenshots. `node lhDetail.mjs <dist> <path> 4` repeats Lighthouse and shows where the time goes.
 Site-specific tests are in `tools/flows/<site>.mjs`.
 
@@ -65,3 +68,13 @@ Site-specific tests are in `tools/flows/<site>.mjs`.
 - Lighthouse mobile, `noindex` off, 8 pages: performance 98-100 (Arabic home varied between 93 and 100 over repeated runs), accessibility and best practices 100, SEO 100 except `devis` and `comparer` (66), which are kept out of search engines on purpose.
 - Installs and builds alone in another folder. Rebrand simulated through config and theme only (it showed that a long name was cut in the footer: fixed).
 - Not tested: real phones, Safari, Firefox, sending a WhatsApp message, a screen reader. Arabic needs a native proofread, especially machine names.
+
+## Showcase: results on 2026-12-22
+- Type check and build clean, 3 pages and a 404. Static, accessibility (axe) and flow tests pass in Chrome, including opening every demo from its row in French and Arabic.
+- Lighthouse mobile, `noindex` off, 3 pages: 100 in all four categories.
+- Installs and builds alone in another folder. Filling in the agency details through the config only was tried on a copy.
+- Not tested: real phones, Safari, Firefox, a screen reader, sending a WhatsApp message. Arabic needs a native proofread.
+
+## Remaining
+- Real agency details in `showcase/src/config/site.ts`, and the agency's WhatsApp number in each demo.
+- Put `collection/` online.

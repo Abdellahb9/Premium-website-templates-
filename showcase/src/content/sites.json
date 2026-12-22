@@ -1,0 +1,52 @@
+[
+  {
+    "id": "restaurant",
+    "slice": {"x":74,"y":40},
+    "featurePath": "carte/",
+    "name": {"fr":"Tafarnout","ar":"تافرنوت","en":"Tafarnout"},
+    "sector": {"fr":"Restaurant","ar":"مطعم","en":"Restaurant"},
+    "summary": {"fr":"Une cuisine au feu de bois à Marrakech. La page d’accueil suit la journée du four : le pain à l’aube, la tanjia à midi, les braises la nuit.","ar":"مطبخ على نار الحطب في مراكش. الصفحة الأولى تتبع يوم الفرن: الخبز عند الفجر، والطنجية وقت الغداء، والجمر في الليل.","en":"Wood-fire cooking in Marrakech. The home page follows the oven through its day: bread at dawn, tanjia at noon, embers at night."},
+    "feature": {"fr":"La carte se trie par envie et par régime. La réservation arrive sur WhatsApp, déjà rédigée.","ar":"يصفّي الزبون قائمة الطعام حسب ذوقه أو حميته، ويصل طلب الحجز على واتساب مكتوبا وجاهزا.","en":"The menu filters by course and by diet. Bookings arrive on WhatsApp, already written."},
+    "featureLink": {"fr":"Essayer la carte","ar":"جرّب قائمة الطعام","en":"Try the menu"}
+  },
+  {
+    "id": "clinic",
+    "slice": {"x":31,"y":50},
+    "featurePath": "rendez-vous/",
+    "name": {"fr":"Clinique Rihab","ar":"مصحة رحاب","en":"Clinique Rihab"},
+    "sector": {"fr":"Clinique médicale","ar":"مصحة طبية","en":"Medical clinic"},
+    "summary": {"fr":"Une clinique de Casablanca, avec de grands textes et une seule idée par écran. Le numéro d’urgence reste visible sur toutes les pages.","ar":"مصحة في الدار البيضاء، بنصوص كبيرة وفكرة واحدة في كل شاشة. رقم الطوارئ ظاهر في جميع الصفحات.","en":"A Casablanca clinic with large text and one idea per screen. The emergency number stays visible on every page."},
+    "feature": {"fr":"Le patient demande un rendez-vous en complétant une phrase, puis choisit son médecin et un moment où il consulte.","ar":"يطلب المريض موعدا بإتمام جملة بسيطة، ثم يختار الطبيب ووقتا من أوقات استشاراته.","en":"Patients ask for an appointment by completing a sentence, then choose a doctor and a time when that doctor sees patients."},
+    "featureLink": {"fr":"Essayer la prise de rendez-vous","ar":"جرّب طلب موعد","en":"Try the appointment request"}
+  },
+  {
+    "id": "bookshop",
+    "slice": {"x":33,"y":79},
+    "featurePath": "livres/",
+    "name": {"fr":"La Marge rouge","ar":"الهامش الأحمر","en":"La Marge rouge"},
+    "sector": {"fr":"Librairie et papeterie","ar":"مكتبة وأدوات مدرسية","en":"Bookshop and stationery"},
+    "summary": {"fr":"Une librairie de Rabat dessinée comme un cahier d’écolier. Dans la marge, les libraires laissent leurs notes à la main.","ar":"مكتبة في الرباط على شكل دفتر مدرسي. في الهامش يترك الكتبيون ملاحظاتهم بخط اليد.","en":"A Rabat bookshop drawn like a school notebook. In the margin, the booksellers leave handwritten notes."},
+    "feature": {"fr":"La recherche pardonne les accents oubliés et les fautes de frappe. Le client met ses livres de côté et envoie la liste sur WhatsApp.","ar":"البحث يتسامح مع الأخطاء الإملائية. يضع الزبون كتبه جانبا ثم يرسل اللائحة على واتساب.","en":"Search forgives missing accents and typing mistakes. Customers set books aside and send the list on WhatsApp."},
+    "featureLink": {"fr":"Essayer la recherche","ar":"جرّب البحث","en":"Try the search"}
+  },
+  {
+    "id": "auto-parts",
+    "slice": {"x":1,"y":53},
+    "featurePath": "catalogue/",
+    "name": {"fr":"Rotule","ar":"روتيل","en":"Rotule"},
+    "sector": {"fr":"Pièces auto","ar":"قطع غيار السيارات","en":"Auto parts"},
+    "summary": {"fr":"Un magasin de pièces à Casablanca, fait pour aller vite. Pas de photo d’ambiance : une recherche, des références, des prix.","ar":"محل قطع غيار في الدار البيضاء، مصمم للسرعة. لا صور للزينة: بحث ومراجع وأثمنة.","en":"A Casablanca parts shop built for speed. No mood photos: a search box, references and prices."},
+    "feature": {"fr":"Le client indique sa voiture une seule fois. Le catalogue ne montre plus que les pièces compatibles, sur toutes les pages.","ar":"يحدد الزبون سيارته مرة واحدة، فلا يعرض الدليل بعدها إلا القطع المناسبة لها.","en":"Customers choose their car once. From then on, the catalogue shows only the parts that fit."},
+    "featureLink": {"fr":"Essayer le catalogue","ar":"جرّب الدليل","en":"Try the catalogue"}
+  },
+  {
+    "id": "construction-equipment",
+    "slice": {"x":95,"y":88},
+    "featurePath": "materiel/",
+    "name": {"fr":"Jbel Matériel","ar":"جبل للمعدات","en":"Jbel Matériel"},
+    "sector": {"fr":"Matériel de chantier","ar":"معدات البناء","en":"Construction equipment"},
+    "summary": {"fr":"Un loueur d’engins à Tanger. Les machines sont dessinées à l’échelle à côté d’une personne, de la mini-pelle à la grue de 40 mètres.","ar":"شركة لكراء آليات البناء في طنجة. الآليات مرسومة بمقاسها الحقيقي بجانب شخص، من الحفارة الصغيرة إلى رافعة 40 مترا.","en":"A machine hire company in Tangier. The machines are drawn to scale beside a person, from the mini-excavator to the 40-metre crane."},
+    "feature": {"fr":"Le client filtre par travail et par capacité, compare trois machines, puis prépare son devis en quatre étapes.","ar":"يصفّي الزبون الآليات حسب نوع الأشغال والقدرة، ويقارن بين ثلاث منها، ثم يُعدّ طلب عرض الثمن في أربع خطوات.","en":"Customers filter by job and capacity, compare three machines, then prepare a quote request in four steps."},
+    "featureLink": {"fr":"Essayer les filtres","ar":"جرّب التصفية","en":"Try the filters"}
+  }
+]

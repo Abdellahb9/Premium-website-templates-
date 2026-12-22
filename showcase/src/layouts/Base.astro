@@ -1,0 +1,53 @@
+---
+import '../styles/global.css';
+import { getCollection } from 'astro:content';
+import { getImage } from 'astro:assets';
+import arabic from '../assets/fonts/vazirmatn-arabic.woff2?url';
+import text from '../assets/fonts/wix-madefor-display.woff2?url';
+import share from '../assets/share.png';
+import { site, type Locale } from '../config/site';
+import { defaultLocale, direction, pick, useTexts } from '../lib/i18n';
+import { asset, demo, home } from '../lib/routes';
+
+const { locale } = Astro.props as { locale: Locale };
+const t = useTexts(locale), name = pick(site.name, locale), title = locale === 'ar' ? `${name}: ${t.meta.title}` : `${name}, ${t.meta.title}`;
+const absolute = (path: string) => new URL(path, site.url).href;
+const social = absolute((await getImage({ src: share, width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 80 })).src);
+const { phone, email, website } = site.contact;
+const shown = (await getCollection('sites')).sort((a, b) => a.data.order - b.data.order);
+const data = { '@context': 'https://schema.org', '@graph': [
+  { '@type': 'Organization', '@id': absolute(home(defaultLocale)) + '#agency', name, url: website ?? absolute(home(locale)), ...(phone && { telephone: phone }), ...(email && { email }), sameAs: Object.values(site.social).filter(Boolean) },
+  { '@type': 'ItemList', name: t.title, itemListElement: shown.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: `${pick(s.data.name, locale)}, ${pick(s.data.sector, locale)}`, url: absolute(demo(s.id, locale)) })) },
+] };
+---
+<!doctype html>
+<html lang={locale} dir={direction(locale)}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={t.meta.description} />
+    {site.noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={absolute(home(locale))} />
+    {site.locales.length > 1 && site.locales.map((l) => <link rel="alternate" hreflang={l} href={absolute(home(l))} />)}
+    {site.locales.length > 1 && <link rel="alternate" hreflang="x-default" href={absolute(home(defaultLocale))} />}
+    <link rel="preload" href={locale === 'ar' ? arabic : text} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href={asset('favicon.svg')} type="image/svg+xml" />
+    <link rel="sitemap" href={asset('sitemap-index.xml')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={t.meta.description} />
+    <meta property="og:url" content={absolute(home(locale))} />
+    <meta property="og:locale" content={{ fr: 'fr_MA', ar: 'ar_MA', en: 'en_GB' }[locale]} />
+    <meta property="og:image" content={social} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(data).replaceAll('<', '\\u003c')} />
+  </head>
+  <body>
+    <a href="#main" class="btn fixed start-4 top-2 z-50 -translate-y-24 focus:translate-y-0">{t.skip}</a>
+    <slot />
+  </body>
+</html>
