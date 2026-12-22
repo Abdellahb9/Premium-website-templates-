@@ -1,0 +1,41 @@
+---
+import { getEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import BookingForm from '../../components/BookingForm.astro';
+import Address from '../../components/Address.astro';
+import Hours from '../../components/Hours.astro';
+import ContactLinks from '../../components/ContactLinks.astro';
+import MapFrame from '../../components/MapFrame.astro';
+import cover from '../../assets/photos/pain.jpg';
+import type { Locale } from '../../config/site';
+import { useTexts } from '../../lib/i18n';
+import { localePaths } from '../../lib/routes';
+export const getStaticPaths = localePaths;
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const t = useTexts(locale);
+const jar = await getEntry('dishes', 'tanjia-jarre');
+---
+<Base locale={locale} page="booking" image={cover}>
+  <div class="grid gap-y-10 px-gutter pt-10 pb-section lg:grid-cols-12 lg:gap-x-8 lg:pt-16">
+    <div class="lg:col-span-5">
+      <div class="lg:sticky lg:top-28">
+        <h1 class="max-w-[8ch] text-hero">{t.booking.title}</h1>
+        <p class="mt-6 max-w-[42ch] text-lead">{t.booking.intro}</p>
+      </div>
+    </div>
+    <div class="lg:col-span-6 lg:col-start-7"><BookingForm locale={locale} jarPrice={jar?.data.price} /></div>
+  </div>
+  <section id="acces" class="grid scroll-mt-18 bg-lemon lg:grid-cols-2">
+    <div class="px-gutter py-16 lg:py-24">
+      <h2 class="text-title">{t.contact.title}</h2>
+      <div class="mt-8 grid gap-8 sm:grid-cols-2">
+        <div><h3 class="font-text font-semibold">{t.contact.address}</h3><div class="mt-2"><Address locale={locale} /></div></div>
+        <div><h3 class="font-text font-semibold">{t.contact.hours}</h3><div class="mt-2"><Hours locale={locale} /></div></div>
+        <div class="contact sm:col-span-2"><ContactLinks locale={locale} /></div>
+      </div>
+    </div>
+    <MapFrame locale={locale} />
+  </section>
+</Base>
+<style>.contact { --color-lemon: var(--color-beet); }</style>

@@ -1,0 +1,129 @@
+---
+import { Picture } from 'astro:assets';
+import { getList } from '../../lib/content';
+import Base from '../../layouts/Base.astro';
+import DishRow from '../../components/DishRow.astro';
+import cover from '../../assets/photos/souris-agneau.jpg';
+import { categories, diets } from '../../content.config';
+import { site, type Locale } from '../../config/site';
+import { pick, useTexts } from '../../lib/i18n';
+import { href, localePaths } from '../../lib/routes';
+export const getStaticPaths = localePaths;
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const t = useTexts(locale);
+const dishes = await getList('dishes');
+const groups = categories.map((id) => ({ id, dishes: dishes.filter((d) => d.data.category === id) })).filter((g) => g.dishes.length);
+const data = {
+  '@context': 'https://schema.org', '@type': 'Menu', name: t.menu.title, inLanguage: locale, url: new URL(href('menu', locale), site.url).href,
+  hasMenuSection: groups.map((g) => ({
+    '@type': 'MenuSection', name: t.categories[g.id],
+    hasMenuItem: g.dishes.map(({ data: d }) => ({
+      '@type': 'MenuItem', name: pick(d.name, locale), description: pick(d.description, locale),
+      offers: { '@type': 'Offer', price: d.price, priceCurrency: site.currency },
+      suitableForDiet: d.diets.flatMap((x) => ({ vegetarian: 'https://schema.org/VegetarianDiet', vegan: 'https://schema.org/VeganDiet', glutenFree: 'https://schema.org/GlutenFreeDiet', nutFree: undefined })[x] ?? []),
+    })),
+  })),
+};
+---
+<Base locale={locale} page="menu" image={cover}>
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />
+  <div class="px-gutter pt-10 lg:pt-16">
+    <h1 class="text-hero">{t.menu.title}</h1>
+    <p class="mt-4 max-w-[46ch] text-lead">{t.menu.intro}</p>
+  </div>
+
+  <form id="filters" hidden aria-label={t.menu.filters} data-many={t.menu.count} data-one={t.menu.countOne} class="mt-10 grid gap-5 bg-ash-light px-gutter py-6 lg:grid-cols-[1fr_auto]">
+    <fieldset class="min-w-0">
+      <legend class="mb-2 font-semibold">{t.menu.category}</legend>
+      <div class="flex flex-wrap gap-2">
+        {['', ...groups.map((g) => g.id)].map((id) => (
+          <label class="chip"><input type="radio" name="partie" value={id} checked={id === ''} class="sr-only" />{id ? t.categories[id as (typeof categories)[number]] : t.menu.all}</label>
+        ))}
+      </div>
+    </fieldset>
+    <fieldset class="min-w-0">
+      <legend class="mb-2 font-semibold">{t.menu.diet}</legend>
+      <div class="flex flex-wrap gap-2">
+        {diets.map((d) => <label class="chip"><input type="checkbox" name="regime" value={d} class="sr-only" />{t.diets[d]}</label>)}
+      </div>
+    </fieldset>
+    <p class="flex min-h-11 flex-wrap items-center gap-x-6 lg:col-span-2"><output id="count" aria-live="polite"></output><button type="reset" hidden class="link min-h-11">{t.menu.reset}</button></p>
+  </form>
+
+  <div id="carte" class="pb-section">
+    {groups.map((group, index) => {
+      const pictured = group.dishes.find((d) => d.data.photo);
+      return (
+        <section data-group={group.id} class="grid gap-y-8 px-gutter pt-20 lg:grid-cols-12 lg:gap-x-8 lg:pt-28">
+          <div class="lg:col-span-5">
+            <div class="lg:sticky lg:top-28">
+              <h2 class="text-title">{t.categories[group.id]}</h2>
+              {pictured?.data.photo && (
+                <figure data-photo-of={pictured.id} class:list={['mt-6', index % 2 ? 'max-w-88' : '-ms-gutter max-w-136']}>
+                  <Picture src={pictured.data.photo} alt={pictured.data.photoAlt ? pick(pictured.data.photoAlt, locale) : ''} formats={['avif', 'webp']} widths={[360, 560, 900]} sizes="(min-width: 1024px) 36vw, 90vw" quality={62}
+                    class:list={['w-full object-cover', index % 2 ? 'aspect-square' : 'aspect-3/2']} />
+                </figure>
+              )}
+            </div>
+          </div>
+          <ul class="grid content-start gap-8 lg:col-span-6 lg:col-start-7">
+            {group.dishes.map((dish) => <li data-dish={dish.id} data-diets={dish.data.diets.join(' ')}><DishRow dish={dish} locale={locale} detailed /></li>)}
+          </ul>
+        </section>
+      );
+    })}
+    <p id="none" hidden class="px-gutter pt-20 font-display text-heading">{t.menu.none}</p>
+    <p class="mt-20 max-w-[70ch] px-gutter text-smoke">{t.menu.allergy}</p>
+  </div>
+</Base>
+
+<style>
+  .chip { display: inline-flex; min-height: 2.75rem; align-items: center; padding: 0.35rem 1.05rem; border: 1.5px solid var(--color-smoke); border-radius: var(--radius-control); transition: background-color 0.15s; }
+  .chip:hover { background: var(--color-ash-dark); }
+  .chip:has(:checked) { background: var(--color-olive); border-color: var(--color-olive); color: var(--color-ash-light); }
+  .chip:has(:focus-visible) { outline: 3px solid var(--color-beet); outline-offset: 3px; }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#filters')!;
+  const reset = form.querySelector<HTMLButtonElement>('[type=reset]')!;
+  const count = document.querySelector('#count')!;
+  const none = document.querySelector<HTMLElement>('#none')!;
+  const groups = [...document.querySelectorAll<HTMLElement>('[data-group]')];
+
+  function apply(updateAddress = true) {
+    const data = new FormData(form);
+    const category = String(data.get('partie') ?? '');
+    const diets = data.getAll('regime').map(String);
+    let total = 0;
+    for (const group of groups) {
+      let visible = 0;
+      for (const dish of group.querySelectorAll<HTMLElement>('[data-dish]')) {
+        const has = dish.dataset.diets!.split(' ');
+        dish.hidden = !((!category || group.dataset.group === category) && diets.every((d) => has.includes(d)));
+        if (!dish.hidden) visible++;
+      }
+      const photo = group.querySelector<HTMLElement>('[data-photo-of]');
+      if (photo) photo.hidden = !!group.querySelector<HTMLElement>(`[data-dish="${photo.dataset.photoOf}"]`)?.hidden;
+      group.hidden = visible === 0;
+      total += visible;
+    }
+    count.textContent = total === 1 ? form.dataset.one! : form.dataset.many!.replace('{count}', String(total));
+    none.hidden = total > 0;
+    reset.hidden = !category && !diets.length;
+    if (!updateAddress) return;
+    // The address keeps the filters, so a filtered menu can be shared.
+    const query = new URLSearchParams([...(category ? [['partie', category]] : []), ...diets.map((d) => ['regime', d])]).toString();
+    history.replaceState(null, '', location.pathname + (query ? `?${query}` : ''));
+  }
+
+  const query = new URLSearchParams(location.search);
+  for (const input of form.querySelectorAll('input'))
+    if (query.getAll(input.name).includes(input.value) && input.value) input.checked = true;
+  form.hidden = false;
+  form.addEventListener('change', () => apply());
+  form.addEventListener('submit', (event) => event.preventDefault());
+  form.addEventListener('reset', () => setTimeout(() => { apply(); form.querySelector('input')!.focus(); }));
+  apply(false);
+</script>

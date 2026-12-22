@@ -1,0 +1,44 @@
+[
+  {
+    "id": "r1",
+    "sample": true,
+    "quote": {
+      "fr": "On est venus pour la tanjia, on est revenus pour le pain.",
+      "ar": "جئنا من أجل الطنجية، وعدنا من أجل الخبز.",
+      "en": "We came for the tanjia and came back for the bread."
+    },
+    "author": {
+      "fr": "Nadia, Marrakech",
+      "ar": "نادية، مراكش",
+      "en": "Nadia, Marrakech"
+    }
+  },
+  {
+    "id": "r2",
+    "sample": true,
+    "quote": {
+      "fr": "Mon père, qui critique tout, a demandé la recette du zaalouk.",
+      "ar": "والدي الذي لا يعجبه شيء طلب وصفة الزعلوك.",
+      "en": "My father, who finds fault with everything, asked for the zaalouk recipe."
+    },
+    "author": {
+      "fr": "Youssef, Casablanca",
+      "ar": "يوسف، الدار البيضاء",
+      "en": "Youssef, Casablanca"
+    }
+  },
+  {
+    "id": "r3",
+    "sample": true,
+    "quote": {
+      "fr": "Table réservée par message en deux minutes, près du four comme promis.",
+      "ar": "حجزنا برسالة في دقيقتين، وكانت الطاولة قرب الفرن كما وعدونا.",
+      "en": "Booked by message in two minutes, by the oven as promised."
+    },
+    "author": {
+      "fr": "Claire, Lyon",
+      "ar": "كلير، ليون",
+      "en": "Claire, Lyon"
+    }
+  }
+]

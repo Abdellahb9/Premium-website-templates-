@@ -1,0 +1,167 @@
+[
+  {
+    "id": "braise",
+    "photo": "../assets/photos/braise.jpg",
+    "alt": {
+      "fr": "Viande qui grille dans la fumée au-dessus des braises",
+      "ar": "لحم يُشوى وسط الدخان فوق الجمر",
+      "en": "Meat grilling in the smoke above the embers"
+    },
+    "caption": {
+      "fr": "Dix-neuf heures, premier service",
+      "ar": "السابعة مساءً، أول خدمة",
+      "en": "Seven in the evening, first service"
+    },
+    "size": "wide"
+  },
+  {
+    "id": "pain",
+    "photo": "../assets/photos/pain.jpg",
+    "alt": {
+      "fr": "Miche au levain, croûte dorée, posée sur une grille",
+      "ar": "خبزة بالخميرة البلدية بقشرة ذهبية فوق شبكة",
+      "en": "Sourdough loaf with a golden crust on a rack"
+    },
+    "caption": {
+      "fr": "La miche du matin",
+      "ar": "خبزة الصباح",
+      "en": "The morning loaf"
+    },
+    "size": "tall"
+  },
+  {
+    "id": "sardines",
+    "photo": "../assets/photos/sardines.jpg",
+    "alt": {
+      "fr": "Sardines fraîches serrées sur un étal",
+      "ar": "سردين طري مصفوف في السوق",
+      "en": "Fresh sardines packed on a market stall"
+    },
+    "caption": {
+      "fr": "Arrivage d’Essaouira",
+      "ar": "وصل السمك من الصويرة",
+      "en": "In from Essaouira"
+    },
+    "size": "small"
+  },
+  {
+    "id": "carottes",
+    "photo": "../assets/photos/carottes.jpg",
+    "alt": {
+      "fr": "Carottes rôties entières et pois chiches dans une poêle noire",
+      "ar": "خيزو محمّر كامل مع الحمص في مقلاة سوداء",
+      "en": "Whole roast carrots and chickpeas in a black pan"
+    },
+    "caption": {
+      "fr": "Carottes au cumin",
+      "ar": "خيزو بالكامون",
+      "en": "Cumin carrots"
+    },
+    "size": "tall"
+  },
+  {
+    "id": "citrons",
+    "photo": "../assets/photos/citrons.jpg",
+    "alt": {
+      "fr": "Citrons jaunes dans un plat en métal",
+      "ar": "حامض أصفر في صحن معدني",
+      "en": "Yellow lemons in a metal dish"
+    },
+    "caption": {
+      "fr": "Avant le sel et les six semaines",
+      "ar": "قبل الملح وستة أسابيع من الانتظار",
+      "en": "Before the salt and the six weeks"
+    },
+    "size": "small"
+  },
+  {
+    "id": "poisson-grille",
+    "photo": "../assets/photos/poisson-grille.jpg",
+    "alt": {
+      "fr": "Poisson entier serré dans une grille au-dessus du feu",
+      "ar": "سمكة كاملة داخل شواية فوق النار",
+      "en": "Whole fish held in a grill over the fire"
+    },
+    "caption": {
+      "fr": "Daurade, trois minutes par face",
+      "ar": "دوراد، ثلاث دقائق لكل جهة",
+      "en": "Sea bream, three minutes a side"
+    },
+    "size": "wide"
+  },
+  {
+    "id": "marche",
+    "photo": "../assets/photos/marche.jpg",
+    "alt": {
+      "fr": "Poivrons et choux-fleurs dans des paniers au marché",
+      "ar": "فلفل وشيفلور في سلال السوق",
+      "en": "Peppers and cauliflowers in market baskets"
+    },
+    "caption": {
+      "fr": "Les paniers de l’Ourika",
+      "ar": "سلال أوريكا",
+      "en": "Baskets from the Ourika valley"
+    },
+    "size": "small"
+  },
+  {
+    "id": "cafe-dattes",
+    "photo": "../assets/photos/cafe-dattes.jpg",
+    "alt": {
+      "fr": "Tasse de café au lait et dattes",
+      "ar": "فنجان قهوة بالحليب مع التمر",
+      "en": "Cup of milky coffee with dates"
+    },
+    "caption": {
+      "fr": "Fin de repas",
+      "ar": "ختام الوجبة",
+      "en": "End of the meal"
+    },
+    "size": "tall"
+  },
+  {
+    "id": "brochettes",
+    "photo": "../assets/photos/brochettes.jpg",
+    "alt": {
+      "fr": "Brochettes de viande et d’oignon sur le feu",
+      "ar": "قطبان اللحم والبصل على النار",
+      "en": "Meat and onion skewers over the fire"
+    },
+    "caption": {
+      "fr": "Bœuf, oignon, rien de plus",
+      "ar": "لحم وبصل فقط",
+      "en": "Beef, onion, nothing more"
+    },
+    "size": "tall"
+  },
+  {
+    "id": "olives",
+    "photo": "../assets/photos/olives.jpg",
+    "alt": {
+      "fr": "Olives vertes et violettes",
+      "ar": "زيتون أخضر وبنفسجي",
+      "en": "Green and purple olives"
+    },
+    "caption": {
+      "fr": "Olives du poulet beldi",
+      "ar": "زيتون الدجاج البلدي",
+      "en": "Olives for the farm chicken"
+    },
+    "size": "small"
+  },
+  {
+    "id": "batbout",
+    "photo": "../assets/photos/batbout.jpg",
+    "alt": {
+      "fr": "Petits pains ronds dorés sur une plaque",
+      "ar": "خبيزات مدورة محمّرة على الصفيحة",
+      "en": "Small round breads browning on a griddle"
+    },
+    "caption": {
+      "fr": "Batbout du midi",
+      "ar": "بطبوط الغداء",
+      "en": "Batbout for lunch"
+    },
+    "size": "wide"
+  }
+]

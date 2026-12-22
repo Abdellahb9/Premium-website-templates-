@@ -1,0 +1,17 @@
+---
+import { site, type Locale } from '../config/site';
+import { useTexts } from '../lib/i18n';
+import { href, type PageKey } from '../lib/routes';
+interface Props { locale: Locale; page: PageKey; }
+const { locale, page } = Astro.props;
+---
+{site.locales.length > 1 && (
+  <ul class="flex flex-wrap gap-x-5">
+    {site.locales.map((l) => (
+      <li>
+        <a href={href(page, l)} lang={l} hreflang={l} aria-current={l === locale ? 'true' : undefined}
+          class="inline-flex min-h-11 items-center decoration-2 underline-offset-[0.35em] hover:underline aria-[current]:font-semibold aria-[current]:underline">{useTexts(l).languageName}</a>
+      </li>
+    ))}
+  </ul>
+)}

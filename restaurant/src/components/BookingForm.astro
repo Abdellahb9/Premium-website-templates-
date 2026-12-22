@@ -1,0 +1,165 @@
+---
+import { site, type Locale } from '../config/site';
+import { closedDays } from '../lib/openingHours';
+import { fill, formatPrice, intlLocale, pick, useTexts } from '../lib/i18n';
+interface Props { locale: Locale; jarPrice?: number; }
+const { locale, jarPrice } = Astro.props;
+const t = useTexts(locale);
+const b = t.booking;
+const settings = {
+  hours: site.hours, closedDates: site.closedDates, slotMinutes: site.booking.slotMinutes, maxDaysAhead: site.booking.maxDaysAhead,
+  timeZone: site.timeZone, whatsapp: site.contact.whatsapp, email: site.contact.email, language: intlLocale(locale), name: pick(site.name, locale), texts: b,
+};
+const showJar = site.sections.tanjiaOrder && jarPrice;
+---
+<form id="booking" novalidate data-settings={JSON.stringify(settings)} class="grid gap-7 sm:grid-cols-2">
+  <div id="errors" role="alert" tabindex="-1" hidden class="border-s-4 border-alert bg-ash-light p-5 sm:col-span-2"><p class="font-semibold">{b.errors.summary}</p><ul class="mt-2 grid gap-1"></ul></div>
+
+  <div><label for="date">{b.date}</label><input class="field" type="date" id="date" name="date" required aria-describedby="date-hint date-error" /><p id="date-hint" class="hint">{closedDays(locale) && fill(b.dateHint, { days: closedDays(locale).toLowerCase() })}</p><p id="date-error" class="error"></p></div>
+  <div><label for="time">{b.time}</label><select class="field" id="time" name="time" required disabled aria-describedby="time-error"><option value="">{b.timeFirst}</option></select><p id="time-error" class="error"></p></div>
+  <div><label for="guests">{b.guests}</label><select class="field" id="guests" name="guests">{Array.from({ length: site.booking.maxGuests }, (_, i) => <option value={i + 1} selected={i === 1}>{i + 1}</option>)}</select></div>
+  <div><label for="place">{b.place}</label><select class="field" id="place" name="place">{Object.values(b.places).map((p) => <option>{p}</option>)}</select></div>
+  <div><label for="name">{b.name}</label><input class="field" id="name" name="name" autocomplete="name" required maxlength="80" aria-describedby="name-error" /><p id="name-error" class="error"></p></div>
+  <div><label for="phone">{b.phone}</label><input class="field text-start" type="tel" id="phone" name="phone" autocomplete="tel" required maxlength="24" dir="ltr" aria-describedby="phone-hint phone-error" /><p id="phone-hint" class="hint">{b.phoneHint}</p><p id="phone-error" class="error"></p></div>
+  {showJar && <div class="sm:col-span-2"><label class="check"><input type="checkbox" id="jar" name="jar" class="mt-1 size-5.5 shrink-0 accent-beet" aria-describedby="jar-error" />{fill(b.jar, { price: formatPrice(jarPrice, locale) })}</label><p id="jar-error" class="error"></p></div>}
+  <div class="sm:col-span-2"><label for="note">{b.note}</label><textarea class="field" id="note" name="note" rows="3" maxlength="400"></textarea></div>
+
+  <div class="grid gap-4 sm:col-span-2">
+    <p class="flex flex-wrap items-center gap-x-6 gap-y-3"><button type="submit" value="whatsapp" class="btn">{b.submit}</button>{site.contact.email && <button type="submit" value="email" class="link min-h-11">{b.byEmail}</button>}</p>
+    <p class="max-w-[60ch] text-smoke">{b.privacy}</p>
+  </div>
+</form>
+
+<section id="after" hidden tabindex="-1" aria-labelledby="after-title" class="mt-10 bg-ash-light p-6 outline-none sm:p-8">
+  <h2 id="after-title" class="text-heading">{b.after.title}</h2>
+  <p id="after-text" class="mt-3 max-w-[52ch]"></p>
+  <p class="mt-5">{b.after.blocked}</p>
+  <p class="mt-1 flex flex-wrap gap-x-6">
+    <a id="after-whatsapp" class="link inline-flex min-h-11 items-center" target="_blank" rel="noopener">{b.after.open}</a>
+    {site.contact.email && <a id="after-email" class="link inline-flex min-h-11 items-center">{b.after.mail}</a>}
+    <button type="button" id="after-copy" class="link min-h-11">{b.after.copy}</button>
+    <span id="after-copied" role="status" class="inline-flex min-h-11 items-center"></span>
+  </p>
+  <pre id="after-message" tabindex="0" class="mt-4 border-s-4 border-lemon ps-4 font-text whitespace-pre-wrap"></pre>
+</section>
+<noscript><p class="mt-6">{t.contact.email}: {site.contact.email}</p></noscript>
+
+<style>
+  label { display: block; margin-bottom: 0.4rem; font-weight: 600; }
+  .check { display: flex; gap: 0.75rem; font-weight: 400; }
+  .hint { margin-top: 0.35rem; color: var(--color-smoke); font-size: 0.92rem; }
+  .error { color: var(--color-alert); font-weight: 600; }
+  .error:not(:empty) { margin-top: 0.35rem; }
+</style>
+
+<script>
+  import { addDays, nowAt, slotsFor } from '../lib/hours';
+  import { mailLink, whatsappLink } from '../lib/message';
+
+  const form = document.querySelector<HTMLFormElement>('#booking')!;
+  const settings = JSON.parse(form.dataset.settings!);
+  const texts = settings.texts;
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const date = $<HTMLInputElement>('date');
+  const time = $<HTMLSelectElement>('time');
+  const jar = document.getElementById('jar') as HTMLInputElement | null;
+  const now = () => nowAt(settings.timeZone);
+  const lastDay = () => addDays(now().date, settings.maxDaysAhead);
+  const longDate = (value: string) => new Intl.DateTimeFormat(settings.language, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${value}T12:00:00Z`));
+  const slots = () => slotsFor(date.value, settings, now());
+
+  date.min = now().date;
+  date.max = lastDay();
+  if (jar && new URLSearchParams(location.search).has('jarre')) jar.checked = true;
+
+  function fillTimes() {
+    const previous = time.value;
+    const services = slots();
+    time.replaceChildren(new Option(date.value ? texts.timeChoose : texts.timeFirst, ''));
+    for (const service of services) {
+      const group = document.createElement('optgroup');
+      group.label = texts[service.id];
+      group.append(...service.times.map((value) => new Option(value, value, false, value === previous)));
+      time.append(group);
+    }
+    time.disabled = services.length === 0;
+  }
+
+  const checks: Record<string, () => string> = {
+    date: () => {
+      if (!date.value) return texts.errors.date;
+      if (date.value < now().date || date.value > lastDay()) return texts.errors.range.replace('{date}', longDate(lastDay()));
+      return slots().length ? '' : texts.errors.closed;
+    },
+    // A missing time is only the visitor's problem once the day is right.
+    time: () => (checks.date!() || (time.value && slots().some((s) => s.times.includes(time.value))) ? '' : texts.errors.time),
+    name: () => ($<HTMLInputElement>('name').value.trim() ? '' : texts.errors.name),
+    phone: () => (/^\d{9,15}$/.test($<HTMLInputElement>('phone').value.replace(/[\s().+-]/g, '')) ? '' : texts.errors.phone),
+    ...(jar ? { jar: () => (jar.checked && date.value && date.value <= now().date ? texts.errors.jar : '') } : {}),
+  };
+  function check(id: string) {
+    const message = checks[id]!();
+    $(`${id}-error`).textContent = message;
+    if (message) $(id).setAttribute('aria-invalid', 'true');
+    else $(id).removeAttribute('aria-invalid');
+    return message;
+  }
+
+  date.addEventListener('change', () => { fillTimes(); check('date'); if (jar) check('jar'); });
+  // Fields are corrected as soon as they become valid, never scolded while typing.
+  for (const id of Object.keys(checks)) $(id).addEventListener(id === 'name' || id === 'phone' ? 'input' : 'change', () => { if ($(id).hasAttribute('aria-invalid')) check(id); });
+  if (date.value) fillTimes(); // the browser may restore the form when coming back
+
+  function message() {
+    const data = new FormData(form);
+    const m = texts.message;
+    const colon = document.documentElement.lang === 'fr' ? ' : ' : ': ';
+    const line = (label: string, value: string) => `${label}${colon}${value}`;
+    return [
+      m.hello.replace('{name}', settings.name), '',
+      line(m.date, longDate(date.value)), line(m.time, time.value), line(m.guests, String(data.get('guests'))), line(m.place, String(data.get('place'))),
+      ...(jar?.checked ? [m.jar] : []), '',
+      line(m.name, String(data.get('name')).trim()), line(m.phone, String(data.get('phone')).trim()),
+      ...(String(data.get('note')).trim() ? [line(m.note, String(data.get('note')).trim())] : []),
+    ].join('\n');
+  }
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const errors = Object.keys(checks).map((id) => [id, check(id)] as const).filter(([, text]) => text);
+    const box = $('errors');
+    box.hidden = errors.length === 0;
+    box.querySelector('ul')!.replaceChildren(...errors.map(([id, text]) => {
+      const item = document.createElement('li');
+      const link = Object.assign(document.createElement('a'), { href: `#${id}`, textContent: text, className: 'underline underline-offset-4' });
+      link.addEventListener('click', (e) => { e.preventDefault(); $(id).focus(); });
+      item.append(link);
+      return item;
+    }));
+    if (errors.length) { $('after').hidden = true; box.focus(); return; }
+
+    const text = message();
+    const whatsapp = whatsappLink(text, settings.whatsapp);
+    const mail = mailLink(settings.email, texts.message.subject.replace('{date}', longDate(date.value)), text);
+    const byEmail = (event.submitter as HTMLButtonElement | null)?.value === 'email';
+    $<HTMLAnchorElement>('after-whatsapp').href = whatsapp;
+    const mailAnchor = document.getElementById('after-email') as HTMLAnchorElement | null;
+    if (mailAnchor) mailAnchor.href = mail;
+    $('after-message').textContent = text;
+    $('after-text').textContent = byEmail ? texts.after.email : texts.after.whatsapp;
+    $('after-copied').textContent = '';
+    $('after').hidden = false;
+    if (byEmail) location.href = mail;
+    else window.open(whatsapp, '_blank', 'noopener');
+    $('after').focus();
+  });
+
+  $('after-copy').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText($('after-message').textContent!);
+      $('after-copied').textContent = texts.after.copied;
+    } catch {
+      $('after-copied').textContent = texts.after.copyFailed;
+    }
+  });
+</script>

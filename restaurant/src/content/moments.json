@@ -1,0 +1,158 @@
+[
+  {
+    "id": "bread",
+    "from": "06:00",
+    "label": {
+      "fr": "Le pain",
+      "ar": "الخبز",
+      "en": "Bread"
+    },
+    "title": {
+      "fr": "Le premier pain sort du four.",
+      "ar": "أول خبزة تخرج من الفرن.",
+      "en": "The first bread leaves the oven."
+    },
+    "text": {
+      "fr": "On allume avant le jour. Quand les pierres blanchissent, la pâte de la veille entre. Vous la retrouverez à midi, sur votre table.",
+      "ar": "نشعل النار قبل طلوع النهار. حين تبيضّ الحجارة يدخل عجين الأمس، وتجدونه على طاولتكم وقت الغداء.",
+      "en": "We light it before daybreak. When the stones turn white, yesterday’s dough goes in. You will find it on your table at noon."
+    },
+    "photo": "../assets/photos/pain.jpg",
+    "photoAlt": {
+      "fr": "Miche au levain, croûte dorée, posée sur une grille",
+      "ar": "خبزة بالخميرة البلدية بقشرة ذهبية فوق شبكة",
+      "en": "Sourdough loaf with a golden crust on a rack"
+    },
+    "focus": "50% 45%"
+  },
+  {
+    "id": "ash",
+    "from": "10:00",
+    "label": {
+      "fr": "La cendre",
+      "ar": "الرماد",
+      "en": "Ash"
+    },
+    "title": {
+      "fr": "Les légumes cuisent sous la cendre.",
+      "ar": "الخضر تنضج تحت الرماد.",
+      "en": "Vegetables cook under the ashes."
+    },
+    "text": {
+      "fr": "Aubergines, betteraves et carottes, entières et dans leur peau. La fumée fait la moitié du travail, le cumin fait le reste.",
+      "ar": "باذنجان وباربا وخيزو كاملة بقشرتها. نصف العمل على الدخان، والباقي على الكامون.",
+      "en": "Aubergines, beetroot and carrots, whole and in their skins. Smoke does half the work, cumin does the rest."
+    },
+    "photo": "../assets/photos/carottes.jpg",
+    "photoAlt": {
+      "fr": "Carottes rôties entières et pois chiches dans une poêle noire",
+      "ar": "خيزو محمّر كامل مع الحمص في مقلاة سوداء",
+      "en": "Whole roast carrots and chickpeas in a black pan"
+    },
+    "focus": "50% 40%"
+  },
+  {
+    "id": "slow",
+    "from": "12:00",
+    "label": {
+      "fr": "Le midi",
+      "ar": "الغداء",
+      "en": "Midday"
+    },
+    "title": {
+      "fr": "On ouvre ce qui a cuit toute la nuit.",
+      "ar": "نفتح ما نضج طوال الليل.",
+      "en": "We open what has cooked all night."
+    },
+    "text": {
+      "fr": "La tanjia, la souris d’agneau : sept heures de braise, une cuillère suffit. La salle ouvre à midi.",
+      "ar": "الطنجية وموزة الخروف: سبع ساعات على الجمر، والملعقة تكفي. نفتح القاعة في منتصف النهار.",
+      "en": "Tanjia, lamb shank: seven hours in the embers, and a spoon is enough. The room opens at noon."
+    },
+    "photo": "../assets/photos/souris-agneau.jpg",
+    "photoAlt": {
+      "fr": "Souris d’agneau confites, champignons et persil",
+      "ar": "موزات الخروف المطهوة ببطء مع الفطر والمعدنوس",
+      "en": "Slow-cooked lamb shanks with mushrooms and parsley"
+    },
+    "focus": "60% 50%"
+  },
+  {
+    "id": "sweet",
+    "from": "16:00",
+    "label": {
+      "fr": "Le goûter",
+      "ar": "العصر",
+      "en": "Afternoon"
+    },
+    "title": {
+      "fr": "Le four descend, place aux douceurs.",
+      "ar": "تهدأ النار ويحين وقت الحلويات.",
+      "en": "The oven cools and the sweets go in."
+    },
+    "text": {
+      "fr": "La chaleur qui tombe est parfaite pour les amandes et les feuilles fines. En cuisine, on épluche les oranges du soir.",
+      "ar": "الحرارة الهادئة تناسب اللوز والأوراق الرقيقة. وفي المطبخ نقشّر ليمون المساء.",
+      "en": "Falling heat is perfect for almonds and thin pastry. In the kitchen, we peel oranges for the evening."
+    },
+    "photo": "../assets/photos/oranges-coupees.jpg",
+    "photoAlt": {
+      "fr": "Tranches d’orange vues de très près",
+      "ar": "شرائح ليمون حلو عن قرب",
+      "en": "Orange slices seen very close"
+    },
+    "focus": "50% 60%"
+  },
+  {
+    "id": "flame",
+    "from": "19:00",
+    "label": {
+      "fr": "Le soir",
+      "ar": "المساء",
+      "en": "Evening"
+    },
+    "title": {
+      "fr": "On remet du bois. Le feu devient vif.",
+      "ar": "نزيد الحطب فتشتعل النار.",
+      "en": "More wood goes on. The fire turns fierce."
+    },
+    "text": {
+      "fr": "Poissons d’Essaouira, brochettes, côtelettes : tout se joue en quelques minutes, au ras des flammes.",
+      "ar": "سمك الصويرة والقطبان والكوطليط: كل شيء يُحسم في دقائق قرب اللهب.",
+      "en": "Fish from Essaouira, skewers, chops: it all happens in minutes, right by the flames."
+    },
+    "photo": "../assets/photos/braise.jpg",
+    "photoAlt": {
+      "fr": "Viande qui grille dans la fumée au-dessus des braises",
+      "ar": "لحم يُشوى وسط الدخان فوق الجمر",
+      "en": "Meat grilling in the smoke above the embers"
+    },
+    "focus": "62% 40%"
+  },
+  {
+    "id": "night",
+    "from": "23:00",
+    "label": {
+      "fr": "La nuit",
+      "ar": "الليل",
+      "en": "Night"
+    },
+    "title": {
+      "fr": "On couvre la braise pour demain.",
+      "ar": "نغطّي الجمر لصباح الغد.",
+      "en": "We cover the embers for tomorrow."
+    },
+    "text": {
+      "fr": "Les jarres descendent dans la cendre et y restent jusqu’au matin. Un dernier thé, et on ferme.",
+      "ar": "ننزل الجرار في الرماد وتبقى فيه حتى الصباح. كأس شاي أخيرة ثم نغلق.",
+      "en": "The jars go down into the ashes until morning. One last tea, and we close."
+    },
+    "photo": "../assets/photos/the-cannelle.jpg",
+    "photoAlt": {
+      "fr": "Verres de thé à la cannelle sur une table en bois, la nuit",
+      "ar": "كؤوس شاي بالقرفة على طاولة خشبية ليلا",
+      "en": "Glasses of cinnamon tea on a wooden table at night"
+    },
+    "focus": "50% 75%"
+  }
+]

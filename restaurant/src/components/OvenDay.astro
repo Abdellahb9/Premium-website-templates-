@@ -1,0 +1,112 @@
+---
+/** L'heure du four: the oven's day. Opens on the current moment, on the restaurant's clock. */
+import { Picture } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import { site, type Locale } from '../config/site';
+import { fill, pick, useTexts } from '../lib/i18n';
+import { href } from '../lib/routes';
+import { toMinutes } from '../lib/hours';
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const t = useTexts(locale);
+const moments = (await getCollection('moments')).sort((a, b) => toMinutes(a.data.from) - toMinutes(b.data.from));
+const starts = moments.map((m) => toMinutes(m.data.from));
+// Each column is as wide as the moment is long.
+const columns = starts.map((s, i) => `minmax(max-content, ${((starts[i + 1] ?? starts[0]! + 1440) - s) / 60}fr)`).join(' ');
+const first = Math.max(0, moments.findIndex((m) => m.id === 'slow'));
+const heading = `${t.meta.home.title}`;
+---
+<section id="oven" data-zone={site.timeZone} data-starts={starts.join()} data-now={t.oven.now} class="oven">
+  <div class="oven-text px-gutter py-8 lg:pe-10 lg:py-7">
+    <h1 class="font-text text-lead leading-snug font-semibold">{heading}</h1>
+    <div aria-live="polite" class="my-auto pt-6 lg:pt-3">
+      {moments.map((m, i) => (
+        <div data-panel hidden={i !== first}>
+          <p data-when class="text-smoke"><span data-from>{fill(t.oven.at, { time: m.data.from })}</span></p>
+          <h2 class="oven-title mt-3 max-w-[13ch] text-hero lg:max-w-none">{pick(m.data.title, locale)}</h2>
+          <p class="mt-4 max-w-[46ch] text-lead leading-normal">{pick(m.data.text, locale)}</p>
+        </div>
+      ))}
+    </div>
+    <p class="mt-6 flex flex-wrap items-center gap-x-7 gap-y-3">
+      <a href={href('booking', locale)} class="btn">{t.booking.title}</a>
+      <a href={href('menu', locale)} class="link inline-flex min-h-11 items-center">{t.home.extractLink}</a>
+    </p>
+  </div>
+  <div class="oven-photo">
+    {moments.map((m, i) => (
+      <div data-photo hidden={i !== first} class="absolute inset-0">
+        <Picture src={m.data.photo} alt={pick(m.data.photoAlt, locale)} formats={['avif', 'webp']} widths={[480, 800, 1200, 1700]} sizes="(min-width: 1024px) 56vw, 100vw" loading="lazy" quality={62}
+          class="h-full w-full object-cover" style={`object-position:${m.data.focus}`} />
+      </div>
+    ))}
+  </div>
+  <div class="oven-day on-dark" role="group" aria-label={t.oven.pick} style={`--columns:${columns}`}>
+    {moments.map((m, i) => (
+      <button type="button" data-moment aria-pressed={i === first ? 'true' : 'false'}>
+        <span class="block tabular-nums">{m.data.from}</span>
+        <span class="block font-display text-[1.2rem] leading-tight">{pick(m.data.label, locale)}</span>
+      </button>
+    ))}
+  </div>
+</section>
+
+{/* Runs before the first paint, so only the current photograph is downloaded. */}
+<script is:inline>
+  (function () {
+    var root = document.getElementById('oven');
+    var starts = root.dataset.starts.split(',').map(Number);
+    var time = new Intl.DateTimeFormat('en-GB', { timeZone: root.dataset.zone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date());
+    var parts = time.split(':'), minutes = parts[0] * 60 + +parts[1], now = starts.length - 1;
+    starts.forEach(function (s, i) { if (minutes >= s) now = i; });
+    var all = function (name) { return root.querySelectorAll('[data-' + name + ']'); };
+    var panels = all('panel'), photos = all('photo'), buttons = all('moment');
+    window.showMoment = function (index) {
+      buttons.forEach(function (b, i) {
+        b.setAttribute('aria-pressed', i === index);
+        panels[i].hidden = photos[i].hidden = i !== index;
+      });
+    };
+    panels[now].querySelector('[data-from]').textContent = root.dataset.now.replace('{time}', time);
+    buttons[now].dataset.current = '';
+    var image = photos[now].querySelector('img');
+    image.fetchPriority = 'high';
+    image.loading = 'eager';
+    window.showMoment(now);
+  })();
+</script>
+
+<script>
+  const root = document.querySelector<HTMLElement>('#oven')!;
+  const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-moment]')];
+  const strip = root.querySelector<HTMLElement>('.oven-day')!;
+  const center = (button: HTMLElement) => strip.scrollBy({ left: button.getBoundingClientRect().left - strip.getBoundingClientRect().left - 20 });
+  buttons.forEach((button, index) => button.addEventListener('click', () => {
+    root.classList.add('moved');
+    (window as unknown as { showMoment: (i: number) => void }).showMoment(index);
+    center(button);
+  }));
+  center(root.querySelector<HTMLElement>('[data-current]')!);
+</script>
+
+<style>
+  .oven { display: grid; }
+  .oven-photo { position: relative; height: 44svh; min-height: 17rem; order: -1; overflow: hidden; background: var(--color-ash-dark); }
+  .oven-text { display: flex; flex-direction: column; }
+  .oven-day { display: flex; overflow-x: auto; background: var(--color-olive); color: var(--color-ash-light); scrollbar-width: none; }
+  .oven-day button { flex: 0 0 auto; min-width: 8.5rem; padding: 1rem 1.25rem 1.1rem; text-align: start; position: relative; outline-offset: -5px; transition: background-color 0.15s; }
+  .oven-day button:hover { background: var(--color-beet); }
+  .oven-day button[aria-pressed='true'] { background: var(--color-lemon); color: var(--color-olive); --focus: var(--color-beet); }
+  .moved [data-photo], .moved [data-panel] { animation: appear 0.45s ease-out; }
+  @keyframes appear { from { opacity: 0; } }
+  @media (min-width: 64rem) {
+    .oven { grid-template: minmax(0, 1fr) auto / 46fr 54fr; min-height: min(calc(100svh - 4.5rem), 60rem); }
+    /* The headline follows the height of the screen too, so the day strip stays in view. */
+    .oven-title { font-size: min(5.4vw, 8.4svh, 6.25rem); }
+    :global([dir='rtl']) .oven-title { font-size: min(5vw, 7.6svh, 5.75rem); }
+    .oven-photo { order: 0; height: auto; }
+    .oven-day { grid-column: 1 / -1; display: grid; grid-template-columns: var(--columns); overflow: visible; }
+    .oven-day button { min-width: 0; padding: 1.1rem 1rem 1.3rem; display: grid; align-content: start; }
+    .oven-day button:first-child { padding-inline-start: var(--spacing-gutter); }
+  }
+</style>

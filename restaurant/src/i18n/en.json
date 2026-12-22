@@ -1,0 +1,183 @@
+{
+  "languageName": "English",
+  "skip": "Skip to content",
+  "nav": {
+    "home": "Home",
+    "menu": "Menu",
+    "about": "Our story",
+    "gallery": "Pictures",
+    "booking": "Book a table",
+    "open": "Pages",
+    "close": "Close",
+    "label": "Site pages",
+    "language": "Language"
+  },
+  "meta": {
+    "home": {
+      "title": "Wood-fire restaurant in Marrakech",
+      "description": "Sourdough, tanjia and grilled fish from a single wood oven in Guéliz. See the menu and request a table by WhatsApp."
+    },
+    "menu": {
+      "title": "Menu and prices",
+      "description": "Every Tafarnout dish with its price: breads, tanjia, grills, vegetables and desserts. Filter by vegetarian, vegan or gluten-free."
+    },
+    "about": {
+      "title": "Our story and our oven",
+      "description": "An earth oven, olive wood and three people who know it by heart. The story of Tafarnout, in Marrakech."
+    },
+    "gallery": {
+      "title": "The restaurant in pictures",
+      "description": "The fire, the food and the room at Tafarnout, in Guéliz, Marrakech."
+    },
+    "booking": {
+      "title": "Book a table and find us",
+      "description": "Request a table by WhatsApp in a minute. Address, opening hours and map for Tafarnout, in Guéliz, Marrakech."
+    }
+  },
+  "oven": {
+    "now": "It is {time} in Marrakech",
+    "at": "From {time}",
+    "pick": "The oven’s day"
+  },
+  "home": {
+    "introTitle": "One oven, and everything goes through it.",
+    "introText": "Bread in the morning heat, tanjia in the ashes, fish against the flame. We have no gas and no hob: the menu follows the fire, and the fire follows the day.",
+    "introLink": "Read our story",
+    "extractTitle": "What people come here for",
+    "extractLink": "See the whole menu",
+    "tanjiaTitle": "Order the whole jar a day ahead.",
+    "tanjiaText": "A tanjia for four spends the night in the ashes. Tell us before 8 pm how many you will be: we bury it for you and open it at your table.",
+    "tanjiaButton": "Order the jar by WhatsApp",
+    "tanjiaMessage": "Hello {name}, I would like to order a whole tanjia (for four). Which day is possible?",
+    "quotesTitle": "Said on the way out"
+  },
+  "menu": {
+    "title": "The menu",
+    "intro": "It changes with the market. Prices in dirhams, taxes and bread included.",
+    "filters": "Filter the menu",
+    "category": "Section",
+    "diet": "Diet",
+    "all": "Whole menu",
+    "count": "{count} dishes",
+    "countOne": "1 dish",
+    "none": "No dish matches all of these.",
+    "reset": "Clear filters",
+    "orderAhead": "Order a day ahead",
+    "allergy": "All our dishes share one oven and one kitchen, so traces of allergens are possible. Please ask us before ordering."
+  },
+  "categories": {
+    "oven": "Breads from the oven",
+    "starters": "To start",
+    "tanjia": "Slow embers",
+    "grill": "Over the flame",
+    "garden": "From the garden",
+    "sweets": "Sweets",
+    "drinks": "Drinks"
+  },
+  "diets": {
+    "vegetarian": "Vegetarian",
+    "vegan": "Vegan",
+    "glutenFree": "Gluten-free",
+    "nutFree": "Nut-free"
+  },
+  "about": {
+    "title": "We built the oven first. The restaurant came around it.",
+    "p1": "In Tamazight, tafarnout means both the earth oven and the bread that comes out of it. In Atlas villages it is lit once, and the whole family cooks in the same heat: bread first, then the main dish, then vegetables in what is left.",
+    "p2": "We kept that logic, in the middle of Guéliz. The oven stands at the centre of the room. From any table you can see what goes in and what comes out.",
+    "woodTitle": "The wood",
+    "woodText": "Olive wood pruned after harvest and dried for two summers. It burns slowly with little scent: you should smell the bread, not the smoke.",
+    "marketTitle": "The market",
+    "marketText": "Vegetables come from the Ourika valley, fish from Essaouira, saffron from Taliouine. When something is missing, the dish leaves the menu.",
+    "teamTitle": "Around the oven"
+  },
+  "gallery": {
+    "title": "In pictures",
+    "intro": "Tap a photo to enlarge it.",
+    "enlarge": "Enlarge",
+    "previous": "Previous photo",
+    "next": "Next photo"
+  },
+  "booking": {
+    "title": "Book a table",
+    "intro": "Fill in your request and WhatsApp opens with the message already written. Your table is booked once we reply.",
+    "name": "Your name",
+    "phone": "Your phone number",
+    "phoneHint": "Example: 06 00 00 00 00",
+    "date": "Day",
+    "dateHint": "Closed: {days}",
+    "time": "Time",
+    "timeFirst": "Choose a day first",
+    "timeChoose": "Choose a time",
+    "guests": "How many guests?",
+    "place": "Where would you like to sit?",
+    "places": {
+      "any": "No preference",
+      "oven": "By the oven",
+      "patio": "On the patio"
+    },
+    "note": "A note for us (optional)",
+    "jar": "Add the whole jar, ordered a day ahead ({price})",
+    "submit": "Continue in WhatsApp",
+    "byEmail": "Use email instead",
+    "privacy": "Nothing is stored on this site. Your details only leave with the message you send.",
+    "lunch": "Lunch",
+    "dinner": "Dinner",
+    "errors": {
+      "summary": "A few details are missing:",
+      "name": "Enter your name.",
+      "phone": "Enter a full number, 9 to 15 digits.",
+      "date": "Choose a day.",
+      "closed": "We are closed that day, or no times are left. Choose another day.",
+      "range": "Choose a day between today and {date}.",
+      "time": "Choose a time.",
+      "jar": "The jar must be ordered at least a day ahead. Choose another day or remove it."
+    },
+    "after": {
+      "title": "One step left: press Send",
+      "whatsapp": "Your message is ready in WhatsApp. It only reaches us once you send it from the app.",
+      "email": "Your message is ready in your email app. It only reaches us once you send it.",
+      "blocked": "Nothing opened? Use one of these:",
+      "open": "Open WhatsApp",
+      "mail": "Open email",
+      "copy": "Copy the message",
+      "copied": "Message copied",
+      "copyFailed": "Could not copy: select the text below."
+    },
+    "message": {
+      "subject": "Table request, {date}",
+      "hello": "Hello {name}, I would like to book a table.",
+      "name": "Name",
+      "phone": "Phone",
+      "date": "Day",
+      "time": "Time",
+      "guests": "Guests",
+      "place": "Seating",
+      "jar": "With the whole jar (tanjia for four)",
+      "note": "Note"
+    }
+  },
+  "contact": {
+    "title": "Find us",
+    "address": "Address",
+    "hours": "Opening hours",
+    "closed": "Closed",
+    "directions": "Get directions",
+    "showMap": "Show the map",
+    "mapNote": "The map loads from OpenStreetMap.",
+    "mapTitle": "Location map",
+    "phone": "Phone",
+    "phonePlaceholder": "Number to be added",
+    "whatsapp": "Message us on WhatsApp",
+    "whatsappHello": "Hello {name}, I have a question.",
+    "email": "Email"
+  },
+  "footer": {
+    "line": "We light the fire at six.",
+    "agency": "Website by"
+  },
+  "notFound": {
+    "title": "This page went up in smoke.",
+    "text": "The link is old or was mistyped.",
+    "link": "Go to the home page"
+  }
+}

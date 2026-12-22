@@ -1,0 +1,47 @@
+@import 'tailwindcss';
+@import './theme.css';
+
+@layer base {
+  html { background: var(--color-ash); color: var(--color-olive); font-family: var(--font-text); font-size: 106.25%; line-height: 1.55; scroll-padding-top: 6rem; -webkit-text-size-adjust: 100%; }
+  html[lang='ar'] { line-height: 1.8; }
+  body { min-height: 100dvh; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 400; line-height: 1.06; text-wrap: balance; }
+  html[lang='ar'] :is(h1, h2, h3) { line-height: 1.35; }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--color-lemon); color: var(--color-olive); }
+  :focus-visible { outline: 3px solid var(--focus, var(--color-beet)); outline-offset: 3px; }
+  .on-dark { --focus: var(--color-lemon); }
+  button, select, summary, label { cursor: pointer; }
+  /* An element switched off by a script always stays hidden, whatever its layout class. */
+  [hidden] { display: none !important; }
+}
+
+@utility btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 3rem;
+  padding: 0.6rem 1.6rem; border-radius: var(--radius-control); font-weight: 600; text-align: center;
+  background: var(--color-beet); color: var(--color-ash-light); transition: background-color 0.15s;
+  &:hover { background: var(--color-beet-dark); }
+}
+@utility btn-light { background: var(--color-lemon); color: var(--color-olive); &:hover { background: var(--color-ash-light); } }
+@utility btn-dark { background: var(--color-olive); color: var(--color-ash-light); &:hover { background: var(--color-beet-dark); } }
+@utility link {
+  font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.3em;
+  text-decoration-color: var(--color-lemon);
+  &:hover { text-decoration-color: currentColor; }
+}
+@utility field {
+  width: 100%; min-height: 3.25rem; padding: 0.65rem 0.9rem; border: 1.5px solid var(--color-smoke);
+  border-radius: var(--radius-field); background: var(--color-ash-light); color: var(--color-olive); font: inherit;
+  &:is(select) {
+    appearance: none; padding-inline-end: 2.75rem; background-repeat: no-repeat; background-size: 0.45rem 0.45rem;
+    background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(-45deg, transparent 50%, currentColor 50%);
+    background-position: right 1.45rem center, right 1rem center;
+  }
+  &:is([dir='rtl'] select) { background-position: left 1rem center, left 1.45rem center; }
+  &:disabled { color: var(--color-smoke); opacity: 1; }
+  &[aria-invalid='true'] { border-color: var(--color-alert); border-width: 2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

@@ -1,0 +1,29 @@
+---
+import { site, type Locale } from '../config/site';
+import { pick, useTexts } from '../lib/i18n';
+import { href, visiblePages, type PageKey } from '../lib/routes';
+import Address from './Address.astro';
+import ContactLinks from './ContactLinks.astro';
+import Hours from './Hours.astro';
+import Languages from './Languages.astro';
+interface Props { locale: Locale; page: PageKey; }
+const { locale, page } = Astro.props;
+const t = useTexts(locale);
+const social = Object.entries(site.social).filter(([, url]) => url);
+---
+<footer class="on-dark bg-olive px-gutter pt-20 pb-8 text-ash-light">
+  <p class="max-w-[16ch] font-display text-title leading-[1.1] rtl:leading-[1.4]">{t.footer.line}</p>
+  <div class="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1.1fr_auto]">
+    <div><Hours locale={locale} /></div>
+    <div><Address locale={locale} /><a class="link mt-3 inline-flex min-h-11 items-center" href={`${href('booking', locale)}#acces`}>{t.contact.title}</a></div>
+    <ContactLinks locale={locale} />
+    <nav aria-label={t.nav.label}>
+      <ul>{visiblePages().map((key) => <li><a href={href(key, locale)} class="inline-flex min-h-11 items-center underline-offset-4 hover:underline">{t.nav[key]}</a></li>)}</ul>
+    </nav>
+  </div>
+  <div class="mt-12 flex flex-wrap items-center gap-x-8 gap-y-2 border-t border-ash/25 pt-5">
+    <Languages locale={locale} page={page} />
+    {social.map(([name, url]) => <a href={url} target="_blank" rel="noopener" class="inline-flex min-h-11 items-center capitalize underline-offset-4 hover:underline">{name}</a>)}
+    <p class="ms-auto">© {new Date().getFullYear()} {pick(site.name, locale)}{site.agency.name && <>. {t.footer.agency}{' '}<a class="link" href={site.agency.url}>{site.agency.name}</a></>}</p>
+  </div>
+</footer>

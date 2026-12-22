@@ -1,0 +1,23 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import type { Locale } from '../config/site';
+import { formatPrice, pick, useTexts } from '../lib/i18n';
+interface Props { dish: CollectionEntry<'dishes'>; locale: Locale; detailed?: boolean; }
+const { dish, locale, detailed = false } = Astro.props;
+const { name, description, price, unit, diets, orderAhead } = dish.data;
+const t = useTexts(locale);
+// "Vegan" already says "vegetarian".
+const shown = diets.filter((d) => !(d === 'vegetarian' && diets.includes('vegan')));
+---
+<div class="grid grid-cols-[1fr_auto] items-baseline gap-x-6">
+  <h3 class="text-[1.4rem] leading-tight">{pick(name, locale)}</h3>
+  <p class="text-end font-semibold whitespace-nowrap text-beet tabular-nums">{formatPrice(price, locale)}</p>
+  <p class="mt-1 max-w-[52ch] text-smoke">{pick(description, locale)}</p>
+  {unit && <p class="text-end text-smoke">{pick(unit, locale)}</p>}
+  {detailed && (shown.length > 0 || orderAhead) && (
+    <p class="col-span-full mt-1.5 flex flex-wrap gap-x-4 text-[0.9rem]">
+      {orderAhead && <strong class="font-semibold text-beet">{t.menu.orderAhead}</strong>}
+      {shown.map((d) => <span>{t.diets[d]}</span>)}
+    </p>
+  )}
+</div>

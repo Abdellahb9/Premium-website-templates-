@@ -1,0 +1,183 @@
+{
+  "languageName": "Français",
+  "skip": "Aller au contenu",
+  "nav": {
+    "home": "Accueil",
+    "menu": "La carte",
+    "about": "La maison",
+    "gallery": "En images",
+    "booking": "Réserver",
+    "open": "Sommaire",
+    "close": "Fermer",
+    "label": "Pages du site",
+    "language": "Langue"
+  },
+  "meta": {
+    "home": {
+      "title": "Restaurant au feu de bois à Marrakech",
+      "description": "Pain au levain, tanjia et poissons grillés sortent d’un seul four à bois, à Guéliz. Voyez la carte et demandez votre table par WhatsApp."
+    },
+    "menu": {
+      "title": "La carte et les prix",
+      "description": "Tous les plats de Tafarnout avec leurs prix : pains, tanjia, grillades, légumes et desserts. Filtrez par régime : végétarien, végan, sans gluten."
+    },
+    "about": {
+      "title": "La maison et son four",
+      "description": "Un four en terre, du bois d’olivier et trois personnes qui le connaissent par cœur. L’histoire de Tafarnout, à Marrakech."
+    },
+    "gallery": {
+      "title": "Le restaurant en images",
+      "description": "Le feu, les plats et la salle de Tafarnout en photos, à Guéliz, Marrakech."
+    },
+    "booking": {
+      "title": "Réserver une table et nous trouver",
+      "description": "Demandez une table par WhatsApp en une minute. Adresse, horaires et plan de Tafarnout, à Guéliz, Marrakech."
+    }
+  },
+  "oven": {
+    "now": "Il est {time} à Marrakech",
+    "at": "À partir de {time}",
+    "pick": "La journée du four"
+  },
+  "home": {
+    "introTitle": "Un seul four, et tout y passe.",
+    "introText": "Le pain dans la chaleur du matin, les tanjias dans la cendre, le poisson contre la flamme. Nous n’avons ni gaz ni plaque : la carte suit le feu, et le feu suit la journée.",
+    "introLink": "Lire l’histoire de la maison",
+    "extractTitle": "Ce qu’on vient manger ici",
+    "extractLink": "Voir toute la carte",
+    "tanjiaTitle": "La jarre se commande la veille.",
+    "tanjiaText": "Une tanjia pour quatre passe la nuit dans la cendre. Dites-nous avant 20 h combien vous serez, on l’enterre pour vous et on l’ouvre à votre table.",
+    "tanjiaButton": "Commander la jarre par WhatsApp",
+    "tanjiaMessage": "Bonjour {name}, je voudrais commander une tanjia entière (pour quatre). Pour quel jour est-ce possible ?",
+    "quotesTitle": "À la sortie, on nous a dit"
+  },
+  "menu": {
+    "title": "La carte",
+    "intro": "Elle change avec le marché. Prix en dirhams, taxes et pain compris.",
+    "filters": "Filtrer la carte",
+    "category": "Partie de la carte",
+    "diet": "Régime",
+    "all": "Toute la carte",
+    "count": "{count} plats",
+    "countOne": "1 plat",
+    "none": "Aucun plat ne réunit ces critères.",
+    "reset": "Effacer les filtres",
+    "orderAhead": "À commander la veille",
+    "allergy": "Nos plats partagent un même four et une même cuisine : des traces d’allergènes sont possibles. Demandez-nous avant de commander."
+  },
+  "categories": {
+    "oven": "Pains du four",
+    "starters": "Pour commencer",
+    "tanjia": "Longue braise",
+    "grill": "Feu vif",
+    "garden": "Du potager",
+    "sweets": "Douceurs",
+    "drinks": "À boire"
+  },
+  "diets": {
+    "vegetarian": "Végétarien",
+    "vegan": "Végan",
+    "glutenFree": "Sans gluten",
+    "nutFree": "Sans fruits à coque"
+  },
+  "about": {
+    "title": "On a construit le four d’abord. Le restaurant est venu autour.",
+    "p1": "En tamazight, tafarnout désigne à la fois le four en terre et le pain qui en sort. Dans les villages de l’Atlas, on l’allume une fois, et toute la famille cuisine dans la même chaleur : le pain d’abord, le plat ensuite, les légumes dans ce qui reste.",
+    "p2": "Nous avons gardé cette logique, au milieu de Guéliz. Le four occupe le centre de la salle. Depuis n’importe quelle table, on voit ce qui y entre et ce qui en sort.",
+    "woodTitle": "Le bois",
+    "woodText": "De l’olivier taillé après la récolte, séché deux étés. Il brûle lentement et parfume peu : on doit sentir le pain, pas la fumée.",
+    "marketTitle": "Le marché",
+    "marketText": "Les légumes viennent de l’Ourika, le poisson d’Essaouira, le safran de Taliouine. Quand quelque chose manque, le plat quitte la carte.",
+    "teamTitle": "Autour du four"
+  },
+  "gallery": {
+    "title": "En images",
+    "intro": "Touchez une photo pour l’agrandir.",
+    "enlarge": "Agrandir",
+    "previous": "Photo précédente",
+    "next": "Photo suivante"
+  },
+  "booking": {
+    "title": "Réserver une table",
+    "intro": "Remplissez votre demande : WhatsApp s’ouvre avec le message déjà écrit. Votre table est réservée quand nous vous répondons.",
+    "name": "Votre nom",
+    "phone": "Votre téléphone",
+    "phoneHint": "Exemple : 06 00 00 00 00",
+    "date": "Jour",
+    "dateHint": "Fermé : {days}",
+    "time": "Heure",
+    "timeFirst": "Choisissez d’abord un jour",
+    "timeChoose": "Choisir une heure",
+    "guests": "Combien serez-vous ?",
+    "place": "Où préférez-vous être ?",
+    "places": {
+      "any": "Peu importe",
+      "oven": "Près du four",
+      "patio": "Dans le patio"
+    },
+    "note": "Un mot pour nous (facultatif)",
+    "jar": "Ajouter la jarre entière, à commander la veille ({price})",
+    "submit": "Écrire sur WhatsApp",
+    "byEmail": "Envoyer plutôt par e-mail",
+    "privacy": "Rien n’est enregistré sur ce site. Vos informations partent seulement avec le message que vous envoyez.",
+    "lunch": "Déjeuner",
+    "dinner": "Dîner",
+    "errors": {
+      "summary": "Il manque quelques informations :",
+      "name": "Indiquez votre nom.",
+      "phone": "Indiquez un numéro complet, de 9 à 15 chiffres.",
+      "date": "Choisissez un jour.",
+      "closed": "Nous sommes fermés ce jour-là, ou il n’y a plus d’heure disponible. Choisissez un autre jour.",
+      "range": "Choisissez un jour entre aujourd’hui et le {date}.",
+      "time": "Choisissez une heure.",
+      "jar": "La jarre se commande au moins un jour avant. Choisissez un autre jour ou retirez-la."
+    },
+    "after": {
+      "title": "Il reste à appuyer sur Envoyer",
+      "whatsapp": "Votre message est prêt dans WhatsApp. Il ne nous parviendra que lorsque vous l’enverrez depuis l’application.",
+      "email": "Votre message est prêt dans votre messagerie. Il ne nous parviendra que lorsque vous l’enverrez.",
+      "blocked": "Rien ne s’est ouvert ? Utilisez un de ces moyens :",
+      "open": "Ouvrir WhatsApp",
+      "mail": "Ouvrir l’e-mail",
+      "copy": "Copier le message",
+      "copied": "Message copié",
+      "copyFailed": "Copie impossible : sélectionnez le texte ci-dessous."
+    },
+    "message": {
+      "subject": "Demande de table, {date}",
+      "hello": "Bonjour {name}, je voudrais réserver une table.",
+      "name": "Nom",
+      "phone": "Téléphone",
+      "date": "Jour",
+      "time": "Heure",
+      "guests": "Personnes",
+      "place": "Placement",
+      "jar": "Avec la jarre entière (tanjia pour quatre)",
+      "note": "Remarque"
+    }
+  },
+  "contact": {
+    "title": "Nous trouver",
+    "address": "Adresse",
+    "hours": "Horaires",
+    "closed": "Fermé",
+    "directions": "Ouvrir l’itinéraire",
+    "showMap": "Afficher le plan",
+    "mapNote": "Le plan se charge depuis OpenStreetMap.",
+    "mapTitle": "Plan d’accès",
+    "phone": "Téléphone",
+    "phonePlaceholder": "Numéro à compléter",
+    "whatsapp": "Écrire sur WhatsApp",
+    "whatsappHello": "Bonjour {name}, j’ai une question.",
+    "email": "E-mail"
+  },
+  "footer": {
+    "line": "Le feu s’allume à six heures.",
+    "agency": "Site réalisé par"
+  },
+  "notFound": {
+    "title": "Cette page est partie en fumée.",
+    "text": "Le lien est ancien ou mal recopié.",
+    "link": "Revenir à l’accueil"
+  }
+}

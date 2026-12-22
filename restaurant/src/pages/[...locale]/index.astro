@@ -1,0 +1,85 @@
+---
+import { Picture } from 'astro:assets';
+import { getList } from '../../lib/content';
+import Base from '../../layouts/Base.astro';
+import OvenDay from '../../components/OvenDay.astro';
+import DishRow from '../../components/DishRow.astro';
+import heroPhoto from '../../assets/photos/braise.jpg';
+import firePhoto from '../../assets/photos/brochettes.jpg';
+import breadPhoto from '../../assets/photos/pains-panier.jpg';
+import fishPhoto from '../../assets/photos/poisson-grille.jpg';
+import lemonPhoto from '../../assets/photos/citrons.jpg';
+import { site, type Locale } from '../../config/site';
+import { fill, pick, useTexts } from '../../lib/i18n';
+import { href, localePaths } from '../../lib/routes';
+import { whatsappLink } from '../../lib/message';
+export const getStaticPaths = localePaths;
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const t = useTexts(locale);
+const { sections } = site;
+const featured = (await getList('dishes')).filter((d) => d.data.featured);
+const quotes = await getList('testimonials');
+const jar = whatsappLink(fill(t.home.tanjiaMessage, { name: pick(site.name, locale) }), site.contact.whatsapp);
+const alt = {
+  fire: { fr: 'Brochettes de viande et d’oignon sur le feu', ar: 'قطبان اللحم والبصل على النار', en: 'Meat and onion skewers over the fire' },
+  bread: { fr: 'Petits pains farinés dans un panier', ar: 'خبيزات مرشوشة بالدقيق في سلة', en: 'Floured rolls in a basket' },
+  fish: { fr: 'Poisson entier serré dans une grille au-dessus du feu', ar: 'سمكة كاملة داخل شواية فوق النار', en: 'Whole fish held in a grill over the fire' },
+};
+---
+<Base locale={locale} page="home" image={heroPhoto}>
+  {sections.ovenTimeline ? <OvenDay locale={locale} /> : (
+    <section class="px-gutter py-section"><h1 class="max-w-[14ch] text-hero">{t.meta.home.title}</h1><a href={href('booking', locale)} class="btn mt-8">{t.booking.title}</a></section>
+  )}
+
+  <section class="grid gap-y-12 py-section lg:grid-cols-12 lg:gap-x-8">
+    <div class="px-gutter lg:col-span-7">
+      <h2 class="max-w-[12ch] text-title">{t.home.introTitle}</h2>
+      <p class="mt-6 max-w-[50ch] text-lead">{t.home.introText}</p>
+      <a href={href('about', locale)} class="link mt-6 inline-flex min-h-11 items-center">{t.home.introLink}</a>
+    </div>
+    <Picture src={breadPhoto} alt={pick(alt.bread, locale)} formats={['avif', 'webp']} widths={[320, 520, 800]} sizes="(min-width: 1024px) 26vw, 55vw" quality={62}
+      class="aspect-4/5 w-full object-cover object-bottom" pictureAttributes={{ class: 'ms-gutter w-[55%] lg:col-span-4 lg:col-start-9 lg:me-gutter lg:ms-0 lg:w-auto lg:self-end' }} />
+    <Picture src={firePhoto} alt={pick(alt.fire, locale)} formats={['avif', 'webp']} widths={[480, 800, 1200, 1700]} sizes="(min-width: 1024px) 66vw, 92vw" quality={60}
+      class="aspect-3/2 w-full object-cover object-[50%_62%] lg:aspect-21/9" pictureAttributes={{ class: '-mt-28 ms-auto w-[78%] lg:col-span-full lg:mt-0 lg:w-[76%]' }} />
+  </section>
+
+  {sections.menuExtract && (
+    <section class="grid gap-y-10 pb-section lg:grid-cols-12 lg:gap-x-8">
+      <div class="relative lg:col-span-5">
+        <Picture src={fishPhoto} alt={pick(alt.fish, locale)} formats={['avif', 'webp']} widths={[480, 800, 1200]} sizes="(min-width: 1024px) 42vw, 100vw" quality={60} class="aspect-4/3 w-full object-cover lg:sticky lg:top-24 lg:aspect-3/4" />
+      </div>
+      <div class="px-gutter lg:col-span-6 lg:col-start-7 lg:ps-0">
+        <h2 class="max-w-[13ch] text-title">{t.home.extractTitle}</h2>
+        <ul class="mt-9 grid gap-7">{featured.map((dish) => <li><DishRow dish={dish} locale={locale} /></li>)}</ul>
+        <a href={href('menu', locale)} class="btn btn-dark mt-10">{t.home.extractLink}</a>
+      </div>
+    </section>
+  )}
+
+  {sections.tanjiaOrder && (
+    <section class="grid bg-lemon lg:grid-cols-[1fr_38%]">
+      <div class="px-gutter py-16 lg:py-24">
+        <h2 class="max-w-[14ch] text-title">{t.home.tanjiaTitle}</h2>
+        <p class="mt-6 max-w-[50ch] text-lead">{t.home.tanjiaText}</p>
+        <a href={jar} target="_blank" rel="noopener" class="btn btn-dark mt-8">{t.home.tanjiaButton}</a>
+      </div>
+      <Picture src={lemonPhoto} alt="" formats={['avif', 'webp']} widths={[480, 800, 1100]} sizes="(min-width: 1024px) 38vw, 100vw" quality={60} class="aspect-3/2 h-full w-full object-cover object-right lg:aspect-auto" pictureAttributes={{ class: 'relative block min-h-0 lg:h-full' }} />
+    </section>
+  )}
+
+  {sections.testimonials && (
+    <section class="px-gutter py-section">
+      <h2 class="text-heading">{t.home.quotesTitle}</h2>
+      <div class="mt-8 grid gap-x-12 gap-y-10 lg:grid-cols-[1.7fr_1fr]">
+        {quotes.map((q, i) => (
+          <figure class:list={[i === 0 && 'lg:row-span-2']}>
+            <blockquote class:list={['font-display text-balance', i === 0 ? 'max-w-[17ch] text-title leading-[1.08] rtl:leading-[1.35]' : 'text-heading leading-snug']}>{pick(q.data.quote, locale)}</blockquote>
+            <figcaption class="mt-3 text-smoke">{pick(q.data.author, locale)}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  )}
+
+</Base>

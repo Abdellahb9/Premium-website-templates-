@@ -1,0 +1,61 @@
+---
+import { Picture } from 'astro:assets';
+import { getList } from '../../lib/content';
+import Base from '../../layouts/Base.astro';
+import fire from '../../assets/photos/braise.jpg';
+import bread from '../../assets/photos/pain.jpg';
+import market from '../../assets/photos/marche.jpg';
+import sardines from '../../assets/photos/sardines.jpg';
+import { site, type Locale } from '../../config/site';
+import { pick, useTexts } from '../../lib/i18n';
+import { href, localePaths } from '../../lib/routes';
+export const getStaticPaths = localePaths;
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const t = useTexts(locale);
+const team = await getList('team');
+const alt = {
+  fire: { fr: 'Viande qui grille dans la fumée au-dessus des braises', ar: 'لحم يُشوى وسط الدخان فوق الجمر', en: 'Meat grilling in the smoke above the embers' },
+  bread: { fr: 'Miche au levain, croûte dorée', ar: 'خبزة بالخميرة البلدية بقشرة ذهبية', en: 'Sourdough loaf with a golden crust' },
+  market: { fr: 'Poivrons et choux-fleurs dans des paniers au marché', ar: 'فلفل وشيفلور في سلال السوق', en: 'Peppers and cauliflowers in market baskets' },
+  sardines: { fr: 'Sardines fraîches serrées sur un étal', ar: 'سردين طري مصفوف في السوق', en: 'Fresh sardines packed on a market stall' },
+};
+const formats: ('avif' | 'webp')[] = ['avif', 'webp'];
+---
+<Base locale={locale} page="about" image={fire}>
+  <div class="px-gutter pt-10 pb-10 lg:pt-20 lg:pb-16"><h1 class="max-w-[19ch] text-hero">{t.about.title}</h1></div>
+  <Picture src={fire} alt={pick(alt.fire, locale)} formats={formats} widths={[480, 800, 1200, 1800, 2400]} sizes="(min-width: 1024px) 88vw, 100vw" quality={60} loading="eager" fetchpriority="high" class="ms-auto aspect-4/3 w-full object-cover sm:aspect-21/9 lg:w-[88%]" />
+
+  <section class="grid gap-y-12 px-gutter py-section lg:grid-cols-12 lg:gap-x-8">
+    <div class="grid content-start gap-6 text-lead lg:col-span-6"><p>{t.about.p1}</p><p>{t.about.p2}</p></div>
+    <Picture src={bread} alt={pick(alt.bread, locale)} formats={formats} widths={[360, 600, 900]} sizes="(min-width: 1024px) 34vw, 75vw" quality={62} class="ms-auto aspect-4/5 w-3/4 object-cover lg:w-full" pictureAttributes={{ class: 'lg:col-span-4 lg:col-start-9' }} />
+  </section>
+
+  <section class="bg-olive text-ash-light">
+    <div class="grid lg:grid-cols-[58%_1fr]">
+      <Picture src={sardines} alt={pick(alt.sardines, locale)} formats={formats} widths={[480, 800, 1200]} sizes="(min-width: 1024px) 58vw, 100vw" quality={58} class="aspect-3/2 h-full w-full object-cover" />
+      <div class="grid content-center gap-12 px-gutter py-16 lg:px-14">
+        <div><h2 class="text-title">{t.about.marketTitle}</h2><p class="mt-4 max-w-[44ch] text-lead">{t.about.marketText}</p></div>
+        <div><h2 class="text-title">{t.about.woodTitle}</h2><p class="mt-4 max-w-[44ch] text-lead">{t.about.woodText}</p></div>
+      </div>
+    </div>
+  </section>
+
+  {site.sections.team && (
+    <section class="grid gap-y-12 pt-section lg:pb-section lg:grid-cols-12 lg:gap-x-8">
+      <div class="px-gutter lg:col-span-7">
+        <h2 class="text-title">{t.about.teamTitle}</h2>
+        <ul class="mt-10 grid gap-10">
+          {team.map(({ data }) => (
+            <li class="grid gap-x-8 gap-y-2 sm:grid-cols-[14rem_1fr]">
+              <div><h3 class="text-heading">{pick(data.name, locale)}</h3><p class="mt-1 text-beet">{pick(data.role, locale)}</p></div>
+              <p class="max-w-[44ch] text-lead">{pick(data.text, locale)}</p>
+            </li>
+          ))}
+        </ul>
+        <a href={href('booking', locale)} class="btn mt-12">{t.booking.title}</a>
+      </div>
+      <Picture src={market} alt={pick(alt.market, locale)} formats={formats} widths={[480, 800, 1100]} sizes="(min-width: 1024px) 34vw, 100vw" quality={60} class="aspect-3/2 h-full w-full object-cover lg:aspect-3/4" pictureAttributes={{ class: 'lg:col-span-4 lg:col-start-9' }} />
+    </section>
+  )}
+</Base>

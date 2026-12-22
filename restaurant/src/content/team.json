@@ -1,0 +1,59 @@
+[
+  {
+    "id": "chef",
+    "sample": true,
+    "name": {
+      "fr": "Zineb Aït Oumghar",
+      "ar": "زينب آيت أومغار",
+      "en": "Zineb Aït Oumghar"
+    },
+    "role": {
+      "fr": "Cheffe",
+      "ar": "رئيسة المطبخ",
+      "en": "Chef"
+    },
+    "text": {
+      "fr": "A appris le four chez sa grand-mère, à Imlil. Goûte le pain avant tout le monde.",
+      "ar": "تعلّمت الفرن عند جدتها في إمليل. وهي أول من يذوق الخبز كل صباح.",
+      "en": "Learned the oven from her grandmother in Imlil. Tastes the bread before anyone else."
+    }
+  },
+  {
+    "id": "fire",
+    "sample": true,
+    "name": {
+      "fr": "Brahim Lahbabi",
+      "ar": "إبراهيم لحبابي",
+      "en": "Brahim Lahbabi"
+    },
+    "role": {
+      "fr": "Maître du feu",
+      "ar": "معلّم النار",
+      "en": "Fire keeper"
+    },
+    "text": {
+      "fr": "Allume à six heures, couvre la braise à minuit. Reconnaît le bois à l’odeur.",
+      "ar": "يشعل النار في السادسة صباحا ويغطّي الجمر عند منتصف الليل. يعرف الحطب من رائحته.",
+      "en": "Lights the fire at six, covers the embers at midnight. Knows wood by its smell."
+    }
+  },
+  {
+    "id": "room",
+    "sample": true,
+    "name": {
+      "fr": "Salma Benkirane",
+      "ar": "سلمى بنكيران",
+      "en": "Salma Benkirane"
+    },
+    "role": {
+      "fr": "Responsable de salle",
+      "ar": "مسؤولة القاعة",
+      "en": "Front of house"
+    },
+    "text": {
+      "fr": "C’est elle qui répond à vos messages et garde la table près du four.",
+      "ar": "هي التي تجيب على رسائلكم وتحجز لكم الطاولة القريبة من الفرن.",
+      "en": "She answers your messages and holds the table by the oven."
+    }
+  }
+]

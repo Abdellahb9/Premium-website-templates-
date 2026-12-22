@@ -1,0 +1,687 @@
+[
+  {
+    "id": "pain-tafarnout",
+    "category": "oven",
+    "name": {
+      "fr": "Pain tafarnout",
+      "ar": "خبز تافرنوت",
+      "en": "Tafarnout bread"
+    },
+    "description": {
+      "fr": "Semoule et blé au levain, cuit sur les pierres. Huile d’olive nouvelle.",
+      "ar": "سميد وقمح بالخميرة البلدية، يُخبز على الحجر الساخن ويُقدَّم مع زيت زيتون جديدة.",
+      "en": "Sourdough of semolina and wheat, baked on hot stones. New-season olive oil."
+    },
+    "price": 25,
+    "featured": true,
+    "diets": [
+      "vegetarian",
+      "vegan",
+      "nutFree"
+    ],
+    "photo": "../assets/photos/pain.jpg",
+    "photoAlt": {
+      "fr": "Miche au levain, croûte dorée, posée sur une grille",
+      "ar": "خبزة بالخميرة البلدية بقشرة ذهبية فوق شبكة",
+      "en": "Sourdough loaf with a golden crust on a rack"
+    }
+  },
+  {
+    "id": "batbout-kefta",
+    "category": "oven",
+    "name": {
+      "fr": "Batbout à la kefta",
+      "ar": "بطبوط بالكفتة",
+      "en": "Kefta batbout"
+    },
+    "description": {
+      "fr": "Petit pain moelleux, kefta au cumin, œuf coulant, oignon rouge.",
+      "ar": "خبز طري محشو بكفتة بالكامون وبيضة سائلة وبصل أحمر.",
+      "en": "Soft griddle bread, cumin kefta, runny egg, red onion."
+    },
+    "price": 65,
+    "diets": [
+      "nutFree"
+    ]
+  },
+  {
+    "id": "msemen-oignon",
+    "category": "oven",
+    "name": {
+      "fr": "Msemen à l’oignon",
+      "ar": "مسمن بالبصلة",
+      "en": "Onion msemen"
+    },
+    "description": {
+      "fr": "Feuilleté au beurre, oignons fondus, persil et paprika doux.",
+      "ar": "مسمن مورّق بالزبدة، محشو بالبصل المعسّل والمعدنوس والفلفل الحلو.",
+      "en": "Flaky buttered flatbread, melted onions, parsley and sweet paprika."
+    },
+    "price": 45,
+    "diets": [
+      "vegetarian",
+      "nutFree"
+    ]
+  },
+  {
+    "id": "medfouna",
+    "category": "oven",
+    "name": {
+      "fr": "Medfouna de Rissani",
+      "ar": "مدفونة الريصاني",
+      "en": "Rissani medfouna"
+    },
+    "description": {
+      "fr": "Le grand pain farci du Tafilalet : bœuf haché au couteau, œufs, amandes.",
+      "ar": "خبزة تافيلالت المحشوة بلحم البقر المفروم بالسكين والبيض واللوز.",
+      "en": "The great stuffed bread of the Tafilalet: hand-chopped beef, eggs, almonds."
+    },
+    "price": 120,
+    "unit": {
+      "fr": "pour deux",
+      "ar": "لشخصين",
+      "en": "for two"
+    },
+    "diets": []
+  },
+  {
+    "id": "zaalouk",
+    "category": "starters",
+    "name": {
+      "fr": "Zaalouk sous la cendre",
+      "ar": "زعلوك مشوي في الرماد",
+      "en": "Ash-roasted zaalouk"
+    },
+    "description": {
+      "fr": "Aubergines brûlées dans la cendre, tomate, ail, huile d’olive.",
+      "ar": "باذنجان مشوي وسط الرماد، مطيشة وثوم وزيت الزيتون.",
+      "en": "Aubergines burnt in the ashes, tomato, garlic, olive oil."
+    },
+    "price": 45,
+    "featured": true,
+    "diets": [
+      "vegetarian",
+      "vegan",
+      "glutenFree",
+      "nutFree"
+    ]
+  },
+  {
+    "id": "taktouka",
+    "category": "starters",
+    "name": {
+      "fr": "Taktouka",
+      "ar": "تكتوكة",
+      "en": "Taktouka"
+    },
+    "description": {
+      "fr": "Poivrons verts grillés au feu, tomates longtemps réduites.",
+      "ar": "فلفل أخضر مشوي على النار مع مطيشة مطبوخة على مهل.",
+      "en": "Fire-grilled green peppers in slowly reduced tomatoes."
+    },
+    "price": 45,
+    "diets": [
+      "vegetarian",
+      "vegan",
+      "glutenFree",
+      "nutFree"
+    ]
+  },
+  {
+    "id": "carottes",
+    "category": "starters",
+    "name": {
+      "fr": "Carottes au cumin",
+      "ar": "خيزو بالكامون",
+      "en": "Cumin carrots"
+    },
+    "description": {
+      "fr": "Rôties entières dans la braise, jus d’orange, coriandre.",
+      "ar": "خيزو كامل مشوي في الجمر، عصير الليمون الحلو وقزبر.",
+      "en": "Roasted whole in the embers, orange juice, coriander."
+    },
+    "price": 45,
+    "diets": [
+      "vegetarian",
+      "vegan",
+      "glutenFree",
+      "nutFree"
+    ],
+    "photo": "../assets/photos/carottes.jpg",
+    "photoAlt": {
+      "fr": "Carottes rôties entières et pois chiches dans une poêle noire",
+      "ar": "خيزو محمّر كامل مع الحمص في مقلاة سوداء",
+      "en": "Whole roast carrots and chickpeas in a black pan"
+    }
+  },
+  {
+    "id": "briouates",
+    "category": "starters",
+    "name": {
+      "fr": "Briouates au chèvre",
+      "ar": "بريوات بجبن الماعز",
+      "en": "Goat’s cheese briouates"
+    },
+    "description": {
+      "fr": "Fromage frais de l’Ourika, menthe, miel de thym.",
+      "ar": "جبن ماعز طري من أوريكا، نعناع وعسل الزعتر.",
+      "en": "Fresh cheese from the Ourika valley, mint, thyme honey."
+    },
+    "price": 60,
+    "diets": [
+      "vegetarian",
+      "nutFree"
+    ]
+  },
+  {
+    "id": "harira",
+    "category": "starters",
+    "name": {
+      "fr": "Harira sans viande",
+      "ar": "حريرة بلا لحم",
+      "en": "Meatless harira"
+    },
+    "description": {
+      "fr": "Tomate, lentilles, pois chiches et céleri. Citron à presser.",
+      "ar": "مطيشة وعدس وحمص وكرافس، مع حامض للعصر.",
+      "en": "Tomato, lentils, chickpeas and celery. Lemon to squeeze."
+    },
+    "price": 40,
+    "diets": [
+      "vegetarian",
+      "vegan",
+      "nutFree"
+    ]
+  },
+  {
+    "id": "bissara",
+    "category": "starters",
+    "name": {
+      "fr": "Bissara",
+      "ar": "بيصارة",
+      "en": "Bissara"
+    },
+    "description": {
+      "fr": "Fèves sèches cuites la nuit, cumin, piment, huile d’olive.",
+      "ar": "فول يابس يُطهى طول الليل، كامون وسودانية وزيت الزيتون.",
+      "en": "Dried broad beans cooked overnight, cumin, chilli, olive oil."
+    },
+    "price": 35,
+    "diets": [
+      "vegetarian",
+      "vegan",
+      "glutenFree",
+      "nutFree"
+    ]
+  },
+  {
+    "id": "tanjia",
+    "category": "tanjia",
+    "name": {
+      "fr": "Tanjia marrakchia",
+      "ar": "طنجية مراكشية",
+      "en": "Tanjia marrakchia"
+    },
+    "description": {
+      "fr": "Jarret de bœuf, citron confit, smen et cumin. Une nuit dans la cendre.",
+      "ar": "ملج البقر بالحامض المصيّر والسمن والكامون، ليلة كاملة في الرماد.",
+      "en": "Beef shank, preserved lemon, aged butter and cumin. One night in the ashes."
+    },
+    "price": 160,
+    "featured": true,
+    "diets": [
+      "glutenFree",
+      "nutFree"
+    ]
+  },
+  {
+    "id": "tanjia-jarre",
+    "category": "tanjia",
+    "name": {
+      "fr": "La jarre entière",
+      "ar": "الطنجية كاملة",
+      "en": "The whole jar"
+    },
+    "description": {
+      "fr": "La tanjia ouverte à table, avec pains et salades.",
+      "ar": "تُفتح الطنجية على الطاولة، مع الخبز والسلطات.",
+      "en": "The tanjia opened at your table, with breads and salads."
+    },
+    "price": 580,
+    "unit": {
+      "fr": "pour quatre",
+      "ar": "لأربعة أشخاص",
+      "en": "for four"
+    },
+    "orderAhead": true,
+    "diets": [
+      "glutenFree",
+      "nutFree"
+    ]
+  },
+  {
+    "id": "souris-agneau",
+    "category": "tanjia",
+    "name": {
+      "fr": "Souris d’agneau de sept heures",
+      "ar": "موزة الخروف، سبع ساعات",
+      "en": "Seven-hour lamb shank"
+    },
+    "description": {
+      "fr": "Agneau de l’Atlas, champignons, jus réduit, persil.",
+      "ar": "خروف من الأطلس وفطر ومرق مركّز ومعدنوس.",
+      "en": "Atlas lamb, mushrooms, reduced juices, parsley."
+    },
+    "price": 180,
+    "featured": true,
+    "diets": [
+      "glutenFree",
+      "nutFree"
+    ],
+    "photo": "../assets/photos/souris-agneau.jpg",
+    "photoAlt": {
+      "fr": "Souris d’agneau confites, champignons et persil",
+      "ar": "موزات الخروف المطهوة ببطء مع الفطر والمعدنوس",
+      "en": "Slow-cooked lamb shanks with mushrooms and parsley"
+    }
+  },
+  {
+    "id": "poulet-citron",
+    "category": "tanjia",
+    "name": {
+      "fr": "Poulet beldi au citron confit",
+      "ar": "دجاج بلدي بالحامض المصيّر",
+      "en": "Farm chicken, preserved lemon"
+    },
+    "description": {
+      "fr": "Tagine au four, olives violettes, safran de Taliouine.",
+      "ar": "طاجين في الفرن بالزيتون البنفسجي وزعفران تالوين.",
+      "en": "Oven tagine, purple olives, Taliouine saffron."
+    },
+    "price": 130,
+    "diets": [
+      "glutenFree",
+      "nutFree"
+    ]
+  },
+  {
+    "id": "kefta-oeufs",
+    "category": "tanjia",
+    "name": {
+      "fr": "Tagine de kefta aux œufs",
+      "ar": "طاجين الكفتة بالبيض",
+      "en": "Kefta and egg tagine"
+    },
+    "description": {
+      "fr": "Boulettes au persil, tomate relevée, deux œufs.",
+      "ar": "كويرات بالمعدنوس في مطيشة حارة قليلا، مع بيضتين.",
+      "en": "Parsley meatballs, spiced tomato, two eggs."
+    },
+    "price": 110,
+    "diets": [
+      "glutenFree",
+      "nutFree"
+    ]
+  },
+  {
+    "id": "daurade",
+    "category": "grill",
+    "name": {
+      "fr": "Daurade à la chermoula",
+      "ar": "دوراد بالشرمولة",
+      "en": "Sea bream with chermoula"
+    },
+    "description": {
+      "fr": "Entière, arrivée d’Essaouira le matin, grillée sur l’arête.",
+      "ar": "سمكة كاملة تصل من الصويرة صباحا وتُشوى بعظمها.",
+      "en": "Whole, in from Essaouira that morning, grilled on the bone."
+    },
+    "price": 170,
+    "featured": true,
+    "diets": [
+      "glutenFree",
+      "nutFree"
+    ],
+    "photo": "../assets/photos/poisson-grille.jpg",
+    "photoAlt": {
+      "fr": "Poisson entier serré dans une grille au-dessus du feu",
+      "ar": "سمكة كاملة داخل شواية فوق النار",
+      "en": "Whole fish held in a grill over the fire"
+    }
+  },
+  {
+    "id": "sardines",
+    "category": "grill",
+    "name": {
+      "fr": "Sardines mariées",
+      "ar": "سردين مزوّج",
+      "en": "Paired sardines"
+    },
+    "description": {
+      "fr": "Deux filets, une farce de coriandre et d’ail, le feu.",
+      "ar": "شريحتان بينهما قزبر وثوم، ثم النار.",
+      "en": "Two fillets, coriander and garlic between them, then fire."
+    },
+    "price": 85,
+    "diets": [
+      "glutenFree",
+      "nutFree"
+    ]
+  },
+  {
+    "id": "brochettes-boeuf",
+    "category": "grill",
+    "name": {
+      "fr": "Brochettes de bœuf",
+      "ar": "قطبان لحم البقر",
+      "en": "Beef skewers"
+    },
+    "description": {
+      "fr": "Filet mariné une nuit, oignon, sel au cumin.",
+      "ar": "فيلي متبّل ليلة كاملة، بصل وملح بالكامون.",
+      "en": "Fillet marinated overnight, onion, cumin salt."
+    },
+    "price": 140,
+    "diets": [
+      "glutenFree",
+      "nutFree"
+    ]
+  },
+  {
+    "id": "cotelettes",
+    "category": "grill",
+    "name": {
+      "fr": "Côtelettes d’agneau au thym",
+      "ar": "كوطليط الخروف بالزعتر",
+      "en": "Lamb chops with thyme"
+    },
+    "description": {
+      "fr": "Cuites vite, au plus près des flammes.",
+      "ar": "تُشوى بسرعة قريبا من اللهب.",
+      "en": "Cooked fast, right by the flames."
+    },
+    "price": 165,
+    "diets": [
+      "glutenFree",
+      "nutFree"
+    ]
+  },
+  {
+    "id": "poulpe",
+    "category": "grill",
+    "name": {
+      "fr": "Poulpe à la braise",
+      "ar": "أخطبوط على الجمر",
+      "en": "Ember octopus"
+    },
+    "description": {
+      "fr": "Pommes de terre à la cendre, paprika fumé, citron.",
+      "ar": "بطاطس مطهوة في الرماد، فلفل مدخّن وحامض.",
+      "en": "Ash-baked potatoes, smoked paprika, lemon."
+    },
+    "price": 150,
+    "diets": [
+      "glutenFree",
+      "nutFree"
+    ]
+  },
+  {
+    "id": "couscous",
+    "category": "garden",
+    "name": {
+      "fr": "Couscous aux sept légumes",
+      "ar": "كسكس بسبع خضار",
+      "en": "Seven-vegetable couscous"
+    },
+    "description": {
+      "fr": "Le vendredi midi seulement. Bouillon de légumes, tfaya d’oignons.",
+      "ar": "يوم الجمعة وقت الغداء فقط. مرق خضار وتفاية البصل.",
+      "en": "Friday lunch only. Vegetable broth, sweet onion tfaya."
+    },
+    "price": 110,
+    "diets": [
+      "vegetarian",
+      "vegan",
+      "nutFree"
+    ]
+  },
+  {
+    "id": "tagine-pruneaux",
+    "category": "garden",
+    "name": {
+      "fr": "Tagine de courge aux pruneaux",
+      "ar": "طاجين القرعة بالبرقوق",
+      "en": "Squash and prune tagine"
+    },
+    "description": {
+      "fr": "Oignons confits, cannelle, amandes grillées.",
+      "ar": "بصل معسّل وقرفة ولوز محمّص.",
+      "en": "Slow-cooked onions, cinnamon, toasted almonds."
+    },
+    "price": 95,
+    "diets": [
+      "vegetarian",
+      "vegan",
+      "glutenFree"
+    ]
+  },
+  {
+    "id": "chou-fleur",
+    "category": "garden",
+    "name": {
+      "fr": "Chou-fleur entier rôti",
+      "ar": "شيفلور كامل محمّر",
+      "en": "Whole roast cauliflower"
+    },
+    "description": {
+      "fr": "Noirci au four, chermoula verte, citron confit.",
+      "ar": "محمّر في الفرن مع شرمولة خضراء وحامض مصيّر.",
+      "en": "Blackened in the oven, green chermoula, preserved lemon."
+    },
+    "price": 90,
+    "featured": true,
+    "diets": [
+      "vegetarian",
+      "vegan",
+      "glutenFree",
+      "nutFree"
+    ],
+    "photo": "../assets/photos/marche.jpg",
+    "photoAlt": {
+      "fr": "Poivrons et choux-fleurs au marché",
+      "ar": "فلفل وشيفلور في السوق",
+      "en": "Peppers and cauliflowers at the market"
+    }
+  },
+  {
+    "id": "betteraves",
+    "category": "garden",
+    "name": {
+      "fr": "Betteraves au lben",
+      "ar": "باربا باللبن",
+      "en": "Beetroot with lben"
+    },
+    "description": {
+      "fr": "Cuites dans la cendre, lait fermenté, aneth.",
+      "ar": "مطهوة في الرماد، مع لبن بلدي وشبت.",
+      "en": "Baked in the ashes, fermented milk, dill."
+    },
+    "price": 75,
+    "diets": [
+      "vegetarian",
+      "glutenFree",
+      "nutFree"
+    ]
+  },
+  {
+    "id": "oranges",
+    "category": "sweets",
+    "name": {
+      "fr": "Oranges à la cannelle",
+      "ar": "ليمون بالقرفة",
+      "en": "Cinnamon oranges"
+    },
+    "description": {
+      "fr": "Eau de fleur d’oranger, menthe, un tour de moulin.",
+      "ar": "ماء الزهر ونعناع ورشّة قرفة.",
+      "en": "Orange-blossom water, mint, freshly ground cinnamon."
+    },
+    "price": 45,
+    "featured": true,
+    "diets": [
+      "vegetarian",
+      "vegan",
+      "glutenFree",
+      "nutFree"
+    ],
+    "photo": "../assets/photos/oranges-coupees.jpg",
+    "photoAlt": {
+      "fr": "Tranches d’orange vues de très près",
+      "ar": "شرائح ليمون حلو عن قرب",
+      "en": "Orange slices seen very close"
+    }
+  },
+  {
+    "id": "pastilla-lait",
+    "category": "sweets",
+    "name": {
+      "fr": "Pastilla au lait",
+      "ar": "بسطيلة بالحليب",
+      "en": "Milk pastilla"
+    },
+    "description": {
+      "fr": "Feuilles croustillantes, crème légère, amandes concassées.",
+      "ar": "أوراق مقرمشة وكريمة خفيفة ولوز مهرمش.",
+      "en": "Crisp leaves, light custard, crushed almonds."
+    },
+    "price": 60,
+    "diets": [
+      "vegetarian"
+    ]
+  },
+  {
+    "id": "mhancha",
+    "category": "sweets",
+    "name": {
+      "fr": "M’hancha",
+      "ar": "محنشة",
+      "en": "M’hancha"
+    },
+    "description": {
+      "fr": "Serpentin d’amandes à la fleur d’oranger, encore tiède.",
+      "ar": "لفائف اللوز بماء الزهر، تُقدَّم دافئة.",
+      "en": "Almond coil with orange blossom, still warm."
+    },
+    "price": 55,
+    "diets": [
+      "vegetarian"
+    ]
+  },
+  {
+    "id": "dattes-amlou",
+    "category": "sweets",
+    "name": {
+      "fr": "Dattes rôties, amlou",
+      "ar": "تمر محمّر وأملو",
+      "en": "Roast dates, amlou"
+    },
+    "description": {
+      "fr": "Medjool du Drâa, pâte d’amandes et d’argan au miel.",
+      "ar": "مجهول من درعة مع أملو اللوز والأركان والعسل.",
+      "en": "Medjool from the Drâa, almond and argan paste with honey."
+    },
+    "price": 55,
+    "diets": [
+      "vegetarian",
+      "glutenFree"
+    ]
+  },
+  {
+    "id": "the-menthe",
+    "category": "drinks",
+    "name": {
+      "fr": "Thé à la menthe",
+      "ar": "أتاي بالنعناع",
+      "en": "Mint tea"
+    },
+    "description": {
+      "fr": "Menthe du jour, chiba en hiver. Sucré ou non.",
+      "ar": "نعناع اليوم، والشيبة في الشتاء. بالسكر أو بدونه.",
+      "en": "Mint picked that day, wormwood in winter. Sweet or not."
+    },
+    "price": 25,
+    "diets": [
+      "vegetarian",
+      "vegan",
+      "glutenFree",
+      "nutFree"
+    ]
+  },
+  {
+    "id": "jus-orange",
+    "category": "drinks",
+    "name": {
+      "fr": "Orange pressée",
+      "ar": "عصير الليمون",
+      "en": "Fresh orange juice"
+    },
+    "description": {
+      "fr": "Pressée à la commande.",
+      "ar": "يُعصر عند الطلب.",
+      "en": "Squeezed when you order."
+    },
+    "price": 30,
+    "diets": [
+      "vegetarian",
+      "vegan",
+      "glutenFree",
+      "nutFree"
+    ]
+  },
+  {
+    "id": "lait-amande",
+    "category": "drinks",
+    "name": {
+      "fr": "Lait d’amandes",
+      "ar": "حليب اللوز",
+      "en": "Almond milk"
+    },
+    "description": {
+      "fr": "Amandes fraîchement moulues, lait, fleur d’oranger.",
+      "ar": "لوز مطحون طازج وحليب وماء الزهر.",
+      "en": "Freshly ground almonds, milk, orange blossom."
+    },
+    "price": 35,
+    "diets": [
+      "vegetarian",
+      "glutenFree"
+    ]
+  },
+  {
+    "id": "cafe-epices",
+    "category": "drinks",
+    "name": {
+      "fr": "Café aux épices",
+      "ar": "قهوة معطّرة",
+      "en": "Spiced coffee"
+    },
+    "description": {
+      "fr": "Cannelle, cardamome, poivre noir.",
+      "ar": "قرفة وقاقلة وإبزار.",
+      "en": "Cinnamon, cardamom, black pepper."
+    },
+    "price": 25,
+    "diets": [
+      "vegetarian",
+      "vegan",
+      "glutenFree",
+      "nutFree"
+    ],
+    "photo": "../assets/photos/cafe-dattes.jpg",
+    "photoAlt": {
+      "fr": "Tasse de café au lait et dattes",
+      "ar": "فنجان قهوة بالحليب مع التمر",
+      "en": "Cup of milky coffee with dates"
+    }
+  }
+]

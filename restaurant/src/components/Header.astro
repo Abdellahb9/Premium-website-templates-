@@ -1,0 +1,52 @@
+---
+import type { Locale } from '../config/site';
+import { useTexts } from '../lib/i18n';
+import { href, visiblePages, type PageKey } from '../lib/routes';
+import Languages from './Languages.astro';
+import SiteName from './SiteName.astro';
+interface Props { locale: Locale; page: PageKey; }
+const { locale, page } = Astro.props;
+const t = useTexts(locale);
+---
+<header class="sticky top-0 z-30 flex h-18 items-center gap-2 bg-ash px-gutter sm:gap-6">
+  <a href={href('home', locale)} class="me-auto font-display text-[1.35rem] min-[400px]:text-[1.6rem] leading-none whitespace-nowrap" aria-current={page === 'home' ? 'page' : undefined}><SiteName locale={locale} /></a>
+  <nav aria-label={t.nav.language} class="hidden lg:block"><Languages locale={locale} page={page} /></nav>
+  <a href={href('menu', locale)} class="hidden min-h-11 items-center font-semibold decoration-lemon decoration-2 underline-offset-[0.35em] hover:underline sm:inline-flex" aria-current={page === 'menu' ? 'page' : undefined}>{t.nav.menu}</a>
+  <a href={href('booking', locale)} class="btn min-h-11 px-3.5 whitespace-nowrap sm:px-6">{t.nav.booking}</a>
+  <button type="button" id="index-open" class="min-h-11 rounded-control px-1.5 font-semibold sm:px-3" aria-haspopup="dialog">{t.nav.open}</button>
+</header>
+
+<dialog id="index" aria-label={t.nav.label} class="on-dark m-0 h-dvh max-h-none w-screen max-w-none overflow-y-auto bg-beet text-ash-light backdrop:bg-transparent">
+  <div class="flex min-h-full flex-col px-gutter pb-8">
+    <div class="flex h-18 shrink-0 items-center justify-between">
+      <span class="font-display text-[1.6rem] leading-none"><SiteName locale={locale} /></span>
+      <button type="button" id="index-close" class="min-h-11 px-3 font-semibold">{t.nav.close}</button>
+    </div>
+    <nav aria-label={t.nav.label} class="my-auto py-6">
+      <ul>
+        {visiblePages().map((key) => (
+          <li>
+            <a href={href(key, locale)} aria-current={key === page ? 'page' : undefined}
+              class="inline-block py-1 font-display text-[clamp(2.4rem,min(9vw,11dvh),6rem)] leading-[1.12] transition-colors hover:text-lemon aria-[current]:text-lemon">{t.nav[key]}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <Languages locale={locale} page={page} />
+  </div>
+</dialog>
+
+<style>
+  dialog[open] { animation: curtain 0.35s cubic-bezier(0.3, 0, 0.1, 1); }
+  @keyframes curtain { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+</style>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('#index')!;
+  document.querySelector('#index-open')!.addEventListener('click', () => {
+    dialog.showModal();
+    document.documentElement.style.overflow = 'hidden';
+  });
+  document.querySelector('#index-close')!.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('close', () => (document.documentElement.style.overflow = ''));
+</script>
