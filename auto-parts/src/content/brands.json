@@ -1,0 +1,8 @@
+[
+  {"id":"tesmont","sample":true,"name":"Tesmont","level":"premium","text":{"fr":"Freinage. Disques traités contre la corrosion, plaquettes livrées avec témoin d’usure.","ar":"الفرامل: أقراص معالجة ضد الصدأ وفحمات مع مؤشر التآكل.","en":"Braking. Discs treated against corrosion, pads supplied with a wear indicator."}},
+  {"id":"kolvar","sample":true,"name":"Kolvar","level":"standard","text":{"fr":"Filtration : huile, air, gazole et habitacle, pour toutes les voitures du catalogue.","ar":"التصفية: مصافي الزيت والهواء والديزل والمقصورة لكل سيارات الدليل.","en":"Filtration: oil, air, diesel and cabin filters for every car in the catalogue."}},
+  {"id":"dravel","sample":true,"name":"Dravel","level":"standard","text":{"fr":"Suspension et direction. Rotules et biellettes livrées avec leurs écrous.","ar":"التعليق والتوجيه: الروتيلات وأذرع التوازن مع صواميلها.","en":"Suspension and steering. Ball joints and links supplied with their nuts."}},
+  {"id":"sellenor","sample":true,"name":"Sellenor","level":"premium","text":{"fr":"Moteur, embrayage et refroidissement. Kits complets, avec galets et visserie.","ar":"المحرك والقابض والتبريد: أطقم كاملة مع البكرات والبراغي.","en":"Engine, clutch and cooling. Complete kits, with tensioners and bolts."}},
+  {"id":"ouralux","sample":true,"name":"Ouralux","level":"standard","text":{"fr":"Batteries, alternateurs, phares et ampoules.","ar":"البطاريات والمولدات والمصابيح.","en":"Batteries, alternators, headlights and bulbs."}},
+  {"id":"basika","sample":true,"name":"Basika","level":"budget","text":{"fr":"Le prix d’abord, sur les pièces d’entretien courant.","ar":"السعر أولا، لقطع الصيانة العادية.","en":"Price first, on everyday maintenance parts."}}
+]

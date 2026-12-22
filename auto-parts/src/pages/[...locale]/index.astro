@@ -1,0 +1,69 @@
+---
+import ExplodedCar from '../../components/ExplodedCar.astro';
+import PartRows from '../../components/PartRows.astro';
+import VehicleForm from '../../components/VehicleForm.astro';
+import { site, type Locale } from '../../config/site';
+import Base from '../../layouts/Base.astro';
+import { getCatalogue } from '../../lib/catalogue';
+import { getList } from '../../lib/content';
+import { price } from '../../lib/format';
+import { intlLocale, pick, useTexts } from '../../lib/i18n';
+import { whatsappLink } from '../../lib/message';
+import { href, localePaths } from '../../lib/routes';
+export const getStaticPaths = localePaths;
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const t = useTexts(locale);
+const h = t.home;
+const d = h.documentItems;
+const { parts } = await getCatalogue();
+const delivery = await getList('delivery');
+const s = site.sections;
+---
+<Base locale={locale} page="home">
+  <section class="bg-bac">
+    <div class="wrap grid gap-x-[clamp(2rem,6vw,7rem)] gap-y-8 py-[clamp(2rem,5vw,4.5rem)] lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-center">
+      <div>
+        <h1 class="text-[clamp(3.6rem,7.8vw,8.4rem)] leading-[0.86] rtl:text-[clamp(2.6rem,6.500vw,6rem)] rtl:leading-[1.2]">{h.title}</h1>
+        <p class="mt-5 max-w-[38ch] text-lead">{h.lead}</p>
+      </div>
+      <div class="border-2 border-graphite bg-page p-4 sm:p-7">
+        <h2 class="mb-5 text-heading">{t.vehicle.title}</h2>
+        <VehicleForm locale={locale} id="home" go />
+      </div>
+    </div>
+  </section>
+  {s.explodedCar && (
+    <section class="wrap overflow-hidden pt-section">
+      <div class="flex flex-wrap items-baseline gap-x-8 gap-y-2"><h2 class="text-title">{h.exploded}</h2><p class="text-lead">{h.explodedText}</p></div>
+      <div class="mt-6 lg:mt-4"><ExplodedCar locale={locale} /></div>
+    </section>
+  )}
+  {s.popular && (
+    <section class="wrap pt-section">
+      <div class="mb-5 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2"><h2 class="text-heading">{h.popular}</h2><a class="link inline-flex min-h-11 items-center" href={href('catalog', locale)}>{h.all}</a></div>
+      <PartRows locale={locale} parts={parts.filter((p) => p.data.popular)} />
+    </section>
+  )}
+  {s.carDocument && (
+    <section class="wrap pt-section">
+      <div class="grid gap-x-[clamp(2rem,6vw,7rem)] gap-y-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)]">
+        <div><h2 class="text-heading">{h.document}</h2><p class="mt-4 max-w-[36ch] text-lead">{h.documentText}</p><a class="btn btn-line mt-5" href={whatsappLink(h.documentMessage, site.contact.whatsapp)} target="_blank" rel="noopener">{h.documentAsk}</a></div>
+        <dl class="border-t-2 border-graphite">
+          {([[d.make, d.makeText], [d.year, d.yearText], [d.fuel, d.fuelText]] as const).map(([term, text]) => <div class="grid gap-x-8 gap-y-1 border-b border-filet py-4 sm:grid-cols-[14rem_minmax(0,1fr)]"><dt class="display text-[1.5rem] font-extrabold">{term}</dt><dd class="max-w-[52ch]">{text}</dd></div>)}
+        </dl>
+      </div>
+    </section>
+  )}
+  {s.delivery && (
+    <section class="mt-section bg-graphite text-page on-dark">
+      <div class="wrap grid gap-x-[clamp(2rem,6vw,7rem)] gap-y-6 py-section lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)]">
+        <div><h2 class="text-heading">{h.delivery}</h2><a class="link mt-4 inline-flex min-h-11 items-center" href={href('delivery', locale)}>{h.deliveryAll}</a></div>
+        <ul>
+          {delivery.slice(1, 4).map(({ data }) => <li class="grid grid-cols-[minmax(0,1fr)_auto] gap-x-6 border-b border-acier py-3 first:pt-0"><span class="font-bold">{pick(data.place, locale)}</span><span class="display text-[1.5rem] font-extrabold tabular-nums">{price(data.price, pick(site.currency.label, locale), intlLocale(locale))}</span><span>{pick(data.delay, locale)}</span></li>)}
+        </ul>
+      </div>
+    </section>
+  )}
+  {!s.delivery && <div class="pb-section"></div>}
+</Base>

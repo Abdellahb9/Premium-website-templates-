@@ -1,0 +1,110 @@
+---
+import { getEntry } from 'astro:content';
+import AddButton from '../../../components/AddButton.astro';
+import PartDrawing from '../../../components/PartDrawing.astro';
+import PartRows from '../../../components/PartRows.astro';
+import { site, type Locale } from '../../../config/site';
+import Base from '../../../layouts/Base.astro';
+import { getCatalogue, type Part } from '../../../lib/catalogue';
+import { drawings } from '../../../lib/drawings';
+import { price } from '../../../lib/format';
+import { fill, intlLocale, pick, useTexts } from '../../../lib/i18n';
+import { whatsappLink } from '../../../lib/message';
+import { filterHref, href, localePaths } from '../../../lib/routes';
+export async function getStaticPaths() {
+  const { parts } = await getCatalogue();
+  return localePaths().flatMap(({ params, props }) => parts.map((part) => ({ params: { ...params, slug: part.id }, props: { ...props, part } })));
+}
+interface Props { locale: Locale; part: Part; }
+const { locale, part } = Astro.props;
+const { data } = part;
+const t = useTexts(locale);
+const p = t.part;
+const brand = (await getEntry(data.brand)).data.name;
+const name = pick(data.name, locale);
+const { parts, vehicles, fitsOf } = await getCatalogue();
+const fits = data.fits;
+const cars = fits === 'all' ? [] : vehicles.map((v) => ({ ...v, engines: v.engines.filter((e) => fits.includes(e.id)) })).filter((v) => v.engines.length);
+// Same family and at least one car in common, one part of each kind, for cars this part fits.
+const shares = (o: Part) => fits === 'all' || o.data.fits === 'all' || o.data.fits.some((f) => fits.includes(f));
+const related = parts.filter((o) => o.data.kind !== data.kind && o.data.zone === data.zone && shares(o)).filter((o, i, all) => all.findIndex((x) => x.data.kind === o.data.kind) === i).slice(0, 4);
+const letters = drawings[data.kind]!.dims.length;
+const say = (value: string) => (t.values as Record<string, string>)[value] ?? value;
+const values = { name, brand, reference: data.reference };
+const schema = {
+  '@context': 'https://schema.org', '@type': 'Product', name: `${name} ${data.reference}`, sku: data.reference, mpn: data.reference, brand: { '@type': 'Brand', name: brand }, category: t.zones[data.zone],
+  offers: { '@type': 'Offer', price: data.price, priceCurrency: site.currency.code, availability: `https://schema.org/${data.stock === 'in' ? 'InStock' : 'BackOrder'}`, url: new URL(href('catalog', locale, part.id), site.url).href },
+};
+---
+<Base locale={locale} page="catalog" slug={part.id} title={`${name} ${data.reference}`} description={fill(p.description, values)}>
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />
+  <article class="wrap pt-3 lg:pt-5">
+    <p class="flex flex-wrap gap-x-5"><a class="link inline-flex min-h-11 items-center" href={href('catalog', locale)}>{p.back}</a><a class="link inline-flex min-h-11 items-center" href={filterHref(locale, { famille: data.zone })}>{t.zones[data.zone]}</a></p>
+    <div class="mt-2 grid gap-x-[clamp(2rem,5vw,5rem)] gap-y-8 lg:grid-cols-2">
+      <div class="lg:order-2">
+        <h1 class="text-title">{name}</h1>
+        <p class="mt-3 flex flex-wrap items-baseline gap-x-4 text-[1.25rem]"><span class="ref font-bold">{data.reference}</span><span>{brand}</span></p>
+        <div id="verdict" class="verdict mt-6 px-4 py-4 sm:px-5" data-fits={fitsOf(part)} data-yes={t.fit.yesFor} data-no={t.fit.noFor}>
+          <p data-text role="status" class="display text-[1.55rem] font-extrabold">{fits === 'all' ? t.fit.all : t.fit.ask}</p>
+          {fits !== 'all' && <button type="button" data-open class="needs-js btn mt-3">{t.vehicle.choose}</button>}
+          <a hidden class="link inline-flex min-h-11 items-center" href={filterHref(locale, { q: name })}>{fill(t.fit.seeOthers, { name: locale === 'ar' ? name : name.charAt(0).toLowerCase() + name.slice(1) })}</a>
+        </div>
+        <p class="mt-6 flex flex-wrap items-baseline gap-x-3"><span class="display text-[3.4rem] leading-none font-extrabold tabular-nums">{price(data.price, pick(site.currency.label, locale), intlLocale(locale))}</span><span class="text-lead">{t.units[data.unit]}</span></p>
+        <p class:list={['mt-2 font-semibold', data.stock === 'in' && 'text-vert-fonce']}>{p[data.stock]}</p>
+        <div class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
+          <span class="needs-js"><AddButton locale={locale} id={part.id} name={name} /></span>
+          <a id="ask" class="link inline-flex min-h-11 items-center" href={whatsappLink(fill(p.askMessage, values), site.contact.whatsapp)} target="_blank" rel="noopener">{p.ask}</a>
+        </div>
+      </div>
+      <div>
+        <div class="bg-bac px-[8%] py-[6%] lg:py-[9%]"><PartDrawing kind={data.kind} label={fill(p.drawing, { name })} letters class="w-full" /></div>
+        <h2 class="mt-8 text-[1.9rem]">{p.measures}</h2>
+        <dl class="mt-3 border-t-2 border-graphite">
+          {data.specs.map((s, i) => <div class="flex items-center gap-3 border-b border-filet py-2">{letters > 0 && <span class:list={['grid size-6 shrink-0 place-items-center rounded-full text-[0.85rem] font-bold', i < letters && 'bg-vert-fonce text-page']} aria-hidden="true">{i < letters && 'ABC'[i]}</span>}<dt class="grow">{t.measures[s.measure]}</dt><dd class="font-bold"><bdi>{say(s.value)}</bdi></dd></div>)}
+          {data.equivalents.length > 0 && <div class="flex items-baseline gap-6 py-2"><dt class="grow">{p.equivalents}</dt><dd class="text-end">{data.equivalents.map((e) => <span class="ref ms-4 inline-block">{e}</span>)}</dd></div>}
+        </dl>
+        {letters > 0 && <p class="mt-2 max-w-[56ch] text-[1rem] text-acier">{p.measuresNote}</p>}
+      </div>
+    </div>
+  </article>
+  {cars.length > 0 && (
+    <section class="wrap pt-section">
+      <h2 class="text-heading">{p.fits}</h2>
+      <div class="mt-4 overflow-x-auto" tabindex="0" role="region" aria-label={p.fits}>
+        <table class="w-full text-start">
+          <thead><tr class="border-b-2 border-graphite">{[t.vehicle.model, p.years, t.vehicle.engine].map((x) => <th scope="col" class="py-2 pe-5 text-start font-bold first:ps-3">{x}</th>)}</tr></thead>
+          <tbody>{cars.map((v) => <tr class="border-b border-filet align-top" data-vehicle={v.id}><th scope="row" class="px-3 py-2 text-start font-bold"><bdi>{v.make} {v.model} {v.generation}</bdi></th><td class="py-2 pe-5 whitespace-nowrap tabular-nums"><bdi dir="ltr">{v.from} – {v.to}</bdi></td><td class="py-2">{v.engines.map((e) => <span class="block"><bdi>{e.name}</bdi> <span class="text-acier">{t.fuels[e.fuel as 'diesel']}</span></span>)}</td></tr>)}</tbody>
+        </table>
+      </div>
+    </section>
+  )}
+  {related.length > 0 && <section class="wrap pt-section"><h2 class="mb-4 text-heading">{p.same}</h2><PartRows locale={locale} parts={related} /></section>}
+  <div class="pb-section"></div>
+</Base>
+
+<style>
+  .verdict { border: 2px solid var(--color-graphite); }
+  .verdict[data-fit='yes'] { background: var(--color-vert); }
+  .verdict[data-fit='no'] { border-color: var(--color-stop); color: var(--color-stop); }
+  tr[data-mine] { background: var(--color-vert); }
+  tr[data-mine] .text-acier { color: inherit; }
+</style>
+<script>
+  import { put } from '../../../lib/format';
+  import { fitsVehicle, onVehicle } from '../../../lib/vehicle';
+  const box = document.querySelector<HTMLElement>('#verdict')!;
+  const text = box.querySelector<HTMLElement>('[data-text]')!;
+  const before = text.textContent!;
+  const texts = JSON.parse(document.querySelector('#fit-texts')!.textContent!) as { ask: string };
+  onVehicle((v) => {
+    const fits = v && fitsVehicle(box.dataset.fits!, v.engine);
+    if (v) box.dataset.fit = fits ? 'yes' : 'no';
+    else if (box.dataset.fits === '*') box.dataset.fit = 'yes';
+    else delete box.dataset.fit;
+    text.textContent = v ? put(fits ? box.dataset.yes! : box.dataset.no!, { car: `${v.short}, ${v.engine.name}` }) : before || texts.ask;
+    const choose = box.querySelector<HTMLElement>('button');
+    if (choose) choose.hidden = Boolean(v);
+    box.querySelector('a')!.hidden = !v || Boolean(fits);
+    for (const row of document.querySelectorAll<HTMLElement>('tr[data-vehicle]')) row.toggleAttribute('data-mine', Boolean(fits) && row.dataset.vehicle === v!.id);
+  });
+</script>

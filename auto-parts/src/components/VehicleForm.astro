@@ -1,0 +1,64 @@
+---
+/** Make, model, year, engine: each list only offers what exists for the choices before it. "go" opens the catalogue afterwards. */
+import { site, type Locale } from '../config/site';
+import { useTexts } from '../lib/i18n';
+import { whatsappLink } from '../lib/message';
+import { href } from '../lib/routes';
+interface Props { locale: Locale; id: string; go?: boolean; }
+const { locale, id, go } = Astro.props;
+const t = useTexts(locale).vehicle;
+const fields = ['make', 'model', 'year', 'engine'] as const;
+---
+<form class="vehicle-form needs-js grid grid-cols-2 gap-3" data-go={go ? href('catalog', locale) : undefined}>
+  {fields.map((f, i) => (
+    <div>
+      <label for={`${id}-${f}`} class="font-bold">{t[f]}</label>
+      <select id={`${id}-${f}`} data-field={f} class="field mt-1" disabled={i > 0}><option value="">{t.pick}</option></select>
+    </div>
+  ))}
+  <button class="btn btn-go col-span-2 min-h-[3.3rem] text-[1.15rem]" disabled>{go ? t.go : t.use}</button>
+</form>
+<p class="mt-3"><a class="link inline-flex min-h-11 items-center" href={whatsappLink(t.missingMessage, site.contact.whatsapp)} target="_blank" rel="noopener">{t.missing}</a></p>
+<noscript><p>{t.noScript}</p></noscript>
+
+<script>
+  import { onVehicle, setVehicle, vehicles } from '../lib/vehicle';
+  const texts = JSON.parse(document.querySelector('#vehicle-texts')!.textContent!) as { pick: string; fuels: Record<string, string> };
+  const unique = <T,>(list: T[]) => [...new Set(list)];
+
+  for (const form of document.querySelectorAll<HTMLFormElement>('.vehicle-form')) {
+    const [make, model, year, engine] = [...form.querySelectorAll('select')] as [HTMLSelectElement, HTMLSelectElement, HTMLSelectElement, HTMLSelectElement];
+    const button = form.querySelector('button')!;
+    const fill = (select: HTMLSelectElement, options: [string, string][], value = '') => {
+      select.replaceChildren(new Option(texts.pick, ''), ...options.map(([v, label]) => new Option(label, v)));
+      select.disabled = options.length === 0;
+      // A single possibility is chosen for the visitor.
+      select.value = options.length === 1 ? options[0]![0] : options.some(([v]) => v === value) ? value : '';
+    };
+    const ofMake = () => vehicles().filter((v) => v.make === make.value);
+    const ofModel = () => ofMake().filter((v) => v.model === model.value);
+    const refresh = (from: number, saved: { model?: string; year?: string; engine?: string } = {}) => {
+      if (from < 1) fill(model, unique(ofMake().map((v) => v.model)).map((m) => [m, m]), saved.model);
+      if (from < 2) fill(year, unique(ofModel().flatMap((v) => Array.from({ length: v.to - v.from + 1 }, (_, i) => v.from + i))).sort((a, b) => b - a).map((y) => [String(y), String(y)]), saved.year);
+      if (from < 3) {
+        const found = ofModel().filter((v) => year.value && +year.value >= v.from && +year.value <= v.to);
+        // Two generations sold in the same year: say which one.
+        fill(engine, found.flatMap((v) => v.engines.map((e) => [e.id, `${found.length > 1 ? `${v.model} ${v.generation}, ` : ''}${e.name} (${texts.fuels[e.fuel]})`] as [string, string])), saved.engine);
+      }
+      button.disabled = !engine.value;
+    };
+    fill(make, unique(vehicles().map((v) => v.make)).sort().map((m) => [m, m]));
+    [make, model, year, engine].forEach((select, i) => select.addEventListener('change', () => refresh(i)));
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!engine.value) return;
+      setVehicle({ engine: engine.value, year: +year.value });
+      form.closest('dialog')?.close();
+      if (form.dataset.go) location.href = form.dataset.go;
+    });
+    onVehicle((v) => {
+      make.value = v?.make ?? '';
+      refresh(0, v ? { model: v.model, year: String(v.year), engine: v.engine.id } : {});
+    });
+  }
+</script>

@@ -1,0 +1,151 @@
+---
+import PartRows from '../../../components/PartRows.astro';
+import { site, type Locale } from '../../../config/site';
+import { zones } from '../../../content.config';
+import Base from '../../../layouts/Base.astro';
+import { getCatalogue } from '../../../lib/catalogue';
+import { getList } from '../../../lib/content';
+import { count } from '../../../lib/format';
+import { intlLocale, useTexts } from '../../../lib/i18n';
+import { whatsappLink } from '../../../lib/message';
+import { localePaths } from '../../../lib/routes';
+export const getStaticPaths = localePaths;
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const t = useTexts(locale);
+const c = t.catalog;
+const { parts, vehicles } = await getCatalogue();
+const brands = await getList('brands');
+const cars = new Map(vehicles.flatMap((v) => v.engines.map((e) => [e.id, `${v.make} ${v.model}`] as const)));
+const entries = parts.map(({ id, data }) => ({
+  id, refs: [data.reference, ...data.equivalents], name: [...new Set(site.locales.map((l) => data.name[l] ?? data.name.fr))].join(' '),
+  words: [data.aka, brands.find((b) => b.id === data.brand.id)?.data.name, t.zones[data.zone], ...(data.fits === 'all' ? [] : new Set(data.fits.map((f) => cars.get(f))))].join(' '),
+}));
+const texts = { count: t.partCount, only: c.only, hidden: c.hidden, ask: c.askMessage, askVehicle: c.askVehicle, intl: intlLocale(locale), number: site.contact.whatsapp };
+const groups = [
+  { name: 'famille', label: c.zone, options: zones.filter((z) => parts.some((p) => p.data.zone === z)).map((z) => [z, t.zones[z]]) },
+  { name: 'marque', label: c.brand, options: brands.map((b) => [b.id, b.data.name]) },
+  { name: 'stock', label: c.stock, options: [['in', t.stock.in], ['order', t.stock.order]] },
+];
+---
+<Base locale={locale} page="catalog">
+  <div class="wrap grid gap-x-12 pt-6 pb-section lg:grid-cols-[14.5rem_minmax(0,1fr)] lg:pt-9">
+    <h1 class="text-title lg:col-start-2">{c.title}</h1>
+    <div class="needs-js mt-3 lg:sticky lg:top-[calc(var(--spacing-strip)+1.5rem)] lg:row-span-2 lg:row-start-1 lg:mt-0 lg:max-h-[calc(100dvh-var(--spacing-strip)-3rem)] lg:self-start lg:overflow-y-auto lg:pe-2">
+      <button type="button" id="filters-toggle" class="btn btn-line w-full lg:hidden" aria-expanded="false" aria-controls="filters">{c.filters}<span id="filters-count"></span></button>
+      <form id="filters" class="closed mt-4 grid gap-6 sm:grid-cols-2 lg:mt-0 lg:grid-cols-1">
+        {groups.map((g) => (
+          <fieldset>
+            <legend class="display text-[1.4rem] font-extrabold">{g.label}</legend>
+            {[['', c.any], ...g.options].map(([value, label], i) => <label class="choice flex min-h-9 items-center lg:min-h-8 gap-2.5 text-[1.02rem]"><input type="radio" name={g.name} value={value} checked={i === 0} class="size-[1.15rem] shrink-0 accent-graphite" /><span>{label}</span></label>)}
+          </fieldset>
+        ))}
+        <div><label for="tri" class="display text-[1.4rem] font-extrabold">{c.sort}</label><select id="tri" name="tri" class="field mt-1"><option value="">{c.sortDefault}</option><option value="prix">{c.sortLow}</option><option value="prix-desc">{c.sortHigh}</option></select></div>
+      </form>
+    </div>
+    <div class="mt-4 min-w-0">
+      <div class="mb-3 flex flex-wrap items-center gap-x-7 gap-y-1">
+        <p id="count" role="status" class="text-[1.15rem] font-bold">{count(parts.length, t.partCount, intlLocale(locale))}</p>
+        <label id="only" hidden class="flex min-h-11 items-center gap-2.5 font-semibold"><input type="checkbox" checked class="size-[1.25rem] accent-vert-fonce" /><span></span></label>
+        <button type="button" id="reset" hidden class="link min-h-11">{c.reset}</button>
+      </div>
+      <PartRows locale={locale} parts={parts} heading="h2" id="rows" />
+      <div id="none" hidden class="border-y-2 border-graphite py-10">
+        <h2 class="text-heading">{c.none}</h2>
+        <p class="mt-3 max-w-[48ch] text-lead">{c.noneText}</p>
+        <a id="ask" class="btn btn-go mt-5" target="_blank" rel="noopener" href={whatsappLink(t.contact.hello, site.contact.whatsapp)}>{c.ask}</a>
+      </div>
+      <p id="hidden" hidden class="mt-5 bg-bac px-4 py-3"><span></span> <button type="button" class="link min-h-11">{c.show}</button></p>
+    </div>
+  </div>
+  <script is:inline type="application/json" id="entries" set:html={JSON.stringify(entries).replace(/</g, '\\u003c')} />
+  <script is:inline type="application/json" id="texts" set:html={JSON.stringify(texts).replace(/</g, '\\u003c')} />
+</Base>
+
+<style>
+  @media (max-width: 63.99rem) { .closed { display: none; } }
+  .choice:has(:checked) { font-weight: 750; }
+  .choice:hover span { text-decoration: underline; text-underline-offset: 0.25em; }
+</style>
+<script>
+  import { count, put } from '../../../lib/format';
+  import { whatsappLink } from '../../../lib/message';
+  import { createSearch } from '../../../lib/search';
+  import { fitsVehicle, onVehicle, type Chosen } from '../../../lib/vehicle';
+
+  const $ = <T extends HTMLElement = HTMLElement>(s: string) => document.querySelector<T>(s)!;
+  const texts = JSON.parse($('#texts').textContent!) as { count: Record<string, string>; only: string; hidden: string; ask: string; askVehicle: string; intl: string; number: string | null };
+  // The index is only built when someone searches: the page is ready sooner.
+  let index: ReturnType<typeof createSearch> | undefined;
+  const search = (q: string) => (index ??= createSearch(JSON.parse($('#entries').textContent!)))(q);
+
+  const list = $('#rows');
+  const rows = [...list.children] as HTMLElement[];
+  const form = $<HTMLFormElement>('#filters');
+  const query = $<HTMLInputElement>('#q');
+  const only = $<HTMLInputElement>('#only input');
+  const sort = $<HTMLSelectElement>('#tri');
+  const names = ['famille', 'marque', 'stock'] as const;
+  const field = (name: string) => form.elements.namedItem(name) as RadioNodeList;
+  let vehicle: Chosen | null = null;
+  let order = rows;
+
+  const params = new URLSearchParams(location.search);
+  query.value = params.get('q') ?? '';
+  for (const name of names) if (params.get(name) && [...field(name)].some((r) => (r as HTMLInputElement).value === params.get(name))) field(name).value = params.get(name)!;
+  if ([...sort.options].some((o) => o.value === params.get('tri'))) sort.value = params.get('tri')!;
+  only.checked = params.get('tout') !== '1';
+
+  function show() {
+    const q = query.value.trim();
+    const found = q ? new Map(search(q).map((id, i) => [id, i])) : null;
+    const { famille, marque, stock } = Object.fromEntries(names.map((n) => [n, field(n).value])) as Record<(typeof names)[number], string>;
+    let shown = 0, others = 0;
+    for (const row of rows) {
+      const d = row.dataset;
+      const match = (!found || found.has(d.id!)) && (!famille || d.zone === famille) && (!marque || d.brand === marque) && (!stock || d.stock === stock);
+      const other = Boolean(vehicle && only.checked && !fitsVehicle(d.fits!, vehicle.engine));
+      row.hidden = !match || other;
+      if (match) { if (other) others++; else shown++; }
+    }
+    const rank = (row: HTMLElement) => (sort.value ? Number(row.dataset.price) * (sort.value === 'prix' ? 1 : -1) : found?.get(row.dataset.id!) ?? 999);
+    const sorted = [...rows].sort((a, b) => rank(a) - rank(b));
+    if (sorted.some((row, i) => row !== order[i])) list.append(...sorted);
+    order = sorted;
+    list.toggleAttribute('data-only', Boolean(vehicle) && only.checked); // no need to repeat "fits" on every row
+
+    $('#count').textContent = count(shown, texts.count, texts.intl);
+    list.hidden = shown === 0;
+    $('#none').hidden = shown > 0;
+    $('#hidden').hidden = others === 0;
+    $('#hidden span').textContent = others ? put(texts.hidden, { count: count(others, texts.count, texts.intl) }) : '';
+    const active = [famille, marque, stock, sort.value].filter(Boolean).length;
+    $('#reset').hidden = !active && !q;
+    $('#filters-count').textContent = active ? `(${active})` : '';
+    $<HTMLAnchorElement>('#ask').href = whatsappLink([put(texts.ask, { query: q }), vehicle && put(texts.askVehicle, { vehicle: vehicle.full })].filter(Boolean).join('\n'), texts.number);
+
+    const url = new URLSearchParams(Object.entries({ q, famille, marque, stock, tri: sort.value, tout: vehicle && !only.checked ? '1' : '' }).filter(([, v]) => v));
+    history.replaceState(null, '', `${location.pathname}${url.size ? `?${url}` : ''}`);
+    // The other languages open with the same filters.
+    for (const a of document.querySelectorAll<HTMLAnchorElement>('a[hreflang]')) a.search = url.toString();
+  }
+
+  query.addEventListener('input', show);
+  $('#search').addEventListener('submit', (event) => { event.preventDefault(); show(); });
+  form.addEventListener('change', show);
+  form.addEventListener('submit', (event) => event.preventDefault());
+  only.addEventListener('change', show);
+  $('#hidden button').addEventListener('click', () => { only.checked = false; show(); only.focus(); });
+  $('#reset').addEventListener('click', () => { query.value = ''; form.reset(); show(); query.focus(); });
+  $('#filters-toggle').addEventListener('click', (event) => {
+    const closed = form.classList.toggle('closed');
+    (event.currentTarget as HTMLElement).setAttribute('aria-expanded', String(!closed));
+  });
+  onVehicle((v) => {
+    if (vehicle && v && vehicle.engine.id !== v.engine.id) only.checked = true;
+    vehicle = v;
+    $('#only').hidden = !v;
+    if (v) $('#only span').textContent = put(texts.only, { car: v.short });
+    show();
+  });
+</script>

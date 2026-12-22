@@ -1,0 +1,322 @@
+{
+  "skip": "Skip to content",
+  "languageName": "English",
+  "languageShort": "EN",
+  "nav": {
+    "label": "Menu",
+    "home": "Home",
+    "catalog": "Catalogue",
+    "brands": "Brands",
+    "delivery": "Delivery",
+    "contact": "Contact",
+    "quote": "Quote"
+  },
+  "meta": {
+    "home": {
+      "title": "car parts in Casablanca",
+      "description": "Choose your car once, see only the parts that fit it, and ask for a quote on WhatsApp. Trade counter in Derb Omar, Casablanca."
+    },
+    "catalog": {
+      "title": "Car parts catalogue",
+      "description": "Brakes, filters, suspension, engine, batteries: search by reference, by name or by vehicle, then ask for a quote."
+    },
+    "brands": {
+      "title": "Our part brands",
+      "description": "Six brands, three price levels. What each one does well, and how to choose between top quality, everyday quality and low price."
+    },
+    "delivery": {
+      "title": "Delivery and returns",
+      "description": "Delivery times and prices by city in Morocco, collection in Casablanca, and how to return a part that does not fit."
+    },
+    "contact": {
+      "title": "Contact and counter",
+      "description": "Address of the counter in Derb Omar, Casablanca, opening hours, WhatsApp, and our service for garages and workshops."
+    },
+    "quote": {
+      "title": "My quote request",
+      "description": "Check the parts on your list and your vehicle, then send the quote request by WhatsApp or email."
+    }
+  },
+  "zones": {
+    "freinage": "Brakes",
+    "suspension": "Suspension and steering",
+    "filtration": "Filters",
+    "moteur": "Engine and oils",
+    "transmission": "Clutch",
+    "refroidissement": "Cooling",
+    "electricite": "Battery and charging",
+    "vision": "Lighting and vision",
+    "echappement": "Exhaust"
+  },
+  "measures": {
+    "diameter": "Diameter",
+    "thickness": "Thickness",
+    "height": "Height",
+    "width": "Width",
+    "length": "Length",
+    "bore": "Centre bore",
+    "outer": "Outer diameter",
+    "inner": "Inner diameter",
+    "holes": "Mounting holes",
+    "thread": "Thread",
+    "taper": "Taper",
+    "spacing": "Hole spacing",
+    "teeth": "Teeth",
+    "ribs": "Ribs",
+    "splines": "Splines",
+    "hex": "Socket size",
+    "rod": "Rod",
+    "pulley": "Pulley",
+    "capacity": "Capacity",
+    "cranking": "Cold cranking",
+    "voltage": "Voltage",
+    "current": "Current",
+    "power": "Power",
+    "base": "Base",
+    "bulb": "Bulb",
+    "mount": "Mount",
+    "volume": "Volume",
+    "standard": "Standard",
+    "inlet": "Inlet",
+    "port": "Port"
+  },
+  "values": {
+    "cartouche": "cartridge",
+    "crochet": "hook"
+  },
+  "units": {
+    "piece": "each",
+    "pair": "per pair",
+    "set": "per set",
+    "kit": "per kit",
+    "can": "per can"
+  },
+  "levels": {
+    "premium": "Premium",
+    "standard": "Standard",
+    "budget": "Budget"
+  },
+  "fuels": {
+    "essence": "petrol",
+    "diesel": "diesel"
+  },
+  "partCount": {
+    "zero": "No parts",
+    "one": "{n} part",
+    "two": "{n} parts",
+    "few": "{n} parts",
+    "many": "{n} parts",
+    "other": "{n} parts"
+  },
+  "vehicle": {
+    "none": "No vehicle chosen",
+    "choose": "Choose my car",
+    "change": "Change",
+    "forget": "Forget this vehicle",
+    "strip": "Your vehicle",
+    "title": "Which car do you have?",
+    "make": "Make",
+    "model": "Model",
+    "year": "Year",
+    "engine": "Engine",
+    "pick": "Choose",
+    "go": "See the parts that fit",
+    "use": "Use this car",
+    "close": "Close",
+    "missing": "Your car is not listed? Message us.",
+    "missingMessage": "Hello {shop}, my car is not in the list. Make, model, year and engine: ",
+    "fitting": "{count} for this car",
+    "noScript": "Turn on JavaScript to choose your car, or message us on WhatsApp."
+  },
+  "search": {
+    "label": "Part reference or name",
+    "placeholder": "TS 2801-24, brake pads",
+    "go": "Search"
+  },
+  "add": {
+    "add": "Add to quote",
+    "added": "In the quote",
+    "remove": "Remove from quote"
+  },
+  "stock": {
+    "in": "In stock",
+    "order": "To order"
+  },
+  "fit": {
+    "yes": "Fits",
+    "no": "Does not fit",
+    "yesFor": "Fits your {car}",
+    "noFor": "Does not fit your {car}",
+    "all": "Fits every vehicle in the catalogue",
+    "ask": "Is this the right part? Choose your car to find out.",
+    "seeOthers": "See {name} for this car"
+  },
+  "home": {
+    "title": "The right part, first time.",
+    "lead": "Tell us your car once. From then on, the catalogue only shows what fits it.",
+    "exploded": "Where is the problem?",
+    "explodedText": "Touch the area and we open the right shelf.",
+    "explodedAlt": "Exploded side view of a car with the nine families of parts",
+    "popular": "What sells most at the counter",
+    "all": "Whole catalogue",
+    "document": "Not sure which engine?",
+    "documentText": "It is all on the registration document. Keep it in hand while you choose.",
+    "documentItems": {
+      "make": "Make and model",
+      "makeText": "Near the top. The model may be a code: send it and we will translate it.",
+      "year": "First registration",
+      "yearText": "This is the year to choose, not the year you bought it.",
+      "fuel": "Fuel and tax horsepower",
+      "fuelText": "They are often enough to tell two engines of the same year apart."
+    },
+    "documentAsk": "Ask the counter",
+    "documentMessage": "Hello {shop}, I am not sure which engine I have. Car, year and fuel: ",
+    "delivery": "Order before 11 am, delivered tonight in Casablanca",
+    "deliveryAll": "All cities and prices"
+  },
+  "catalog": {
+    "title": "Catalogue",
+    "filters": "Filter",
+    "zone": "Family",
+    "brand": "Brand",
+    "stock": "Availability",
+    "sort": "Sort",
+    "any": "All",
+    "sortDefault": "Catalogue order",
+    "sortLow": "Price, low to high",
+    "sortHigh": "Price, high to low",
+    "only": "Only what fits my {car}",
+    "reset": "Clear filters",
+    "hidden": "{count} more for other cars.",
+    "show": "Show them",
+    "none": "Nothing matches.",
+    "noneText": "Check the reference, remove a filter, or ask us: we order parts every day.",
+    "ask": "Ask for this part",
+    "askMessage": "Hello {shop}, I am looking for this part: {query}",
+    "askVehicle": "Vehicle: {vehicle}",
+    "part": "Part",
+    "size": "Size",
+    "price": "Price"
+  },
+  "part": {
+    "back": "Catalogue",
+    "reference": "Reference",
+    "measures": "Sizes and specifications",
+    "measuresNote": "Letters refer to the drawing. Compare with the old part before fitting.",
+    "equivalents": "Equivalent references",
+    "fits": "Vehicles it fits",
+    "years": "Years",
+    "ask": "Ask a question",
+    "askMessage": "Hello {shop}, I have a question about {name}, ref. {reference}: ",
+    "in": "In stock in Casablanca. Price confirmed in your quote.",
+    "order": "To order. Your quote gives the delay.",
+    "same": "Worth replacing at the same time",
+    "drawing": "Drawing: {name}",
+    "description": "{name} by {brand}, ref. {reference}. Sizes, compatible vehicles and quote request on WhatsApp."
+  },
+  "brands": {
+    "title": "Six brands, three price levels",
+    "lead": "We sell few brands: the ones whose parts we take back without argument.",
+    "see": "See {name} parts",
+    "how": "How to choose",
+    "levels": {
+      "premium": "For a car you plan to keep, or for jobs nobody wants to do twice: brakes, timing belt, clutch.",
+      "standard": "The right choice for most cars and most services.",
+      "budget": "For routine work on an older car, or before a sale."
+    }
+  },
+  "delivery": {
+    "title": "Delivery and returns",
+    "where": "Where",
+    "when": "Time",
+    "cost": "Price",
+    "free": "Free",
+    "note": "Times are for parts in stock, Monday to Saturday. Pay on delivery or at the counter.",
+    "returns": "Returning a part",
+    "days": "7 days",
+    "daysText": "to return a part that does not fit, from the day you receive it.",
+    "steps": {
+      "one": "Do not fit the part",
+      "oneText": "Compare it with the old one first. A part that has been fitted or greased cannot be returned.",
+      "two": "Message us with the reference",
+      "twoText": "A photo of the label is enough. We check and prepare the right part.",
+      "three": "Exchange or refund",
+      "threeText": "If the mistake is ours, we pay for transport. If not, you do."
+    },
+    "message": "Hello {shop}, I would like to return a part. Reference and reason: ",
+    "start": "Request a return",
+    "core": "What we cannot take back",
+    "coreText": "Opened oils and fluids, electrical parts that have been connected, and parts ordered specially for you."
+  },
+  "contact": {
+    "title": "The counter",
+    "lead": "Bring the old part with you. It is still the surest way.",
+    "reach": "Reach us",
+    "hours": "Opening hours",
+    "address": "Address",
+    "whatsapp": "Message us on WhatsApp",
+    "hello": "Hello {shop}, ",
+    "phone": "Phone",
+    "phonePlaceholder": "number to be added",
+    "directions": "Directions",
+    "showMap": "Show the map",
+    "mapNote": "The map comes from OpenStreetMap and only loads if you ask for it.",
+    "mapTitle": "Map of the area",
+    "garages": "Do you run a garage?",
+    "garagesText": "Send your references in one message in the morning. We reply with price and time, and the courier comes to the workshop.",
+    "garagesMessage": "Hello {shop}, this is a garage. Name, city and references: ",
+    "garagesSend": "Message us as a garage"
+  },
+  "quote": {
+    "title": "Quote request",
+    "empty": "Nothing in your quote yet.",
+    "emptyText": "Add parts from the catalogue. They stay here, in this browser, until you send the request.",
+    "noScript": "The list needs JavaScript. Send us your references on WhatsApp instead.",
+    "vehicle": "Vehicle",
+    "vehicleNone": "Not given. With it, we check every part.",
+    "warning": "Does not fit your {car}",
+    "total": "Estimated total",
+    "totalNote": "Delivery not included. The quote confirms prices and times.",
+    "less": "One less: {name}",
+    "more": "One more: {name}",
+    "removeOne": "Remove {name}",
+    "quantity": "Quantity: {name}",
+    "clear": "Empty the quote",
+    "clearSure": "Press again to empty",
+    "name": "Your name or garage",
+    "nameMissing": "Enter a name so we know who to reply to.",
+    "how": "How will you get the parts?",
+    "collect": "I will collect them",
+    "deliver": "Deliver them",
+    "city": "City",
+    "cityMissing": "Enter the delivery city.",
+    "send": "Send by WhatsApp",
+    "message": "Hello {shop}, I would like a quote.",
+    "messageVehicle": "Vehicle: {vehicle}",
+    "messageNoVehicle": "to be confirmed",
+    "messageLine": "{n} × {name}, ref. {reference} ({price})",
+    "messageWarning": "  Please check: does not match the vehicle",
+    "messageTotal": "Estimated total: {total}",
+    "messageName": "Name: {name}",
+    "messageCollect": "Collecting at the counter",
+    "messageDeliver": "Delivery: {city}",
+    "subject": "Quote request, {name}",
+    "after": "You still have to press send",
+    "afterText": "WhatsApp opened with your request. Send it from WhatsApp so that we receive it.",
+    "nothing": "Nothing opened?",
+    "openWhatsapp": "Open WhatsApp",
+    "openEmail": "Open email",
+    "copy": "Copy the text",
+    "copied": "Text copied",
+    "copyFailed": "Could not copy. Select the text below."
+  },
+  "footer": {
+    "closed": "Closed",
+    "by": "Site by"
+  },
+  "notFound": {
+    "title": "No such reference",
+    "text": "This page does not exist, or no longer does.",
+    "link": "Go to the catalogue"
+  }
+}

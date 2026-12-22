@@ -1,4 +1,4 @@
-// Usage: node test.mjs <site> [static|flows|axe] [1/3]   Checks the built site in a real browser. Large sites: run axe in parts, one after another.
+// Usage: node test.mjs <site> [static|flows|axe] [1/3]   Checks the built site in a real browser. Large sites: run static and axe in parts, one after another.
 import { chromium } from 'playwright'; import { AxeBuilder } from '@axe-core/playwright'; import fs from 'node:fs/promises'; import path from 'node:path'; import { serve } from './serve.mjs';
 const [site, only, part = '1/1'] = process.argv.slice(2), dist = path.resolve(`../${site}/dist`), s = await serve(dist), browser = await chromium.launch({ channel: 'chrome' });
 let failed = 0, checked = 0; const ok = (c, m, extra = '') => { if (!c) failed++; if (!c || process.env.VERBOSE) console.log(c ? 'ok  ' : 'FAIL', m, c ? '' : extra); };
@@ -10,7 +10,8 @@ const now = '2026-12-22T13:30:00Z'; // a Tuesday
 const suites = {
   async static() {
     const links = new Set();
-    await pool(routes, 4, async (r) => {
+    const [nth, of] = part.split('/').map(Number);
+    await pool(routes.filter((_, i) => i % of === nth - 1), 4, async (r) => {
       const page = await browser.newPage({ reducedMotion: 'reduce' }); watch(page, r);
       page.on('response', (x) => ok(x.status() < 400, `response ${r}`, `${x.status()} ${x.url()}`));
       for (const width of [360, 768, 1280, 1920]) {

@@ -1,0 +1,72 @@
+---
+/** SIGNATURE: the car pulled apart. Each family of parts hangs from the place where it lives, and opens its shelf. */
+import type { Locale } from '../config/site';
+import { zones } from '../content.config';
+import { getCatalogue } from '../lib/catalogue';
+import { count } from '../lib/format';
+import { intlLocale, useTexts } from '../lib/i18n';
+import { filterHref } from '../lib/routes';
+import PartDrawing from './PartDrawing.astro';
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const t = useTexts(locale);
+const { parts } = await getCatalogue();
+// From the front of the car to the back: the drawing shown, and the point on the car (on a 1440 x 330 sheet).
+const spots: { zone: (typeof zones)[number]; kind: string; x: number; y: number }[] = [
+  { zone: 'vision', kind: 'phare', x: 254, y: 196 },
+  { zone: 'refroidissement', kind: 'radiateur', x: 276, y: 236 },
+  { zone: 'moteur', kind: 'distribution', x: 388, y: 182 },
+  { zone: 'transmission', kind: 'embrayage', x: 450, y: 234 },
+  { zone: 'electricite', kind: 'batterie', x: 456, y: 186 },
+  { zone: 'filtration', kind: 'filtre-huile', x: 488, y: 166 },
+  { zone: 'echappement', kind: 'silencieux', x: 880, y: 286 },
+  { zone: 'suspension', kind: 'rotule', x: 1052, y: 206 },
+  { zone: 'freinage', kind: 'disque', x: 1052, y: 262 },
+];
+const n = (zone: string) => parts.filter((p) => p.data.zone === zone).length;
+---
+<div class="car" dir="ltr">
+  <svg viewBox="0 0 1440 330" class="drawing body" role="img" aria-label={t.home.explodedAlt}>
+    <path class="c" d="M60 320h1320" />
+    <path class="p" d="M236 268c-8-8-10-22-8-36 2-18 8-32 22-42 34-20 130-34 206-40C520 104 588 60 640 50c70-12 210-12 280 2 62 12 118 58 156 98 48 4 92 10 112 22 14 10 18 34 18 62 0 16-4 28-14 32l-54 8H314z" />
+    <path class="b" d="M520 148c40-36 82-68 126-76 26-4 56-6 84-6v82zM746 66c50-1 110 0 150 8 46 10 88 42 118 74H746z" />
+    <path class="n" d="M512 150c-8 40-10 82-6 122M738 60v212M1022 152c10 26 6 50-18 66-22 14-30 34-30 54M506 246h470M250 190c60-22 170-34 262-36M1020 150c60 2 120 8 164 20M560 178h40v9h-40zM782 178h40v9h-40z" />
+    <path class="p" d="M236 196c10-10 30-16 54-20-2 20-16 34-52 38zM1158 170c22 2 36 8 40 22l2 26c-22-4-38-22-42-48z" />
+    <path class="n" d="M228 240h70M1130 246h74M566 146c4-16 22-20 32-14 6 4 4 14-2 18" />
+    <path class="b" d="M296 274c0-40 28-74 68-74s68 34 68 74zM984 274c0-40 28-74 68-74s68 34 68 74z" />
+    {[364, 1052].map((x) => <g><circle class="b" cx={x} cy="262" r="58" /><circle class="p" cx={x} cy="262" r="40" /><circle class="n" cx={x} cy="262" r="34" />{Array.from({ length: 5 }, (_, i) => <path class="n" d={`M${x} 262l-6-33h12z`} transform={`rotate(${i * 72} ${x} 262)`} />)}<circle class="p" cx={x} cy="262" r="8" /></g>)}
+  </svg>
+  <svg viewBox="0 0 1440 460" class="leads" aria-hidden="true">
+    {spots.map((s, i) => <g class={`lead z-${s.zone}`}><path d={`M${s.x} ${s.y}L${80 + i * 160} 446`} /><circle cx={s.x} cy={s.y} r="7" /></g>)}
+  </svg>
+  <ul class="bench">
+    {spots.map((s) => (
+      <li><a href={filterHref(locale, { famille: s.zone })} class={`spot z-${s.zone}`}>
+        <PartDrawing kind={s.kind} class="mx-auto w-full max-w-[9.5rem]" />
+        <span class="display block text-[1.3rem] leading-[1.05] font-extrabold rtl:text-[1.1rem]" dir="auto">{t.zones[s.zone]}</span>
+        <span class="block text-[0.95rem] text-acier" dir="auto">{count(n(s.zone), t.partCount, intlLocale(locale))}</span>
+      </a></li>
+    ))}
+  </ul>
+</div>
+
+<style is:global>
+  .car { position: relative; }
+  .car .body { width: 100%; display: block; }
+  .car .leads { display: none; }
+  .car .bench { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem 0.5rem; margin-top: 1.5rem; }
+  .car .spot { display: block; height: 100%; padding: 0.35rem 0.25rem; text-align: center; }
+  .car .spot:hover { background: var(--color-vert); --shade: var(--color-page); }
+  .car .spot:hover .text-acier { color: inherit; }
+  @media (max-width: 47.99rem) { .car .body { width: 136%; margin-inline: -18%; } }
+  @media (min-width: 64rem) {
+    .car .bench { grid-template-columns: repeat(9, minmax(0, 1fr)); margin-top: 7.2vw; gap: 0; }
+    .car .leads { display: block; position: absolute; inset: 0 0 auto; width: 100%; pointer-events: none; }
+    .lead path { stroke: var(--color-acier); stroke-width: 1.4; stroke-dasharray: 5 5; }
+    .lead circle { fill: var(--color-page); stroke: var(--color-graphite); stroke-width: 2; }
+    .car:has(.spot.z-vision:is(:hover, :focus-visible)) .lead.z-vision, .car:has(.spot.z-refroidissement:is(:hover, :focus-visible)) .lead.z-refroidissement, .car:has(.spot.z-moteur:is(:hover, :focus-visible)) .lead.z-moteur, .car:has(.spot.z-transmission:is(:hover, :focus-visible)) .lead.z-transmission, .car:has(.spot.z-electricite:is(:hover, :focus-visible)) .lead.z-electricite, .car:has(.spot.z-filtration:is(:hover, :focus-visible)) .lead.z-filtration, .car:has(.spot.z-echappement:is(:hover, :focus-visible)) .lead.z-echappement, .car:has(.spot.z-suspension:is(:hover, :focus-visible)) .lead.z-suspension, .car:has(.spot.z-freinage:is(:hover, :focus-visible)) .lead.z-freinage {
+      & path { stroke: var(--color-graphite); stroke-width: 3; stroke-dasharray: none; }
+      & circle { fill: var(--color-vert); r: 13px; }
+    }
+  }
+</style>

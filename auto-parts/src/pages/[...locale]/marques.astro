@@ -1,0 +1,39 @@
+---
+import type { Locale } from '../../config/site';
+import { site } from '../../config/site';
+import Base from '../../layouts/Base.astro';
+import { getCatalogue } from '../../lib/catalogue';
+import { getList } from '../../lib/content';
+import { count } from '../../lib/format';
+import { fill, intlLocale, pick, useTexts } from '../../lib/i18n';
+import { filterHref, localePaths } from '../../lib/routes';
+export const getStaticPaths = () => (site.sections.brands ? localePaths() : []);
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const t = useTexts(locale);
+const b = t.brands;
+const { parts } = await getCatalogue();
+const brands = await getList('brands');
+const levels = ['premium', 'standard', 'budget'] as const;
+---
+<Base locale={locale} page="brands">
+  <div class="wrap pt-6 pb-section lg:pt-10">
+    <h1 class="max-w-[14ch] text-title">{b.title}</h1>
+    <p class="mt-4 max-w-[46ch] text-lead">{b.lead}</p>
+    <ul class="mt-10 border-t-2 border-graphite">
+      {brands.map(({ id, data }) => (
+        <li class="relative grid items-center gap-x-10 gap-y-2 border-b border-filet py-6 hover:bg-bac md:grid-cols-[minmax(0,1.1fr)_10.5rem_minmax(0,1.4fr)_5rem]">
+          <h2 class="text-[clamp(3rem,6vw,5.5rem)] tracking-[-0.03em]!"><a class="stretch" href={filterHref(locale, { marque: id })} aria-label={fill(b.see, { name: data.name })}><bdi>{data.name}</bdi></a></h2>
+          <p class="flex items-center gap-2.5 font-bold"><span class="flex items-end gap-0.5" aria-hidden="true">{levels.map((_, i) => <span class:list={['w-2 border-2 border-graphite', i < 3 - levels.indexOf(data.level) && 'bg-graphite']} style={`height:${0.55 + i * 0.3}rem`} />)}</span>{t.levels[data.level]}</p>
+          <p class="max-w-[46ch]">{pick(data.text, locale)}</p>
+          <p class="font-bold whitespace-nowrap md:text-end">{count(parts.filter((p) => p.data.brand.id === id).length, t.partCount, intlLocale(locale))}</p>
+        </li>
+      ))}
+    </ul>
+    <section class="mt-section grid gap-x-[clamp(2rem,6vw,7rem)] gap-y-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+      <h2 class="text-heading">{b.how}</h2>
+      <dl class="border-t-2 border-graphite">{levels.map((l) => <div class="grid gap-x-8 gap-y-1 border-b border-filet py-4 sm:grid-cols-[12rem_minmax(0,1fr)]"><dt class="display text-[1.6rem] font-extrabold">{t.levels[l]}</dt><dd class="max-w-[56ch]">{b.levels[l]}</dd></div>)}</dl>
+    </section>
+  </div>
+</Base>
+<style>.stretch::after { content: ''; position: absolute; inset: 0; }</style>

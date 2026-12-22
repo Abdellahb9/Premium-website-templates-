@@ -1,0 +1,47 @@
+---
+import { site, type Locale } from '../../config/site';
+import Base from '../../layouts/Base.astro';
+import { getList } from '../../lib/content';
+import { price } from '../../lib/format';
+import { intlLocale, pick, useTexts } from '../../lib/i18n';
+import { whatsappLink } from '../../lib/message';
+import { localePaths } from '../../lib/routes';
+export const getStaticPaths = () => (site.sections.delivery ? localePaths() : []);
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const d = useTexts(locale).delivery;
+const rows = await getList('delivery');
+const steps = [[d.steps.one, d.steps.oneText], [d.steps.two, d.steps.twoText], [d.steps.three, d.steps.threeText]] as const;
+---
+<Base locale={locale} page="delivery">
+  <div class="wrap pt-6 lg:pt-10">
+    <h1 class="text-title">{d.title}</h1>
+    <table class="mt-8 w-full text-start">
+      <thead class="max-md:sr-only"><tr class="border-b-2 border-graphite">{[d.where, d.when, d.cost].map((x) => <th scope="col" class="py-2 pe-6 text-start font-bold last:pe-0 last:text-end">{x}</th>)}</tr></thead>
+      <tbody class="max-md:block max-md:border-t-2 max-md:border-graphite">
+        {rows.map(({ data }) => (
+          <tr class="border-b border-filet max-md:grid max-md:grid-cols-[minmax(0,1fr)_auto] max-md:gap-x-4 max-md:py-3">
+            <th scope="row" class="display text-start text-[1.6rem] font-extrabold md:py-4 md:pe-6">{pick(data.place, locale)}</th>
+            <td class="max-md:row-start-2 md:py-4 md:pe-6">{pick(data.delay, locale)}</td>
+            <td class="display text-end text-[1.9rem] font-extrabold whitespace-nowrap tabular-nums md:py-4">{data.price ? price(data.price, pick(site.currency.label, locale), intlLocale(locale)) : d.free}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p class="mt-4 max-w-[62ch]">{d.note}</p>
+  </div>
+  <section class="mt-section bg-bac py-section">
+    <div class="wrap grid gap-x-[clamp(2rem,6vw,7rem)] gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]">
+      <div>
+        <h2 class="text-heading">{d.returns}</h2>
+        <p class="mt-6"><span class="display block text-[clamp(5rem,11vw,10rem)] leading-[0.85] font-extrabold rtl:leading-[1.2]">{d.days}</span><span class="mt-2 block max-w-[30ch] text-lead">{d.daysText}</span></p>
+      </div>
+      <div>
+        <ol class="border-t-2 border-graphite">{steps.map(([title, text], i) => <li class="grid grid-cols-[2.6rem_minmax(0,1fr)] border-b border-filet py-5"><span class="display text-[1.9rem] font-extrabold" aria-hidden="true">{i + 1}</span><div><h3 class="text-[1.7rem]">{title}</h3><p class="mt-1 max-w-[54ch]">{text}</p></div></li>)}</ol>
+        <h3 class="mt-8 text-[1.7rem]">{d.core}</h3>
+        <p class="mt-1 max-w-[58ch]">{d.coreText}</p>
+        <a class="btn mt-6" href={whatsappLink(d.message, site.contact.whatsapp)} target="_blank" rel="noopener">{d.start}</a>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,31 @@
+---
+/** Adds a part to the quote, or takes it off. "small" is the square version of the rows. */
+import type { Locale } from '../config/site';
+import { useTexts } from '../lib/i18n';
+interface Props { locale: Locale; id: string; name: string; small?: boolean; }
+const { locale, id, name, small } = Astro.props;
+const t = useTexts(locale).add;
+---
+<button type="button" data-add={id} data-label={t.add} data-label-on={small ? t.remove : t.added} class:list={['add', small ? 'grid size-11 shrink-0 place-items-center rounded-control border-2 border-graphite' : 'btn btn-go min-h-[3.3rem] text-[1.15rem]']}>
+  <svg viewBox="0 0 20 20" class="size-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path class="plus" d="M10 3v14M3 10h14" /><path class="check" d="m3 10.500 4.500 4.500L17 5" /></svg>
+  <span class:list={[small && 'sr-only']}><span data-text>{t.add}</span>{small && <> {name}</>}</span>
+</button>
+
+<style>
+  .check, [aria-pressed='true'] .plus { display: none; }
+  [aria-pressed='true'] .check { display: inline; }
+  .add:hover { background: var(--color-vert); color: var(--color-graphite); }
+  .add[aria-pressed='true'] { background: var(--color-graphite); color: var(--color-page); }
+</style>
+<script>
+  import { getList, onList, setQuantity } from '../lib/list';
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-add]')];
+  for (const b of buttons) b.addEventListener('click', () => setQuantity(b.dataset.add!, getList()[b.dataset.add!] ? 0 : 1));
+  onList((list) => {
+    for (const b of buttons) {
+      const on = Boolean(list[b.dataset.add!]);
+      b.setAttribute('aria-pressed', String(on));
+      b.querySelector('[data-text]')!.textContent = (on ? b.dataset.labelOn : b.dataset.label)!;
+    }
+  });
+</script>

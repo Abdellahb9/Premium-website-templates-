@@ -1,0 +1,20 @@
+---
+/** A part drawn like in a workshop manual. With "letters", the dimensions of the specification table are marked on it. */
+import { drawings } from '../lib/drawings';
+interface Props { kind: string; label?: string; letters?: boolean; class?: string; }
+const { kind, label, letters } = Astro.props;
+const { art, dims } = drawings[kind]!;
+// Dimension line, its two end marks, and the letter in the middle or beside short ones.
+const marks = dims.map(([x1, y1, x2, y2], i) => {
+  const flat = y1 === y2, upright = x1 === x2;
+  const short = Math.hypot(x2 - x1, y2 - y1) < 34;
+  const [tx, ty] = upright ? [0, 5] : flat ? [5, 0] : [3, 4];
+  const x = short && flat ? x2 + 13 : (x1 + x2) / 2;
+  const y = short && upright ? (y1 > 150 ? y1 - 13 : y2 + 14) : (y1 + y2) / 2;
+  return { d: `M${x1} ${y1}L${x2} ${y2}M${x1 - ty} ${y1 - tx}L${x1 + ty} ${y1 + tx}M${x2 - ty} ${y2 - tx}L${x2 + ty} ${y2 + tx}`, x, y, letter: 'ABC'[i] };
+});
+---
+<svg viewBox="0 0 240 180" class:list={['drawing', Astro.props.class]} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'}>
+  <Fragment set:html={art} />
+  {letters && marks.map((m) => <g class="dim"><path d={m.d} /><circle cx={m.x} cy={m.y} r="8" /><text x={m.x} y={m.y + 3.7}>{m.letter}</text></g>)}
+</svg>

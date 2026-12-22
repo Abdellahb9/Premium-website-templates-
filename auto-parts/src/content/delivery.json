@@ -1,0 +1,7 @@
+[
+  {"id":"comptoir","place":{"fr":"Retrait au comptoir","ar":"الاستلام من المحل","en":"Collect at the counter"},"delay":{"fr":"Dans l’heure, si la pièce est en stock","ar":"خلال ساعة إذا كانت القطعة متوفرة","en":"Within the hour, if the part is in stock"},"price":0},
+  {"id":"casablanca","place":{"fr":"Casablanca et Mohammédia","ar":"الدار البيضاء والمحمدية","en":"Casablanca and Mohammedia"},"delay":{"fr":"Le jour même, avant 11 h","ar":"في اليوم نفسه للطلبات قبل 11 صباحا","en":"Same day, if ordered before 11 am"},"price":25},
+  {"id":"axe","place":{"fr":"Rabat, Salé, Kénitra, El Jadida, Settat","ar":"الرباط وسلا والقنيطرة والجديدة وسطات","en":"Rabat, Salé, Kenitra, El Jadida, Settat"},"delay":{"fr":"24 heures","ar":"24 ساعة","en":"24 hours"},"price":35},
+  {"id":"villes","place":{"fr":"Marrakech, Fès, Meknès, Tanger, Agadir, Oujda","ar":"مراكش وفاس ومكناس وطنجة وأكادير ووجدة","en":"Marrakesh, Fez, Meknes, Tangier, Agadir, Oujda"},"delay":{"fr":"24 à 48 heures","ar":"من 24 إلى 48 ساعة","en":"24 to 48 hours"},"price":45},
+  {"id":"ailleurs","place":{"fr":"Autres villes et villages","ar":"باقي المدن والقرى","en":"Other towns and villages"},"delay":{"fr":"2 à 4 jours","ar":"من يومين إلى 4 أيام","en":"2 to 4 days"},"price":60}
+]

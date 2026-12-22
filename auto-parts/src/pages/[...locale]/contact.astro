@@ -1,0 +1,39 @@
+---
+import Address from '../../components/Address.astro';
+import ContactLinks from '../../components/ContactLinks.astro';
+import Hours from '../../components/Hours.astro';
+import MapFrame from '../../components/MapFrame.astro';
+import PartDrawing from '../../components/PartDrawing.astro';
+import { site, type Locale } from '../../config/site';
+import Base from '../../layouts/Base.astro';
+import { useTexts } from '../../lib/i18n';
+import { whatsappLink } from '../../lib/message';
+import { localePaths } from '../../lib/routes';
+export const getStaticPaths = localePaths;
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const c = useTexts(locale).contact;
+---
+<Base locale={locale} page="contact">
+  <div class="wrap grid gap-x-[clamp(2rem,6vw,7rem)] gap-y-8 pt-6 pb-section lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:pt-10">
+    <div>
+      <h1 class="text-title">{c.title}</h1>
+      <p class="mt-4 max-w-[40ch] text-lead">{c.lead}</p>
+      <div class="mt-9 grid gap-x-10 gap-y-8 border-t-2 border-graphite pt-6 sm:grid-cols-2 xl:grid-cols-3">
+        <div><h2 class="text-[1.9rem]">{c.hours}</h2><div class="mt-3"><Hours locale={locale} /></div></div>
+        <div><h2 class="text-[1.9rem]">{c.reach}</h2><div class="mt-1"><ContactLinks locale={locale} /></div></div>
+        <div><h2 class="text-[1.9rem]">{c.address}</h2><div class="mt-3"><Address locale={locale} /></div></div>
+      </div>
+      <div class="mt-8"><MapFrame locale={locale} /></div>
+    </div>
+    <div class="hidden bg-bac p-[12%] lg:block"><PartDrawing kind="rotule" class="w-full" /></div>
+  </div>
+  {site.sections.garages && (
+    <section class="on-dark bg-graphite text-page" id="garages">
+      <div class="wrap grid items-end gap-x-[clamp(2rem,6vw,7rem)] gap-y-5 py-section lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+        <div><h2 class="text-title">{c.garages}</h2><p class="mt-4 max-w-[52ch] text-lead">{c.garagesText}</p></div>
+        <p><a class="btn btn-go" href={whatsappLink(c.garagesMessage, site.contact.whatsapp)} target="_blank" rel="noopener">{c.garagesSend}</a></p>
+      </div>
+    </section>
+  )}
+</Base>

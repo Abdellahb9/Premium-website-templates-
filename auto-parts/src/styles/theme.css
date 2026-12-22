@@ -1,0 +1,40 @@
+/*
+ * THE LOOK OF THE SITE LIVES HERE: colours, fonts, corners, spacing.
+ * Components only use these names. Changing a value here changes it everywhere.
+ */
+
+/* Files are in src/assets/fonts. */
+@font-face { font-family: 'Sofia Extra'; src: url('../assets/fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2') format('woff2-variations'); font-weight: 1 1000; font-display: swap; }
+@font-face { font-family: 'Sofia Semi'; src: url('../assets/fonts/sofia-sans-semi-condensed-latin-wght-normal.woff2') format('woff2-variations'); font-weight: 1 1000; font-display: swap; }
+@font-face { font-family: 'B612 Mono'; src: url('../assets/fonts/b612-mono-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'B612 Mono'; src: url('../assets/fonts/b612-mono-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Noto Arabic'; src: url('../assets/fonts/noto-sans-arabic-condensed.woff2') format('woff2-variations'); font-weight: 400 800; font-display: swap; unicode-range: U+0600-06FF, U+200C-200F; }
+/* System fonts resized to match, so the page does not move while the real fonts load. */
+@font-face { font-family: 'Extra Fallback'; src: local('Arial Narrow'), local('Arial'); size-adjust: 74%; }
+@font-face { font-family: 'Semi Fallback'; src: local('Arial'); size-adjust: 88%; }
+
+@theme {
+  --color-*: initial;
+  --color-page: #ffffff;
+  --color-graphite: #262c31;   /* text, drawings, strip without a vehicle */
+  --color-acier: #56616a;      /* secondary text */
+  --color-filet: #c9d1d6;      /* separators */
+  --color-bac: #edf1f2;        /* quiet areas */
+  --color-vert: #12d978;       /* "it fits" and main action, with graphite text on it */
+  --color-vert-fonce: #00693a; /* green text on white */
+  --color-stop: #bf2a17;       /* does not fit, errors */
+
+  --font-display: 'Sofia Extra', 'Noto Arabic', 'Extra Fallback', sans-serif;  /* headings, part names */
+  --font-text: 'Sofia Semi', 'Noto Arabic', 'Semi Fallback', sans-serif;       /* everything else */
+  --font-ref: 'B612 Mono', ui-monospace, monospace;                            /* references only */
+
+  --radius-control: 0.2rem;    /* buttons, fields */
+
+  --spacing-gutter: clamp(1rem, 3vw, 3rem);       /* side of the page */
+  --spacing-section: clamp(3rem, 6vw, 5.5rem);    /* space between sections */
+  --spacing-strip: 3.75rem;                       /* height of the vehicle strip */
+
+  --text-title: clamp(2.9rem, 6.2vw, 5.8rem);
+  --text-heading: clamp(2.1rem, 3.6vw, 3.4rem);
+  --text-lead: clamp(1.15rem, 1.4vw, 1.35rem);
+}

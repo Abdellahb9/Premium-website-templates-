@@ -1,0 +1,62 @@
+---
+/** Dense rows on fixed columns. Each row carries what the filters and the vehicle need. */
+import { site, type Locale } from '../config/site';
+import { getCatalogue, type Part } from '../lib/catalogue';
+import { drawings } from '../lib/drawings';
+import { price } from '../lib/format';
+import { intlLocale, pick, useTexts } from '../lib/i18n';
+import { href } from '../lib/routes';
+import { getEntry } from 'astro:content';
+import AddButton from './AddButton.astro';
+interface Props { locale: Locale; parts: Part[]; heading?: 'h2' | 'h3'; id?: string; }
+const { locale, parts, heading: Heading = 'h3', id } = Astro.props;
+const t = useTexts(locale);
+const { fitsOf } = await getCatalogue();
+const kinds = [...new Set(parts.map((p) => p.data.kind))];
+const rows = await Promise.all(parts.map(async (part) => ({ part, brand: (await getEntry(part.data.brand)).data.name })));
+// "à cartouche", "crochet": the few sizes that are words.
+const say = (value: string) => (t.values as Record<string, string>)[value] ?? value;
+---
+<svg class="drawing absolute size-0" aria-hidden="true"><defs>{kinds.map((k) => <symbol id={`k-${k}`} viewBox="0 0 240 180" set:html={drawings[k]!.art} />)}</defs></svg>
+<ul id={id} class="rows border-t-2 border-graphite">
+  {rows.map(({ part, part: { id, data }, brand }) => (
+    <li class="row relative border-b border-filet hover:bg-bac" data-id={id} data-fits={fitsOf(part)} data-zone={data.zone} data-brand={data.brand.id} data-stock={data.stock} data-price={data.price}>
+      <svg class="drawing a-draw" viewBox="0 0 240 180" aria-hidden="true"><use href={`#k-${data.kind}`} /></svg>
+      <div class="a-name min-w-0">
+        <Heading class="text-[1.45rem]"><a href={href('catalog', locale, id)} class="stretch decoration-2 underline-offset-4 hover:underline">{pick(data.name, locale)}</a></Heading>
+        <p class="flag text-[0.98rem] font-bold" hidden></p>
+      </div>
+      <p class="a-ref"><span class="ref font-bold">{data.reference}</span><span class="block text-[0.98rem] leading-snug text-acier">{brand}</span></p>
+      <p class="a-size text-[0.98rem] leading-snug text-acier">{data.specs.slice(0, 2).map((s) => <span class="me-3 inline-block">{t.measures[s.measure]} <bdi class="font-semibold text-graphite">{say(s.value)}</bdi></span>)}</p>
+      <p class:list={['a-stock text-[1rem] leading-snug font-semibold', data.stock === 'in' ? 'text-vert-fonce' : 'text-acier']}>{t.stock[data.stock]}</p>
+      <p class="a-price flex flex-wrap items-baseline gap-x-2 md:block"><span class="display text-[1.55rem] font-extrabold whitespace-nowrap tabular-nums">{price(data.price, pick(site.currency.label, locale), intlLocale(locale))}</span><span class="text-[0.95rem] leading-snug text-acier md:block">{t.units[data.unit]}</span></p>
+      <div class="a-add needs-js relative z-1"><AddButton locale={locale} id={id} name={`${pick(data.name, locale)}, ${data.reference}`} small /></div>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .row { display: grid; align-items: center; gap: 0.15rem 0.9rem; padding-block: 0.8rem; grid-template-columns: 4.6rem minmax(0, 1fr) auto; grid-template-areas: 'draw name name' 'draw ref ref' 'draw size size' 'stock price add'; }
+  .a-draw { grid-area: draw; width: 100%; align-self: start; stroke-width: 2.6; } .a-name { grid-area: name; } .a-ref { grid-area: ref; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.7rem; } .a-size { grid-area: size; } .a-stock { grid-area: stock; } .a-price { grid-area: price; } .a-add { grid-area: add; }
+  @media (min-width: 48rem) {
+    .row { grid-template-columns: 5.6rem minmax(0, 1.5fr) minmax(0, 1fr) 6.500rem 7.500rem 2.75rem; grid-template-areas: 'draw name size stock price add' 'draw ref size stock price add'; column-gap: 1.3rem; padding-block: 0.65rem; }
+    .a-name { align-self: end; } .a-ref { align-self: start; } .a-size > span { display: block; } .a-price { text-align: end; }
+  }
+  .stretch::after { content: ''; position: absolute; inset: 0; }
+  [data-only] .flag { display: none; }
+  .flag[data-fit='yes'] { color: var(--color-vert-fonce); }
+  .flag[data-fit='no'] { color: var(--color-stop); }
+</style>
+<script>
+  import { fitsVehicle, onVehicle } from '../lib/vehicle';
+  const { yes, no } = JSON.parse(document.querySelector('#fit-texts')!.textContent!) as { yes: string; no: string };
+  onVehicle((v) => {
+    for (const row of document.querySelectorAll<HTMLElement>('.row[data-fits]')) {
+      const flag = row.querySelector<HTMLElement>('.flag')!;
+      const fits = v && fitsVehicle(row.dataset.fits!, v.engine);
+      flag.hidden = !v;
+      flag.dataset.fit = fits ? 'yes' : 'no';
+      flag.textContent = fits ? yes : no;
+    }
+  });
+</script>

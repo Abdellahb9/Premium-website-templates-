@@ -1,0 +1,322 @@
+{
+  "skip": "Aller au contenu",
+  "languageName": "Français",
+  "languageShort": "FR",
+  "nav": {
+    "label": "Menu",
+    "home": "Accueil",
+    "catalog": "Catalogue",
+    "brands": "Marques",
+    "delivery": "Livraison",
+    "contact": "Contact",
+    "quote": "Devis"
+  },
+  "meta": {
+    "home": {
+      "title": "pièces auto à Casablanca",
+      "description": "Choisissez votre voiture une fois, voyez seulement les pièces qui vont dessus, et demandez votre devis par WhatsApp. Comptoir à Derb Omar."
+    },
+    "catalog": {
+      "title": "Catalogue de pièces auto",
+      "description": "Freinage, filtration, suspension, moteur, batteries : cherchez par référence, par nom ou par véhicule, puis demandez un devis."
+    },
+    "brands": {
+      "title": "Nos marques de pièces",
+      "description": "Six marques, trois niveaux de prix. Ce que chacune fait bien, et comment choisir entre haut de gamme, qualité courante et petit prix."
+    },
+    "delivery": {
+      "title": "Livraison et retours",
+      "description": "Délais et prix de livraison par ville au Maroc, retrait au comptoir à Casablanca, et comment rendre une pièce qui ne va pas."
+    },
+    "contact": {
+      "title": "Contact et comptoir",
+      "description": "Adresse du comptoir à Derb Omar, Casablanca, horaires, WhatsApp, et le service pour les garages et ateliers."
+    },
+    "quote": {
+      "title": "Ma demande de devis",
+      "description": "Vérifiez les pièces de votre liste et votre véhicule, puis envoyez la demande de devis par WhatsApp ou par e-mail."
+    }
+  },
+  "zones": {
+    "freinage": "Freinage",
+    "suspension": "Suspension et direction",
+    "filtration": "Filtres",
+    "moteur": "Moteur et huiles",
+    "transmission": "Embrayage",
+    "refroidissement": "Refroidissement",
+    "electricite": "Batterie et charge",
+    "vision": "Éclairage et vision",
+    "echappement": "Échappement"
+  },
+  "measures": {
+    "diameter": "Diamètre",
+    "thickness": "Épaisseur",
+    "height": "Hauteur",
+    "width": "Largeur",
+    "length": "Longueur",
+    "bore": "Alésage central",
+    "outer": "Diamètre extérieur",
+    "inner": "Diamètre intérieur",
+    "holes": "Trous de fixation",
+    "thread": "Filetage",
+    "taper": "Cône",
+    "spacing": "Entraxe",
+    "teeth": "Dents",
+    "ribs": "Nervures",
+    "splines": "Cannelures",
+    "hex": "Clé",
+    "rod": "Tige",
+    "pulley": "Poulie",
+    "capacity": "Capacité",
+    "cranking": "Démarrage à froid",
+    "voltage": "Tension",
+    "current": "Intensité",
+    "power": "Puissance",
+    "base": "Culot",
+    "bulb": "Ampoule",
+    "mount": "Fixation",
+    "volume": "Contenance",
+    "standard": "Norme",
+    "inlet": "Entrée",
+    "port": "Raccord"
+  },
+  "values": {
+    "cartouche": "à cartouche",
+    "crochet": "crochet"
+  },
+  "units": {
+    "piece": "la pièce",
+    "pair": "la paire",
+    "set": "le jeu",
+    "kit": "le kit",
+    "can": "le bidon"
+  },
+  "levels": {
+    "premium": "Haut de gamme",
+    "standard": "Qualité courante",
+    "budget": "Petit prix"
+  },
+  "fuels": {
+    "essence": "essence",
+    "diesel": "diesel"
+  },
+  "partCount": {
+    "zero": "Aucune pièce",
+    "one": "{n} pièce",
+    "two": "{n} pièces",
+    "few": "{n} pièces",
+    "many": "{n} pièces",
+    "other": "{n} pièces"
+  },
+  "vehicle": {
+    "none": "Aucun véhicule choisi",
+    "choose": "Choisir ma voiture",
+    "change": "Changer",
+    "forget": "Oublier ce véhicule",
+    "strip": "Votre véhicule",
+    "title": "Quelle est votre voiture ?",
+    "make": "Marque",
+    "model": "Modèle",
+    "year": "Année",
+    "engine": "Moteur",
+    "pick": "Choisir",
+    "go": "Voir les pièces compatibles",
+    "use": "Utiliser cette voiture",
+    "close": "Fermer",
+    "missing": "Votre voiture n’est pas dans la liste ? Écrivez-nous.",
+    "missingMessage": "Bonjour {shop}, ma voiture n’est pas dans la liste. Marque, modèle, année et moteur : ",
+    "fitting": "{count} pour cette voiture",
+    "noScript": "Activez JavaScript pour choisir votre voiture, ou écrivez-nous sur WhatsApp."
+  },
+  "search": {
+    "label": "Référence ou nom de pièce",
+    "placeholder": "TS 2801-24, plaquettes",
+    "go": "Chercher"
+  },
+  "add": {
+    "add": "Ajouter au devis",
+    "added": "Dans le devis",
+    "remove": "Retirer du devis"
+  },
+  "stock": {
+    "in": "En stock",
+    "order": "Sur commande"
+  },
+  "fit": {
+    "yes": "Compatible",
+    "no": "Ne va pas",
+    "yesFor": "Va sur votre {car}",
+    "noFor": "Ne va pas sur votre {car}",
+    "all": "Va sur tous les véhicules du catalogue",
+    "ask": "Est-ce la bonne pièce ? Choisissez votre voiture pour le savoir.",
+    "seeOthers": "Voir {name} pour cette voiture"
+  },
+  "home": {
+    "title": "La bonne pièce, du premier coup.",
+    "lead": "Dites-nous votre voiture une seule fois. Le catalogue ne montre plus que ce qui va dessus.",
+    "exploded": "Où est la panne ?",
+    "explodedText": "Touchez la zone, nous ouvrons le bon rayon.",
+    "explodedAlt": "Voiture éclatée vue de côté, avec les neuf familles de pièces",
+    "popular": "Ce qui part le plus au comptoir",
+    "all": "Tout le catalogue",
+    "document": "Vous hésitez sur le moteur ?",
+    "documentText": "Tout est sur la carte grise. Gardez-la en main pendant que vous choisissez.",
+    "documentItems": {
+      "make": "Marque et modèle",
+      "makeText": "En haut de la carte. Le modèle peut être un code : envoyez-le-nous, nous le traduisons.",
+      "year": "Première mise en circulation",
+      "yearText": "C’est l’année à choisir, pas celle de l’achat.",
+      "fuel": "Carburant et puissance fiscale",
+      "fuelText": "Ils suffisent souvent à distinguer deux moteurs de la même année."
+    },
+    "documentAsk": "Demander à un vendeur",
+    "documentMessage": "Bonjour {shop}, je ne suis pas sûr de mon moteur. Voiture, année et carburant : ",
+    "delivery": "Commandé avant 11 h, livré ce soir à Casablanca",
+    "deliveryAll": "Toutes les villes et les prix"
+  },
+  "catalog": {
+    "title": "Catalogue",
+    "filters": "Filtrer",
+    "zone": "Famille",
+    "brand": "Marque",
+    "stock": "Disponibilité",
+    "sort": "Trier",
+    "any": "Toutes",
+    "sortDefault": "Ordre du catalogue",
+    "sortLow": "Prix croissant",
+    "sortHigh": "Prix décroissant",
+    "only": "Seulement ce qui va sur ma {car}",
+    "reset": "Effacer les filtres",
+    "hidden": "{count} de plus pour d’autres voitures.",
+    "show": "Les afficher",
+    "none": "Rien avec ces critères.",
+    "noneText": "Vérifiez la référence, enlevez un filtre, ou demandez-la-nous : nous commandons chaque jour.",
+    "ask": "Demander cette pièce",
+    "askMessage": "Bonjour {shop}, je cherche cette pièce : {query}",
+    "askVehicle": "Véhicule : {vehicle}",
+    "part": "Pièce",
+    "size": "Cote",
+    "price": "Prix"
+  },
+  "part": {
+    "back": "Catalogue",
+    "reference": "Référence",
+    "measures": "Cotes et caractéristiques",
+    "measuresNote": "Les lettres renvoient au dessin. Comparez avec l’ancienne pièce avant de monter.",
+    "equivalents": "Références équivalentes",
+    "fits": "Véhicules compatibles",
+    "years": "Années",
+    "ask": "Poser une question",
+    "askMessage": "Bonjour {shop}, j’ai une question sur {name}, réf. {reference} : ",
+    "in": "En stock à Casablanca. Prix confirmé dans votre devis.",
+    "order": "Sur commande. Le délai est donné dans votre devis.",
+    "same": "À remplacer en même temps",
+    "drawing": "Dessin : {name}",
+    "description": "{name} {brand}, réf. {reference}. Cotes, véhicules compatibles et demande de devis par WhatsApp."
+  },
+  "brands": {
+    "title": "Six marques, trois niveaux de prix",
+    "lead": "Nous vendons peu de marques, celles dont nous reprenons les pièces sans discuter.",
+    "see": "Voir les pièces {name}",
+    "how": "Comment choisir",
+    "levels": {
+      "premium": "Pour garder la voiture longtemps, ou pour ce que l’on ne veut pas démonter deux fois : freins, distribution, embrayage.",
+      "standard": "Le bon choix pour la plupart des voitures et des entretiens.",
+      "budget": "Pour l’entretien courant d’une voiture ancienne, ou avant une vente."
+    }
+  },
+  "delivery": {
+    "title": "Livraison et retours",
+    "where": "Où",
+    "when": "Délai",
+    "cost": "Prix",
+    "free": "Gratuit",
+    "note": "Délais pour une pièce en stock, du lundi au samedi. Paiement à la livraison ou au comptoir.",
+    "returns": "Rendre une pièce",
+    "days": "7 jours",
+    "daysText": "pour rendre une pièce qui ne va pas, à compter de la réception.",
+    "steps": {
+      "one": "Ne montez pas la pièce",
+      "oneText": "Comparez-la d’abord avec l’ancienne. Une pièce montée ou graissée ne peut plus être rendue.",
+      "two": "Écrivez-nous avec la référence",
+      "twoText": "Une photo de l’étiquette suffit. Nous vérifions et préparons la bonne pièce.",
+      "three": "Échange ou remboursement",
+      "threeText": "Si l’erreur vient de nous, le transport est à notre charge. Sinon, il reste à la vôtre."
+    },
+    "message": "Bonjour {shop}, je voudrais rendre une pièce. Référence et raison : ",
+    "start": "Demander un retour",
+    "core": "Ce qui ne se reprend pas",
+    "coreText": "Les huiles et liquides ouverts, les pièces électriques déjà branchées et les pièces commandées spécialement."
+  },
+  "contact": {
+    "title": "Le comptoir",
+    "lead": "Apportez l’ancienne pièce, c’est encore le plus sûr.",
+    "reach": "Nous joindre",
+    "hours": "Horaires",
+    "address": "Adresse",
+    "whatsapp": "Écrire sur WhatsApp",
+    "hello": "Bonjour {shop}, ",
+    "phone": "Téléphone",
+    "phonePlaceholder": "numéro à compléter",
+    "directions": "Itinéraire",
+    "showMap": "Afficher la carte",
+    "mapNote": "La carte vient d’OpenStreetMap et ne se charge que si vous la demandez.",
+    "mapTitle": "Carte du quartier",
+    "garages": "Vous avez un garage ?",
+    "garagesText": "Envoyez vos références le matin en un seul message. Nous répondons avec prix et délai, et le coursier passe à l’atelier.",
+    "garagesMessage": "Bonjour {shop}, ici un garage. Nom, ville et références : ",
+    "garagesSend": "Écrire en tant que garage"
+  },
+  "quote": {
+    "title": "Demande de devis",
+    "empty": "Rien dans le devis pour l’instant.",
+    "emptyText": "Ajoutez des pièces depuis le catalogue. Elles restent ici, dans ce navigateur, jusqu’à l’envoi.",
+    "noScript": "La liste a besoin de JavaScript. Écrivez-nous vos références sur WhatsApp.",
+    "vehicle": "Véhicule",
+    "vehicleNone": "Non précisé. Avec lui, nous vérifions chaque pièce.",
+    "warning": "Ne va pas sur votre {car}",
+    "total": "Total indicatif",
+    "totalNote": "Hors livraison. Le devis confirme prix et délais.",
+    "less": "Un de moins : {name}",
+    "more": "Un de plus : {name}",
+    "removeOne": "Retirer {name}",
+    "quantity": "Quantité : {name}",
+    "clear": "Vider le devis",
+    "clearSure": "Toucher encore pour vider",
+    "name": "Votre nom ou votre garage",
+    "nameMissing": "Écrivez un nom pour que nous sachions à qui répondre.",
+    "how": "Comment récupérer les pièces ?",
+    "collect": "Je passe au comptoir",
+    "deliver": "À livrer",
+    "city": "Ville",
+    "cityMissing": "Écrivez la ville de livraison.",
+    "send": "Envoyer par WhatsApp",
+    "message": "Bonjour {shop}, je voudrais un devis.",
+    "messageVehicle": "Véhicule : {vehicle}",
+    "messageNoVehicle": "à préciser",
+    "messageLine": "{n} × {name}, réf. {reference} ({price})",
+    "messageWarning": "  À vérifier : ne correspond pas au véhicule",
+    "messageTotal": "Total indicatif : {total}",
+    "messageName": "Nom : {name}",
+    "messageCollect": "Retrait au comptoir",
+    "messageDeliver": "Livraison : {city}",
+    "subject": "Demande de devis, {name}",
+    "after": "Il reste à appuyer sur Envoyer",
+    "afterText": "WhatsApp s’est ouvert avec votre demande. Envoyez-la depuis WhatsApp pour que nous la recevions.",
+    "nothing": "Rien ne s’est ouvert ?",
+    "openWhatsapp": "Ouvrir WhatsApp",
+    "openEmail": "Ouvrir l’e-mail",
+    "copy": "Copier le texte",
+    "copied": "Texte copié",
+    "copyFailed": "Copie impossible. Sélectionnez le texte ci-dessous."
+  },
+  "footer": {
+    "closed": "Fermé",
+    "by": "Site par"
+  },
+  "notFound": {
+    "title": "Référence introuvable",
+    "text": "Cette page n’existe pas, ou plus.",
+    "link": "Aller au catalogue"
+  }
+}
