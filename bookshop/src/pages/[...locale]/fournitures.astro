@@ -1,0 +1,139 @@
+---
+import crayons from '../../assets/photos/crayons.jpg';
+import AddButton from '../../components/AddButton.astro';
+import Drawing from '../../components/Drawing.astro';
+import Note from '../../components/Note.astro';
+import { shelves } from '../../content.config';
+import { site, type Locale } from '../../config/site';
+import Base from '../../layouts/Base.astro';
+import { getList } from '../../lib/content';
+import { price } from '../../lib/format';
+import { intlLocale, pick, useTexts } from '../../lib/i18n';
+import { whatsappLink } from '../../lib/message';
+import { localePaths } from '../../lib/routes';
+export const getStaticPaths = localePaths;
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const t = useTexts(locale);
+const s = t.supplies;
+const intl = intlLocale(locale);
+const label = pick(site.currency.label, locale);
+const money = (n: number) => price(n, label, intl);
+const supplies = await getList('supplies');
+const byId = new Map(supplies.map((x) => [x.id, x.data]));
+const lists = site.sections.schoolLists ? await getList('schoolLists') : [];
+const team = await getList('booksellers');
+const helper = team.at(-1)!;
+---
+<Base locale={locale} page="supplies" image={crayons}>
+  {lists.length > 0 && (
+    <section class="row pt-10 lg:pt-14">
+      <div class="in-margin order-2 lg:order-none lg:pt-3">
+        <Note locale={locale} by={helper.id} text={s.note} shelf={false} />
+        <a class="link mt-2 inline-flex min-h-11 items-center" href={whatsappLink(s.sendMessage, site.contact.whatsapp)} target="_blank" rel="noopener">{s.send}</a>
+      </div>
+      <div id="lists" data-label={label} data-intl={intl} data-added={t.add.listAdded}>
+        <h1 class="text-title">{s.title}</h1>
+        <p class="mt-4 max-w-[48ch] text-lead">{s.intro}</p>
+        <fieldset class="needs-js mt-7">
+          <legend class="ui font-bold">{s.level}</legend>
+          <div class="mt-2 flex flex-wrap gap-2.5">
+            {lists.map((l, i) => <label class="level"><input type="radio" name="niveau" value={l.id} checked={i === 0} class="sr-only" />{pick(l.data.level, locale)}</label>)}
+          </div>
+        </fieldset>
+        {lists.map((l) => {
+          const total = l.data.items.reduce((sum, x) => sum + x.quantity * byId.get(x.supply.id)!.price, 0);
+          return (
+            <form class="panel ruled mt-7 border-2 border-encre" data-level={l.id} aria-label={pick(l.data.level, locale)}>
+              <h2 class="border-b-2 border-encre bg-vert px-5 py-3 text-[1.5rem]">{pick(l.data.level, locale)}</h2>
+              <ul class="ui bg-page/80 px-5">
+                {l.data.items.map((x) => {
+                  const item = byId.get(x.supply.id)!;
+                  return (
+                    <li><label class="flex min-h-12 items-center gap-3 border-b border-ligne py-1.5">
+                      <input type="checkbox" checked class="tick needs-js" value={x.supply.id} data-quantity={x.quantity} data-price={item.price} />
+                      <span class="w-8 shrink-0 font-bold tabular-nums"><bdi>{x.quantity} ×</bdi></span><span class="grow leading-snug">{pick(item.name, locale)}</span><span class="shrink-0 tabular-nums">{money(x.quantity * item.price)}</span>
+                    </label></li>
+                  );
+                })}
+              </ul>
+              <div class="flex flex-wrap items-center gap-x-6 gap-y-3 bg-page/80 p-5">
+                <p class="ui me-auto text-[1.25rem] font-bold">{s.total} <span data-total class="tabular-nums">{money(total)}</span></p>
+                <button class="btn needs-js">{s.addList}</button>
+                <p role="status" class="ui w-full empty:hidden" data-status data-nothing={s.nothing} data-forms={JSON.stringify(t.itemCount)}></p>
+              </div>
+            </form>
+          );
+        })}
+        <p class="ui mt-3 text-[0.95rem] text-encre-pale">{s.sample}</p>
+      </div>
+    </section>
+  )}
+  <section class="pt-section pb-section">
+    {lists.length > 0 ? <h2 class="after-margin text-title">{s.shelf}</h2> : <h1 class="after-margin text-title">{s.shelf}</h1>}
+    {shelves.map((shelf) => {
+      const items = supplies.filter((x) => x.data.shelf === shelf);
+      return items.length > 0 && (
+        <div class="row pt-12 lg:pt-16">
+          <div class="in-margin"><Drawing name={shelf} /></div>
+          <div>
+            <h3 class="text-heading">{t.shelves[shelf]}</h3>
+            <ul class="mt-4 border-t-2 border-encre">
+              {items.map((x) => (
+                <li class="ui flex items-center gap-4 border-b border-ligne py-3">
+                  <div class="min-w-0 grow xl:grid xl:grid-cols-2 xl:items-baseline xl:gap-6"><p class="text-[1.1rem] leading-snug font-bold">{pick(x.data.name, locale)}</p><p class="leading-snug text-encre-pale">{pick(x.data.detail, locale)}</p></div>
+                  <p class="min-w-[5.2rem] shrink-0 text-end font-bold tabular-nums">{money(x.data.price)}</p>
+                  <span class="needs-js"><AddButton locale={locale} id={`supply:${x.id}`} name={pick(x.data.name, locale)} round /></span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      );
+    })}
+  </section>
+</Base>
+
+<style>
+  .level { display: inline-flex; align-items: center; min-height: 2.9rem; padding: 0.4rem 1.1rem; border: 2px solid var(--color-encre); border-radius: var(--radius-control); font-weight: 650; }
+  .level:hover { background: var(--color-ligne-pale); }
+  .level:has(:checked) { background: var(--color-encre); color: var(--color-page); }
+  .level:has(:focus-visible) { outline: 3px solid var(--color-encre); outline-offset: 3px; }
+  .tick { appearance: none; flex: none; width: 1.6rem; height: 1.6rem; border: 2px solid var(--color-encre); background: var(--color-page); display: grid; place-items: center; }
+  .tick:checked::before { content: ''; width: 0.5rem; height: 1rem; border: solid var(--color-rouge); border-width: 0 4px 4px 0; transform: translateY(-0.12rem) rotate(42deg); }
+  label:has(.tick:not(:checked)) > span { text-decoration: line-through; color: var(--color-encre-pale); }
+</style>
+<script>
+  import { count, price } from '../../lib/format';
+  import { addAll } from '../../lib/list';
+
+  const lists = document.querySelector<HTMLElement>('#lists');
+  if (lists) {
+    const { label, intl, added } = lists.dataset as Record<string, string>;
+    const levels = [...lists.querySelectorAll<HTMLInputElement>('[name=niveau]')];
+    const panels = [...lists.querySelectorAll<HTMLFormElement>('.panel')];
+    const show = () => { for (const p of panels) p.hidden = p.dataset.level !== levels.find((l) => l.checked)?.value; };
+    const given = levels.find((l) => l.value === new URLSearchParams(location.search).get('niveau'));
+    if (given) given.checked = true;
+    for (const l of levels) l.addEventListener('change', () => {
+      history.replaceState(null, '', `?niveau=${l.value}`);
+      show();
+    });
+    show();
+    for (const panel of panels) {
+      const ticks = [...panel.querySelectorAll<HTMLInputElement>('.tick')];
+      const status = panel.querySelector<HTMLElement>('[data-status]')!;
+      const total = () => ticks.filter((x) => x.checked).reduce((sum, x) => sum + Number(x.dataset.price) * Number(x.dataset.quantity), 0);
+      const refresh = () => { panel.querySelector('[data-total]')!.textContent = price(total(), label!, intl!); status.textContent = ''; };
+      panel.addEventListener('change', refresh);
+      window.addEventListener('pageshow', refresh);
+      panel.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const chosen = Object.fromEntries(ticks.filter((x) => x.checked).map((x) => [`supply:${x.value}`, Number(x.dataset.quantity)]));
+        const n = Object.values(chosen).reduce((a, b) => a + b, 0);
+        if (n) addAll(chosen);
+        status.textContent = n ? added!.replace('{items}', count(n, JSON.parse(status.dataset.forms!), intl!)) : status.dataset.nothing!;
+      });
+    }
+  }
+</script>

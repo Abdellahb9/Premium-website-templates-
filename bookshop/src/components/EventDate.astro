@@ -1,0 +1,16 @@
+---
+/** The next date of an event, as a big calendar number. Worked out while building, then again in the browser so it is never old. */
+import type { CollectionEntry } from 'astro:content';
+import { site, type Locale } from '../config/site';
+import { dateText, nextDate, nowAt } from '../lib/format';
+import { intlLocale } from '../lib/i18n';
+interface Props { locale: Locale; event: CollectionEntry<'events'>; }
+const { locale, event } = Astro.props;
+const { when, start, end } = event.data;
+const intl = intlLocale(locale);
+const date = nextDate(when, end, nowAt(site.timeZone)) ?? ('date' in when ? when.date : '');
+---
+<p class="ui flex items-end gap-3 leading-tight">
+  <span data-day class="font-display text-[clamp(3.6rem,6vw,5.6rem)] leading-[0.8] font-extrabold tracking-[-0.06em] tabular-nums">{dateText(date, intl, { day: 'numeric' }).replace(/\D/g, '')}</span>
+  <span class="text-[1.02rem] font-bold"><span data-month class="block">{dateText(date, intl, { month: 'long' })}</span><span class="block font-medium"><span data-weekday>{dateText(date, intl, { weekday: 'long' })}</span> <bdi dir="ltr" class="whitespace-nowrap">{start}</bdi></span></span>
+</p>

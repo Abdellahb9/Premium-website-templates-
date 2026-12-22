@@ -1,0 +1,61 @@
+---
+import { Image } from 'astro:assets';
+import rayons from '../../assets/photos/rayons.jpg';
+import Address from '../../components/Address.astro';
+import ContactLinks from '../../components/ContactLinks.astro';
+import Hours from '../../components/Hours.astro';
+import MapFrame from '../../components/MapFrame.astro';
+import Note from '../../components/Note.astro';
+import { site, type Locale } from '../../config/site';
+import Base from '../../layouts/Base.astro';
+import { getList } from '../../lib/content';
+import { useTexts } from '../../lib/i18n';
+import { localePaths } from '../../lib/routes';
+export const getStaticPaths = localePaths;
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const c = useTexts(locale).contact;
+const team = await getList('booksellers');
+---
+<Base locale={locale} page="contact" image={rayons}>
+  <section class="row pt-10 lg:pt-14">
+    <div class="in-margin order-2 lg:order-none lg:pt-4"><Note locale={locale} by={(team[1] ?? team[0]!).id} text={c.note} shelf={false} /></div>
+    <div>
+      <h1 class="text-title">{c.title}</h1>
+      <div class="mt-9 grid gap-x-12 gap-y-9 md:grid-cols-2 xl:grid-cols-3">
+        <div><h2 class="text-[1.6rem]">{c.hours}</h2><div class="mt-3"><Hours locale={locale} /></div></div>
+        <div><h2 class="text-[1.6rem]">{c.reach}</h2><div class="mt-2"><ContactLinks locale={locale} /></div></div>
+        <div><h2 class="text-[1.6rem]">{c.address}</h2><div class="mt-3"><Address locale={locale} /></div></div>
+      </div>
+      <div class="mt-9"><MapFrame locale={locale} /></div>
+    </div>
+  </section>
+  <div class="after-margin pe-0! pt-section"><Image src={rayons} alt={c.photoAlt} widths={[640, 1100, 1600]} sizes="(min-width: 64rem) 77vw, 95vw" class="aspect-[4/3] w-full object-cover lg:aspect-[21/9]" /></div>
+  {site.sections.order && (
+    <section class="after-margin bg-ciel py-section" id="commande">
+      <h2 class="text-title">{c.order}</h2>
+      <p class="mt-4 max-w-[50ch] text-lead">{c.orderText}</p>
+      <form id="order" novalidate class="mt-8 grid max-w-3xl gap-5 sm:grid-cols-2" data-number={site.contact.whatsapp ?? ''} data-message={c.orderMessage} data-author={c.orderAuthor}>
+        <div class="sm:col-span-2"><label class="font-bold" for="book-title">{c.bookTitle}</label><input class="field mt-1.5" id="book-title" name="title" required maxlength="200" aria-describedby="title-error" /><p id="title-error" class="ui mt-1.5 font-semibold empty:hidden" data-text={c.titleMissing}></p></div>
+        <div class="sm:col-span-2"><label class="font-bold" for="book-author">{c.bookAuthor}</label><input class="field mt-1.5" id="book-author" name="author" maxlength="120" /></div>
+        <div><button class="btn">{c.orderSend}</button></div>
+      </form>
+    </section>
+  )}
+</Base>
+<script>
+  import { whatsappLink } from '../../lib/message';
+  const form = document.querySelector<HTMLFormElement>('#order');
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const title = form.querySelector<HTMLInputElement>('#book-title')!;
+    const error = form.querySelector<HTMLElement>('#title-error')!;
+    const missing = !title.value.trim();
+    title.setAttribute('aria-invalid', String(missing));
+    error.textContent = missing ? error.dataset.text! : '';
+    if (missing) return title.focus();
+    const author = form.querySelector<HTMLInputElement>('#book-author')!.value.trim();
+    const text = form.dataset.message!.replace('{title}', () => title.value.trim()) + (author ? form.dataset.author!.replace('{author}', () => author) : '');
+    window.open(whatsappLink(text, form.dataset.number || null), '_blank', 'noopener');
+  });
+</script>

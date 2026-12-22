@@ -1,0 +1,66 @@
+@import 'tailwindcss';
+@import './theme.css';
+
+@layer base {
+  html { background: var(--color-page); color: var(--color-encre); font-family: var(--font-text); font-size: 106.25%; line-height: 1.6; scroll-padding-block: 6rem 2rem; -webkit-text-size-adjust: 100%; }
+  html[lang='ar'] { line-height: 1.75; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 800; line-height: 1; letter-spacing: -0.04em; text-wrap: balance; }
+  h3 { letter-spacing: -0.025em; line-height: 1.12; }
+  :is([lang='ar'], html[lang='ar']) :is(h1, h2, h3), [lang='ar']:is(h1, h2, h3, span, a) { letter-spacing: 0; }
+  html[lang='ar'] :is(h1, h2, h3) { line-height: 1.3; }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--color-jaune); color: var(--color-encre); }
+  :focus-visible { outline: 3px solid var(--focus, var(--color-encre)); outline-offset: 3px; }
+  .on-dark { --focus: var(--color-jaune); }
+  button, select, summary, label { cursor: pointer; }
+  button, select, input, label { font-family: var(--font-ui); }
+  [hidden] { display: none !important; }
+
+  /* The cover colour of each section, used by the header and its tab. */
+  [data-tab='home'], [data-tab='list'] { --tab: var(--color-encre); }
+  [data-tab='catalog'] { --tab: var(--color-jaune); }
+  [data-tab='supplies'] { --tab: var(--color-vert); }
+  [data-tab='events'] { --tab: var(--color-rose); }
+  [data-tab='contact'] { --tab: var(--color-ciel); }
+}
+
+/* The sheet: one red margin line from top to bottom. */
+@utility sheet {
+  position: relative;
+  &::before { content: ''; position: absolute; inset-block: 0; inset-inline-start: var(--spacing-margin); width: 2px; background: var(--color-rouge); z-index: 1; pointer-events: none; }
+}
+/* Content that sits after the margin. */
+@utility after-margin { padding-inline: calc(var(--spacing-margin) + clamp(0.9rem, 3vw, 3.25rem)) var(--spacing-gutter); }
+/* Two columns on desktop: the margin, then the content. */
+@utility row {
+  display: grid; row-gap: 1.5rem; padding-inline: calc(var(--spacing-margin) + 0.9rem) var(--spacing-gutter);
+  @media (min-width: 64rem) { grid-template-columns: var(--spacing-margin) minmax(0, 1fr); padding-inline-start: 0; column-gap: clamp(1.5rem, 3vw, 3.25rem); }
+}
+@utility in-margin { @media (min-width: 64rem) { padding-inline: clamp(1.5rem, 2.4vw, 3rem) 1.25rem; } }
+/* Large squares with fine lines, as in a school notebook. */
+@utility ruled {
+  background-image: linear-gradient(var(--color-ligne) 1px, transparent 1px), linear-gradient(90deg, var(--color-ligne) 1px, transparent 1px), linear-gradient(var(--color-ligne-pale) 1px, transparent 1px);
+  background-size: var(--spacing-cell) var(--spacing-cell), var(--spacing-cell) var(--spacing-cell), 100% calc(var(--spacing-cell) / 4);
+}
+@utility btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 3rem; padding: 0.55rem 1.35rem;
+  border: 2px solid var(--color-encre); border-radius: var(--radius-control); background: var(--color-encre); color: var(--color-page);
+  font-family: var(--font-ui); font-weight: 650; line-height: 1.2; text-align: center;
+  &:hover { background: var(--color-page); color: var(--color-encre); }
+}
+@utility btn-line { background: var(--color-page); color: var(--color-encre); &:hover { background: var(--color-encre); color: var(--color-page); } }
+@utility link {
+  font-family: var(--font-ui); font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em; text-decoration-color: var(--color-rouge);
+  &:hover { text-decoration-thickness: 4px; }
+}
+@utility field {
+  width: 100%; min-height: 3rem; padding: 0.5rem 0.8rem; border: 2px solid var(--color-encre); border-radius: var(--radius-control);
+  background: var(--color-page); color: inherit; font-family: var(--font-ui); font-weight: 500;
+  &[aria-invalid='true'] { border-color: var(--color-rouge); }
+}
+@utility hand { font-family: var(--font-hand); font-weight: 300; color: var(--color-rouge); font-size: 0.98rem; line-height: 2.05; }
+@utility ui { font-family: var(--font-ui); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

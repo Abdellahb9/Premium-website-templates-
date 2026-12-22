@@ -1,0 +1,121 @@
+---
+import rayons from '../../../assets/photos/rayons.jpg';
+import Note from '../../../components/Note.astro';
+import Shelf from '../../../components/Shelf.astro';
+import { ages, genres } from '../../../content.config';
+import { site, type Locale } from '../../../config/site';
+import Base from '../../../layouts/Base.astro';
+import { getList } from '../../../lib/content';
+import { count, price } from '../../../lib/format';
+import { fill, intlLocale, pick, useTexts } from '../../../lib/i18n';
+import { whatsappLink } from '../../../lib/message';
+import { localePaths } from '../../../lib/routes';
+import type { Entry } from '../../../lib/search';
+export const getStaticPaths = localePaths;
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const t = useTexts(locale);
+const c = t.catalog;
+const intl = intlLocale(locale);
+const books = await getList('books');
+const team = await getList('booksellers');
+const used = <T extends string>(all: readonly T[], key: 'genre' | 'age' | 'language') => all.filter((v) => books.some((b) => b.data[key] === v));
+const filters = [
+  { name: 'genre', label: c.genre, any: c.any, options: used(genres, 'genre').map((v) => [v, t.genres[v]]) },
+  { name: 'langue', label: c.language, any: c.anyF, options: used(['fr', 'ar', 'en'] as const, 'language').map((v) => [v, t.languages[v]]) },
+  { name: 'age', label: c.age, any: c.any, options: used(ages, 'age').map((v) => [v, t.ages[v]]) },
+  { name: 'prix', label: c.price, any: c.any, options: site.priceSteps.map((n) => [String(n), fill(c.upTo, { price: price(n, pick(site.currency.label, locale), intl) })]) },
+];
+const entries: Entry[] = books.map((b) => ({
+  id: b.id, title: b.data.title, author: b.data.author, text: pick(b.data.summary, locale),
+  words: [b.data.gloss?.fr, b.data.gloss?.en, t.genres[b.data.genre], t.languages[b.data.language], t.ages[b.data.age], b.data.publisher].filter(Boolean).join(' '),
+}));
+---
+<Base locale={locale} page="catalog" image={rayons}>
+  <div class="row pt-10 lg:pt-14">
+    <div class="in-margin contents lg:block">
+      <form id="filters" role="search" class="needs-js order-2 lg:sticky lg:top-28 lg:order-none">
+        <label class="ui block font-bold">{t.home.search}<input name="q" type="search" autocomplete="off" class="field mt-1.5" placeholder={t.home.placeholder} aria-controls="shelf" /></label>
+        <div class="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-1">
+          {filters.map((f) => (
+            <label class="ui block min-w-0 font-bold">{f.label}
+              <select name={f.name} class="field mt-1.5"><option value="">{f.any}</option>{f.options.map(([v, l]) => <option value={v}>{l}</option>)}</select>
+            </label>
+          ))}
+        </div>
+        <button type="button" id="reset" class="link mt-3 min-h-11" hidden>{c.reset}</button>
+        <div class="mt-6 hidden lg:block"><Note locale={locale} by={team[0]!.id} text={c.note} shelf={false} /></div>
+      </form>
+    </div>
+    <div class="contents lg:block">
+      <h1 class="order-1 text-title">{c.title}</h1>
+      <div class="order-3 pb-section">
+        <p id="count" role="status" class="ui mt-2 mb-7 text-lead font-semibold lg:mt-4" data-forms={JSON.stringify(t.bookCount)} data-intl={intl}>{count(books.length, t.bookCount, intl)}</p>
+        <Shelf locale={locale} books={books} id="shelf" />
+        <div id="none" hidden class="ruled border-2 border-encre p-6 sm:p-10">
+          <h2 class="max-w-[16ch] text-heading">{c.none}</h2>
+          <p class="mt-4 max-w-[44ch] bg-page">{c.noneText}</p>
+          <a class="btn mt-6" id="ask" href={whatsappLink(fill(c.askMessage, { query: '' }), site.contact.whatsapp)} data-message={c.askMessage} target="_blank" rel="noopener">{c.ask}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script is:inline type="application/json" id="entries" set:html={JSON.stringify(entries).replace(/</g, '\\u003c')} />
+</Base>
+
+<script>
+  import { count } from '../../../lib/format';
+  import { createSearch } from '../../../lib/search';
+
+  const form = document.querySelector<HTMLFormElement>('#filters')!;
+  const shelf = document.querySelector<HTMLElement>('#shelf')!;
+  const items = [...shelf.querySelectorAll<HTMLElement>('li[data-id]')];
+  const status = document.querySelector<HTMLElement>('#count')!;
+  const none = document.querySelector<HTMLElement>('#none')!;
+  const reset = document.querySelector<HTMLButtonElement>('#reset')!;
+  const ask = document.querySelector<HTMLAnchorElement>('#ask')!;
+  const query = form.elements.namedItem('q') as HTMLInputElement;
+  const selects = [...form.querySelectorAll('select')];
+  // The index is only built when someone searches: the page is ready sooner.
+  let index: ReturnType<typeof createSearch> | undefined;
+  const search = (q: string) => (index ??= createSearch(JSON.parse(document.querySelector('#entries')!.textContent!)))(q);
+  let order = items;
+  const forms = JSON.parse(status.dataset.forms!);
+
+  function show() {
+    const q = query.value.trim();
+    const found = q ? search(q) : null;
+    let n = 0;
+    for (const item of items) {
+      const fits = selects.every(({ name, value }) => !value || (name === 'prix' ? Number(item.dataset.prix) <= Number(value) : item.dataset[name] === value));
+      item.hidden = !fits || Boolean(found && !found.includes(item.dataset.id!));
+      if (!item.hidden) n++;
+    }
+    // Best answers first; the shop's own order without a search.
+    const rank = (item: HTMLElement) => (found ? found.indexOf(item.dataset.id!) : items.indexOf(item));
+    const sorted = [...items].sort((a, b) => rank(a) - rank(b));
+    if (sorted.some((item, i) => item !== order[i])) shelf.append(...sorted);
+    order = sorted;
+    status.textContent = count(n, forms, status.dataset.intl!);
+    none.hidden = n > 0;
+    shelf.hidden = n === 0;
+    reset.hidden = !q && selects.every((s) => !s.value);
+    const link = new URL(ask.href);
+    link.search = `?text=${encodeURIComponent(ask.dataset.message!.replace('{query}', () => q))}`;
+    ask.href = link.href;
+    const url = new URL(location.href);
+    url.search = '';
+    if (q) url.searchParams.set('q', q);
+    for (const s of selects) if (s.value) url.searchParams.set(s.name, s.value);
+    // The language links keep the filters.
+    if (url.href !== location.href) history.replaceState(history.state, '', url);
+    document.querySelectorAll<HTMLAnchorElement>('a[hreflang]').forEach((a) => (a.search = url.search));
+  }
+  const given = new URLSearchParams(location.search);
+  query.value = given.get('q') ?? '';
+  for (const s of selects) if ([...s.options].some((o) => o.value === given.get(s.name))) s.value = given.get(s.name)!;
+  form.addEventListener('input', show);
+  form.addEventListener('submit', (e) => e.preventDefault());
+  reset.addEventListener('click', () => { query.value = ''; for (const s of selects) s.value = ''; show(); query.focus(); });
+  if (query.value || selects.some((s) => s.value)) show();
+</script>

@@ -1,0 +1,64 @@
+---
+import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import bricolage from '../assets/fonts/bricolage-grotesque-latin-wght-normal.woff2?url';
+import literata from '../assets/fonts/literata-latin-wght-normal.woff2?url';
+import markazi from '../assets/fonts/markazi-text-arabic-wght-normal.woff2?url';
+import rakkas from '../assets/fonts/rakkas-arabic-400-normal.woff2?url';
+import { site, type Locale } from '../config/site';
+import { defaultLocale, direction, pick, useTexts } from '../lib/i18n';
+import { href, type PageKey } from '../lib/routes';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import ShopData from '../components/ShopData.astro';
+
+interface Props { locale: Locale; page: PageKey; image: ImageMetadata; /** For a book page */ slug?: string; title?: string; description?: string; }
+const { locale, page, image, slug } = Astro.props;
+const t = useTexts(locale);
+const name = pick(site.name, locale);
+const clip = (text: string, max: number) => (text.length <= max ? text : `${text.slice(0, text.lastIndexOf(' ', max - 1)).replace(/[\s,;:.]+$/, '')}…`);
+const title = clip(Astro.props.title ?? t.meta[page].title, 65 - name.length) + (page === 'home' ? '' : ` | ${name}`);
+const fullTitle = page === 'home' ? `${name}, ${title}` : title;
+const description = clip(Astro.props.description ?? t.meta[page].description, 160);
+const absolute = (path: string) => new URL(path, site.url).href;
+const social = await getImage({ src: image, width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 78 });
+const fonts = locale === 'ar' ? [rakkas, markazi] : [bricolage, literata];
+const ogLocale = { fr: 'fr_MA', ar: 'ar_MA', en: 'en_GB' };
+const base = site.base.replace(/\/$/, '');
+---
+<!doctype html>
+<html lang={locale} dir={direction(locale)}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {(site.noindex || page === 'list') && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={absolute(href(page, locale, slug))} />
+    {site.locales.length > 1 && site.locales.map((l) => <link rel="alternate" hreflang={l} href={absolute(href(page, l, slug))} />)}
+    {site.locales.length > 1 && <link rel="alternate" hreflang="x-default" href={absolute(href(page, defaultLocale, slug))} />}
+    {fonts.map((font) => <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />)}
+    <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
+    <link rel="sitemap" href={`${base}/sitemap-index.xml`} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={absolute(href(page, locale, slug))} />
+    <meta property="og:locale" content={ogLocale[locale]} />
+    <meta property="og:image" content={absolute(social.src)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <ShopData locale={locale} image={absolute(social.src)} />
+    <noscript><style>.needs-js { display: none !important; }</style></noscript>
+    <slot name="head" />
+  </head>
+  <body data-tab={page}>
+    <a href="#main" class="btn fixed start-4 top-2 z-50 -translate-y-24 focus:translate-y-0">{t.skip}</a>
+    <Header locale={locale} page={page} slug={slug} />
+    <main id="main" tabindex="-1" class="sheet outline-none"><slot /></main>
+    <Footer locale={locale} page={page} slug={slug} />
+  </body>
+</html>

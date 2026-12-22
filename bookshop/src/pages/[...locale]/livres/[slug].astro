@@ -1,0 +1,65 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import rayons from '../../../assets/photos/rayons.jpg';
+import AddButton from '../../../components/AddButton.astro';
+import Cover from '../../../components/Cover.astro';
+import Note from '../../../components/Note.astro';
+import Shelf from '../../../components/Shelf.astro';
+import { site, type Locale } from '../../../config/site';
+import Base from '../../../layouts/Base.astro';
+import { getList } from '../../../lib/content';
+import { price } from '../../../lib/format';
+import { fill, intlLocale, pick, useTexts } from '../../../lib/i18n';
+import { whatsappLink } from '../../../lib/message';
+import { href, localePaths } from '../../../lib/routes';
+export async function getStaticPaths() {
+  const books = await getList('books');
+  return localePaths().flatMap(({ params, props }) => books.map((book) => ({ params: { ...params, slug: book.id }, props: { ...props, book } })));
+}
+interface Props { locale: Locale; book: CollectionEntry<'books'>; }
+const { locale, book } = Astro.props;
+const { title, author, language, gloss, note, genre, stock } = book.data;
+const t = useTexts(locale);
+const b = t.book;
+const summary = pick(book.data.summary, locale);
+const others = (await getList('books')).filter((o) => o.id !== book.id);
+// Same genre first, then the same age, then the same language.
+const score = (o: CollectionEntry<'books'>) => Number(o.data.genre === genre) * 4 + Number(o.data.age === book.data.age) * 2 + Number(o.data.language === language);
+const related = [...others].sort((x, y) => score(y) - score(x)).slice(0, 4);
+const facts: [string, string][] = [[b.genre, t.genres[genre]], [b.language, t.languages[language]], [b.age, t.ages[book.data.age]], [b.format, t.formats[book.data.format]], [b.pages, String(book.data.pages)], [b.publisher, book.data.publisher], [b.year, String(book.data.year)]];
+const data = {
+  '@context': 'https://schema.org', '@type': ['Product', 'Book'], name: title, author: { '@type': 'Person', name: author }, inLanguage: language, numberOfPages: book.data.pages, publisher: { '@type': 'Organization', name: book.data.publisher }, datePublished: String(book.data.year), description: summary,
+  offers: { '@type': 'Offer', price: book.data.price, priceCurrency: site.currency.code, availability: `https://schema.org/${stock === 'in' ? 'InStoreOnly' : 'PreOrder'}`, url: new URL(href('catalog', locale, book.id), site.url).href },
+};
+---
+<Base locale={locale} page="catalog" slug={book.id} image={rayons} title={title} description={fill(b.description, { title, author, summary })}>
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />
+  <article class="row pt-6 lg:pt-10">
+    <div class="in-margin order-2 lg:order-none lg:pt-20">{note && <Note locale={locale} by={note.by.id} text={pick(note.text, locale)} />}</div>
+    <div>
+      <a class="link inline-flex min-h-11 items-center" href={href('catalog', locale)}>{b.back}</a>
+      <div class="mt-4 grid gap-x-[clamp(2rem,5vw,5.5rem)] gap-y-8 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:items-start">
+        <div class:list={['mx-auto w-full md:order-2 md:mx-0', book.data.format === 'album' ? 'max-w-[19rem] md:max-w-[34rem]' : 'max-w-[14.5rem] md:max-w-[27rem]']}><Cover book={book} eager /></div>
+        <div>
+          <h1 class:list={['text-title break-words', language === 'ar' && 'leading-[1.35] tracking-normal']}><bdi lang={language}>{title}</bdi></h1>
+          {gloss && locale !== 'ar' && <p class="mt-2 text-lead italic">{gloss[locale]}</p>}
+          <p class="ui mt-3 text-[1.3rem] font-bold"><bdi lang={language}>{author}</bdi></p>
+          <p class="mt-6 max-w-[54ch] text-lead">{summary}</p>
+          <p class="font-display mt-7 text-heading font-extrabold tracking-[-0.03em] rtl:tracking-normal">{price(book.data.price, pick(site.currency.label, locale), intlLocale(locale))}</p>
+          <div class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2">
+            <span class="needs-js"><AddButton locale={locale} id={`book:${book.id}`} name={title} /></span>
+            <a class="link inline-flex min-h-11 items-center" href={whatsappLink(fill(b.askMessage, { title }), site.contact.whatsapp)} target="_blank" rel="noopener">{b.ask}</a>
+          </div>
+          <p class="ui mt-4 max-w-[40ch] text-[0.98rem]">{fill(b[stock], { days: site.holdDays })}</p>
+          <dl class="ui mt-9 max-w-md border-t-2 border-encre">
+            {facts.map(([k, v]) => <div class="flex justify-between gap-6 border-b border-ligne py-2"><dt class="text-encre-pale">{k}</dt><dd class="text-end font-semibold"><bdi>{v}</bdi></dd></div>)}
+          </dl>
+        </div>
+      </div>
+    </div>
+  </article>
+  <section class="after-margin pt-section pb-section">
+    <h2 class="mb-7 text-heading">{b.related}</h2>
+    <Shelf locale={locale} books={related} heading="h3" />
+  </section>
+</Base>

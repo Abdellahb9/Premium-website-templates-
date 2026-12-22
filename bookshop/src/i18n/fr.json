@@ -1,0 +1,241 @@
+{
+  "skip": "Aller au contenu",
+  "languageName": "Français",
+  "languageShort": "FR",
+  "nav": {
+    "label": "Rubriques",
+    "home": "Accueil",
+    "catalog": "Livres",
+    "supplies": "École",
+    "events": "Rencontres",
+    "contact": "Contact",
+    "list": "Ma liste"
+  },
+  "meta": {
+    "home": {
+      "title": "librairie et papeterie à Rabat",
+      "description": "Livres en français, arabe et anglais, fournitures scolaires et conseils de libraires à Agdal, Rabat. Réservez par WhatsApp, passez les prendre."
+    },
+    "catalog": {
+      "title": "Tous les livres",
+      "description": "Cherchez un livre par titre, auteur ou envie. Filtrez par genre, langue, âge et prix, puis réservez-le par WhatsApp."
+    },
+    "supplies": {
+      "title": "Fournitures scolaires",
+      "description": "Choisissez le niveau, cochez ce qui manque et envoyez la liste. Cahiers, stylos, calculatrices et matériel de dessin à Rabat."
+    },
+    "events": {
+      "title": "Rencontres et ateliers",
+      "description": "Heure du conte, club de lecture, atelier de calligraphie et rencontres d’auteurs dans notre librairie d’Agdal, à Rabat."
+    },
+    "contact": {
+      "title": "Adresse et horaires",
+      "description": "Venir à la librairie, horaires d’ouverture, WhatsApp, et commande d’un livre que vous ne trouvez pas en rayon."
+    },
+    "list": {
+      "title": "Ma liste de réservation",
+      "description": "Vérifiez les livres et les fournitures de votre liste, choisissez un jour et envoyez-la à la librairie par WhatsApp ou e-mail."
+    }
+  },
+  "genres": {
+    "roman": "Romans",
+    "polar": "Polars",
+    "poesie": "Poésie",
+    "essai": "Essais",
+    "pratique": "Pratique",
+    "jeunesse": "Jeunesse",
+    "bd": "BD"
+  },
+  "ages": {
+    "0-3": "0 à 3 ans",
+    "4-7": "4 à 7 ans",
+    "8-11": "8 à 11 ans",
+    "12-15": "12 à 15 ans",
+    "16+": "Dès 16 ans"
+  },
+  "languages": {
+    "fr": "Français",
+    "ar": "Arabe",
+    "en": "Anglais"
+  },
+  "formats": {
+    "poche": "Poche",
+    "grand": "Grand format",
+    "album": "Album",
+    "bd": "Bande dessinée"
+  },
+  "shelves": {
+    "cahiers": "Cahiers et papier",
+    "ecrire": "Écrire",
+    "tracer": "Mesurer, tracer, calculer",
+    "colorier": "Dessiner, peindre",
+    "ranger": "Couper, coller, ranger"
+  },
+  "bookCount": {
+    "zero": "Aucun livre",
+    "one": "{n} livre",
+    "two": "{n} livres",
+    "few": "{n} livres",
+    "many": "{n} livres",
+    "other": "{n} livres"
+  },
+  "itemCount": {
+    "zero": "Aucun article",
+    "one": "{n} article",
+    "two": "{n} articles",
+    "few": "{n} articles",
+    "many": "{n} articles",
+    "other": "{n} articles"
+  },
+  "add": {
+    "add": "Ajouter à ma liste",
+    "added": "Dans ma liste",
+    "remove": "Retirer de ma liste",
+    "see": "Voir ma liste",
+    "listAdded": "Ajouté à votre liste : {items}."
+  },
+  "home": {
+    "title": "On lit aussi dans la marge.",
+    "search": "Chercher un livre",
+    "placeholder": "Titre ou auteur",
+    "go": "Chercher",
+    "note": "Dites-nous le dernier livre que vous avez aimé. On vous trouve le suivant.",
+    "write": "Écrire à {name}",
+    "message": "Bonjour {name}, le dernier livre que j’ai aimé est : ",
+    "shelf": "Quelques livres du rayon",
+    "picks": "Annotés cette semaine",
+    "all": "Voir tous les livres",
+    "genres": "Par où commencer ?",
+    "genresText": "Le rayon que vous préférez, ou celui où vous n’allez jamais.",
+    "school": "La liste de l’école, sans courir les rayons",
+    "schoolText": "Choisissez le niveau et décochez ce que vous avez déjà. Nous préparons le reste.",
+    "events": "Bientôt à la librairie",
+    "allEvents": "Toutes les rencontres"
+  },
+  "catalog": {
+    "title": "Tous les livres",
+    "genre": "Genre",
+    "language": "Langue",
+    "age": "Âge",
+    "price": "Prix",
+    "any": "Tous",
+    "anyF": "Toutes",
+    "upTo": "Jusqu’à {price}",
+    "reset": "Tout effacer",
+    "none": "Pas en rayon. Mais on peut le trouver.",
+    "noneText": "Essayez avec moins de filtres, ou demandez-nous de le commander.",
+    "ask": "Demander par WhatsApp",
+    "askMessage": "Bonjour {shop}, je cherche ce livre : {query}",
+    "order": "Sur commande",
+    "note": "Tapez trois lettres, ça suffit. Même avec une faute."
+  },
+  "book": {
+    "back": "Tous les livres",
+    "by": "de {author}",
+    "genre": "Genre",
+    "language": "Langue",
+    "age": "Âge",
+    "pages": "Pages",
+    "format": "Format",
+    "publisher": "Éditeur",
+    "year": "Année",
+    "in": "En rayon. Mis de côté {days} jours après votre réservation.",
+    "order": "Sur commande. Nous vous disons le délai avant de confirmer.",
+    "ask": "Poser une question",
+    "askMessage": "Bonjour {shop}, j’ai une question sur « {title} » : ",
+    "related": "Juste à côté",
+    "coverAlt": "Couverture de {title}",
+    "description": "{title}, de {author}. {summary}"
+  },
+  "supplies": {
+    "title": "La liste de l’école",
+    "intro": "Choisissez un niveau. Décochez ce qui reste de l’an dernier.",
+    "level": "Niveau",
+    "note": "Votre école a sa propre liste ? Envoyez-nous la photo, on la prépare.",
+    "send": "Envoyer la photo",
+    "sendMessage": "Bonjour {shop}, voici la liste de l’école : ",
+    "addList": "Ajouter à ma liste",
+    "total": "Total",
+    "sample": "Liste indicative : vérifiez avec l’enseignant.",
+    "nothing": "Cochez au moins un article.",
+    "shelf": "Tout le rayon papeterie"
+  },
+  "events": {
+    "title": "Les prochaines rencontres",
+    "intro": "Dans la salle du fond, entre les romans et la machine à café.",
+    "free": "Gratuit",
+    "seats": "{n} places",
+    "book": "Réserver une place",
+    "message": "Bonjour {shop}, je souhaite réserver une place : {title}, {date} à {time}. Nombre de personnes : ",
+    "weekly": "Chaque semaine",
+    "monthly": "Chaque mois",
+    "once": "Une seule date",
+    "photoAlt": "Un père lit un livre à son enfant sur un banc"
+  },
+  "contact": {
+    "title": "Poussez la porte",
+    "hours": "Horaires",
+    "address": "Adresse",
+    "reach": "Nous joindre",
+    "whatsapp": "Écrire sur WhatsApp",
+    "hello": "Bonjour {shop}, ",
+    "phone": "Téléphone",
+    "phonePlaceholder": "numéro à compléter",
+    "directions": "Itinéraire",
+    "showMap": "Afficher la carte",
+    "mapNote": "Carte OpenStreetMap, chargée seulement si vous la demandez.",
+    "mapTitle": "Carte autour de la librairie",
+    "note": "Le tramway s’arrête à deux rues. Les vélos dorment devant la vitrine.",
+    "photoAlt": "Une allée entre de hauts rayons remplis de livres",
+    "order": "Un livre introuvable ?",
+    "orderText": "Donnez-nous ce que vous savez, même un bout de titre. Nous cherchons et vous répondons avec le prix et le délai.",
+    "bookTitle": "Titre, ou ce dont vous vous souvenez",
+    "bookAuthor": "Auteur, si vous le connaissez",
+    "titleMissing": "Écrivez au moins un mot du titre.",
+    "orderSend": "Continuer dans WhatsApp",
+    "orderMessage": "Bonjour {shop}, je cherche un livre.\nTitre : {title}",
+    "orderAuthor": "\nAuteur : {author}"
+  },
+  "list": {
+    "title": "Ma liste",
+    "empty": "La page est encore blanche.",
+    "emptyText": "Ajoutez des livres ou des fournitures. Ils vous attendent ici, même si vous fermez le site.",
+    "quantity": "Quantité : {name}",
+    "more": "Un de plus : {name}",
+    "less": "Un de moins : {name}",
+    "remove": "Retirer {name}",
+    "total": "Total indicatif",
+    "pay": "Vous payez à la librairie. Nous confirmons la disponibilité avant votre passage.",
+    "name": "Votre nom",
+    "nameMissing": "Écrivez votre nom, pour l’étiquette de la réservation.",
+    "day": "Vous passez quand ?",
+    "anyDay": "Je ne sais pas encore",
+    "send": "Envoyer par WhatsApp",
+    "clear": "Vider la liste",
+    "clearSure": "Vraiment tout retirer ?",
+    "noScript": "Cette page a besoin de JavaScript. Vous pouvez aussi nous écrire vos titres sur WhatsApp.",
+    "message": "Bonjour {shop}, je souhaite réserver :",
+    "messageLine": "{n} × {name} ({price})",
+    "messageTotal": "Total indicatif : {total}",
+    "messageName": "Nom : {name}",
+    "messageDay": "Passage : {day}",
+    "subject": "Réservation, {name}",
+    "after": "Il reste une étape",
+    "afterText": "WhatsApp s’est ouvert avec votre liste. Appuyez sur envoyer dans WhatsApp pour qu’elle nous parvienne.",
+    "nothing": "Rien ne s’est ouvert ?",
+    "openWhatsapp": "Ouvrir WhatsApp",
+    "openEmail": "Ouvrir l’e-mail",
+    "copy": "Copier la liste",
+    "copied": "Liste copiée",
+    "copyFailed": "Copie impossible. Sélectionnez le texte ci-dessous."
+  },
+  "footer": {
+    "by": "Site réalisé par",
+    "closed": "Fermé"
+  },
+  "notFound": {
+    "title": "Page arrachée",
+    "text": "L’adresse a changé, ou la page n’a jamais été écrite.",
+    "link": "Revenir à la première page"
+  }
+}

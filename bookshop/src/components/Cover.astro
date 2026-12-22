@@ -1,0 +1,53 @@
+---
+/** A typographic cover drawn from the book's data, or the scan of the real one when "photo" is given. Decorative: the title is always written beside it. */
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+interface Props { book: CollectionEntry<'books'>; class?: string; eager?: boolean; }
+const { book, class: className, eager } = Astro.props;
+const { title, author, language, format, cover, photo, order } = book.data;
+const dark = cover.paper === 'encre' || cover.paper === 'rouge';
+const upsideDown = order % 3 === 1;
+// Largest size at which the longest word fits the width and the whole title fits the half without the drawing (in % of the cover's width).
+const wide = language === 'ar' ? 0.46 : cover.type === 'hand' ? 0.62 : 0.56;
+const line = language === 'ar' ? 1.25 : cover.type === 'hand' ? 1.5 : 0.95;
+const longest = Math.max(...title.split(/[\s-]/).map((w) => w.length));
+const height = { poche: 159, grand: 150, album: 100, bd: 132 }[format];
+const room = height * 0.53 - (upsideDown ? 21 : 9);
+const size = Math.min(23, 84 / (wide * longest), 0.8 * Math.sqrt((84 * room) / (wide * line * title.length))).toFixed(1);
+---
+{photo ? <Image src={photo} alt="" width={480} loading={eager ? 'eager' : 'lazy'} class:list={['block h-auto', className]} /> : (
+  <span class:list={['cover', `is-${format}`, upsideDown && 'flip', className]} style={`--paper:var(--color-${cover.paper});--shape:var(--color-${cover.shape});--ink:var(--color-${dark ? 'page' : 'encre'});--size:${size}cqw`} lang={language} dir={language === 'ar' ? 'rtl' : 'ltr'} aria-hidden="true">
+    <svg viewBox="0 20 100 80" preserveAspectRatio="xMidYMax slice" fill="var(--shape)" stroke="var(--shape)" stroke-width="0">
+      {cover.motif === 'arcs' && <g fill="none" stroke-width="7">{[12, 26, 40, 54].map((r) => <path d={`M${50 - r} 100V${100 - r * 0.4}a${r} ${r} 0 0 1 ${2 * r} 0V100`} />)}</g>}
+      {cover.motif === 'soleil' && <><circle cx="50" cy="70" r="22" />{Array.from({ length: 12 }, (_, i) => <path d="M48.500 22h3v18h-3z" transform={`rotate(${i * 30} 50 70)`} />)}</>}
+      {cover.motif === 'vagues' && <g fill="none" stroke-width="6">{[44, 59, 74, 89].map((y, i) => <path d={`M${-20 + i * 5} ${y}q12.500 -13 25 0t25 0 25 0 25 0 25 0`} />)}</g>}
+      {cover.motif === 'marches' && [0, 1, 2, 3, 4].map((i) => <path d={`M${i * 20} ${86 - i * 14}h20.200V100h-20.200z`} />)}
+      {cover.motif === 'points' && Array.from({ length: 20 }, (_, i) => <circle cx={12 + (i % 5) * 19} cy={36 + Math.floor(i / 5) * 18} r={3 + ((i * 7) % 5) * 1.3} />)}
+      {cover.motif === 'lune' && <path d="M66 32a32 32 0 1 0 20 46 27 27 0 0 1-20-46z" />}
+      {cover.motif === 'fenetres' && Array.from({ length: 12 }, (_, i) => <path d={`M${10 + (i % 4) * 21} ${36 + Math.floor(i / 4) * 21}h16v16h-16z`} fill={i === 6 ? 'var(--ink)' : undefined} />)}
+      {cover.motif === 'feuille' && <><path d="M47 100V34h6v66z" />{[44, 60, 76].map((y) => <><path d={`M53 ${y + 12}q4-20 34-18-4 22-34 18z`} /><path d={`M47 ${y + 18}q-4-20-34-18 4 22 34 18z`} /></>)}</>}
+      {cover.motif === 'rails' && <><path d="M44 30h3L24 100h-9zM53 30h3l29 70h-9z" />{[38, 48, 60, 75, 92].map((y, i) => <path d={`M${41 - i * 7.5} ${y}h${18 + i * 15}v${2 + i}h-${18 + i * 15}z`} />)}</>}
+      {cover.motif === 'cible' && <g fill="none" stroke-width="6"><circle cx="50" cy="68" r="34" /><circle cx="50" cy="68" r="21" /><circle cx="50" cy="68" r="6" fill="var(--shape)" /></g>}
+      {cover.motif === 'zigzag' && <g fill="none" stroke-width="6">{[46, 62, 78, 94].map((y) => <path d={`M-4 ${y}l13.500-13 13.500 13 13.500-13 13.500 13 13.500-13 13.500 13 13.500-13 13.500 13`} />)}</g>}
+      {cover.motif === 'lignes' && [40, 50, 60, 70, 80, 90].map((y, i) => <path d={`M10 ${y}h${[80, 64, 80, 38, 72, 22][i]}v3H10z`} />)}
+    </svg>
+    <span class:list={['title', `type-${cover.type}`]}>{title}</span>
+    <span class="author">{author}</span>
+  </span>
+)}
+
+<style>
+  /* Covers out of sight are not drawn yet (content-visibility): a long catalogue stays quick on a phone. */
+  .cover { content-visibility: auto; position: relative; display: block; overflow: hidden; container-type: inline-size; background: var(--paper); color: var(--ink); border-radius: 2px; }
+  .cover::before { content: ''; position: absolute; inset: 0; z-index: 1; border: 1.5px solid var(--color-encre); border-radius: inherit; }
+  .cover::after { content: ''; position: absolute; inset-block: 0; inset-inline-start: 5%; width: 1.5px; background: var(--color-encre); opacity: 0.35; }
+  .is-poche { aspect-ratio: 11 / 17.5; } .is-grand { aspect-ratio: 14 / 21; } .is-album { aspect-ratio: 1; } .is-bd { aspect-ratio: 22 / 29; }
+  svg { position: absolute; inset: auto 0 0; width: 100%; height: 48%; }
+  .title { position: absolute; inset-inline: 10cqw 6cqw; top: 9cqw; font-family: var(--font-display); font-size: var(--size); font-weight: 800; line-height: 0.95; letter-spacing: -0.045em; }
+  .title.type-text { font-family: var(--font-text); font-weight: 600; letter-spacing: -0.03em; }
+  .title.type-hand { font-family: var(--font-hand); font-weight: 400; letter-spacing: 0; line-height: 1.5; }
+  [lang='ar'] .title { letter-spacing: 0; line-height: 1.25; }
+  .author { position: absolute; inset-inline: 10cqw 6cqw; bottom: 5cqw; font-family: var(--font-ui); font-size: 7.2cqw; font-weight: 700; line-height: 1.15; padding: 1.5cqw 2cqw; margin-inline-start: -2cqw; width: fit-content; max-width: 88cqw; background: var(--paper); }
+  .flip svg { inset: 0 0 auto; transform: scaleY(-1); }
+  .flip .title { top: auto; bottom: 21cqw; }
+</style>

@@ -1,0 +1,45 @@
+---
+/** Books standing on a shelf at their real proportions. */
+import type { CollectionEntry } from 'astro:content';
+import { site, type Locale } from '../config/site';
+import { price } from '../lib/format';
+import { intlLocale, pick, useTexts } from '../lib/i18n';
+import { href } from '../lib/routes';
+import AddButton from './AddButton.astro';
+import Cover from './Cover.astro';
+interface Props { locale: Locale; books: CollectionEntry<'books'>[]; id?: string; heading?: 'h2' | 'h3'; }
+const { locale, books, id, heading: Heading = 'h2' } = Astro.props;
+const t = useTexts(locale);
+---
+<ul id={id} class="shelf">
+  {books.map((b) => {
+    const { title, author, language, gloss, genre, age, format, stock } = b.data;
+    return (
+      <li data-id={b.id} data-genre={genre} data-langue={language} data-age={age} data-prix={b.data.price}>
+        <div class="stand"><Cover book={b} class={`cover-${format}`} /></div>
+        <div class="flex flex-col pt-3 pe-3 pb-8">
+          <Heading class="text-[1.12rem] leading-[1.15] break-words"><a href={href('catalog', locale, b.id)} class="stretch decoration-2 underline-offset-2 hover:underline"><bdi lang={language}>{title}</bdi></a></Heading>
+          <p class="ui mt-1 text-[0.95rem] leading-snug"><bdi lang={language}>{author}</bdi></p>
+          {gloss && locale !== 'ar' && <p class="ui mt-0.5 text-[0.9rem] leading-snug text-encre-pale">{gloss[locale]}</p>}
+          <div class="mt-auto flex items-center justify-between gap-2 pt-2.5">
+            <p class="ui text-[0.98rem] leading-snug font-bold">{price(b.data.price, pick(site.currency.label, locale), intlLocale(locale))}{stock === 'order' && <span class="block text-[0.9rem] font-medium text-encre-pale">{t.catalog.order}</span>}</p>
+            <div class="relative z-1"><AddButton locale={locale} id={`book:${b.id}`} name={title} round /></div>
+          </div>
+        </div>
+      </li>
+    );
+  })}
+</ul>
+
+<style>
+  .shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(9.2rem, 46%), 1fr)); }
+  @media (min-width: 48rem) { .shelf { grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr)); } }
+  li { position: relative; display: grid; grid-row: span 2; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); }
+  /* The books stand on the line; no gap between columns, so the line is continuous. */
+  .stand { align-self: stretch; display: flex; align-items: end; border-bottom: 4px solid var(--color-encre); padding-inline-end: 1rem; }
+  .stand > :global(*) { transition: transform 0.18s ease-out; }
+  li:has(.stretch:hover) .stand > :global(*) { transform: translateY(-0.5rem); }
+  bdi[lang='ar'] { letter-spacing: 0; line-height: 1.35; }
+  .stretch::after { content: ''; position: absolute; inset: 0; }
+  .stand :global(.cover-poche) { width: 68%; } .stand :global(.cover-grand) { width: 84%; } .stand :global(.cover-album) { width: 94%; } .stand :global(.cover-bd) { width: 97%; }
+</style>

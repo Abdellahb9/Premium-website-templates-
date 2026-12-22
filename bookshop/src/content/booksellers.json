@@ -1,0 +1,5 @@
+[
+  {"id":"nadia","sample":true,"name":{"fr":"Nadia","ar":"نادية","en":"Nadia"},"shelf":{"fr":"romans et poésie","ar":"الروايات والشعر","en":"fiction and poetry"}},
+  {"id":"yassine","sample":true,"name":{"fr":"Yassine","ar":"ياسين","en":"Yassine"},"shelf":{"fr":"polars et BD","ar":"الروايات البوليسية والقصص المصورة","en":"crime and comics"}},
+  {"id":"salma","sample":true,"name":{"fr":"Salma","ar":"سلمى","en":"Salma"},"shelf":{"fr":"jeunesse et fournitures","ar":"كتب الأطفال واللوازم المدرسية","en":"children’s books and supplies"}}
+]

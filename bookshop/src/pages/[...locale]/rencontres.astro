@@ -1,0 +1,58 @@
+---
+import { Image } from 'astro:assets';
+import conte from '../../assets/photos/conte.jpg';
+import EventDate from '../../components/EventDate.astro';
+import Note from '../../components/Note.astro';
+import { site, type Locale } from '../../config/site';
+import Base from '../../layouts/Base.astro';
+import { getList } from '../../lib/content';
+import { dateText, nextDate, nowAt, price } from '../../lib/format';
+import { fill, intlLocale, pick, useTexts } from '../../lib/i18n';
+import { whatsappLink } from '../../lib/message';
+import { href, localePaths } from '../../lib/routes';
+export const getStaticPaths = () => (site.sections.events ? localePaths() : []);
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const t = useTexts(locale);
+const intl = intlLocale(locale);
+const now = nowAt(site.timeZone);
+const events = (await getList('events')).map((e) => ({ e, date: nextDate(e.data.when, e.data.end, now) })).sort((a, b) => (a.date ?? '9').localeCompare(b.date ?? '9'));
+const rhythm = (when: object) => ('date' in when ? t.events.once : 'nth' in when ? t.events.monthly : t.events.weekly);
+const messageOf = (e: (typeof events)[number]['e']) => fill(t.events.message, { title: pick(e.data.title, locale), date: '{date}', time: e.data.start });
+// Only events with a fixed date: the others move after each build.
+const data = events.flatMap(({ e, date }) => ('date' in e.data.when && date ? [{
+  '@context': 'https://schema.org', '@type': 'Event', name: pick(e.data.title, locale), description: pick(e.data.text, locale), startDate: `${date}T${e.data.start}:00+00:00`, endDate: `${date}T${e.data.end}:00+00:00`,
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', eventStatus: 'https://schema.org/EventScheduled',
+  location: { '@type': 'Place', name: pick(site.name, locale), address: `${pick(site.address.street, locale)}, ${pick(site.address.city, locale)}` }, offers: { '@type': 'Offer', price: e.data.price, priceCurrency: site.currency.code, url: new URL(href('events', locale), site.url).href },
+}] : []));
+---
+<Base locale={locale} page="events" image={conte}>
+  {data.map((d) => <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(d).replace(/</g, '\\u003c')} />)}
+  <div class="after-margin pt-10 lg:pt-14">
+    <h1 class="max-w-[12ch] text-title">{t.events.title}</h1>
+    <p class="mt-4 max-w-[46ch] text-lead">{t.events.intro}</p>
+  </div>
+  <ul class="mt-8" data-events data-time-zone={site.timeZone} data-intl={intl}>
+    {events.map(({ e, date }) => (
+      <li class="row event border-b border-ligne py-10" data-when={JSON.stringify(e.data.when)} data-start={e.data.start} data-end={e.data.end} hidden={!date}>
+        <div class="in-margin"><EventDate locale={locale} event={e} /><p class="ui mt-3 text-encre-pale">{rhythm(e.data.when)}</p></div>
+        <div class="grid gap-x-12 gap-y-6 xl:grid-cols-[minmax(0,1fr)_18rem]">
+          <div>
+            <h2 class="text-heading">{pick(e.data.title, locale)}</h2>
+            <p class="mt-3 max-w-[56ch]">{pick(e.data.text, locale)}</p>
+            <ul class="ui mt-4 flex flex-wrap gap-x-6 gap-y-1 font-semibold">
+              <li>{pick(e.data.audience, locale)}</li><li><bdi dir="ltr">{e.data.start} – {e.data.end}</bdi></li><li>{e.data.price ? price(e.data.price, pick(site.currency.label, locale), intl) : t.events.free}</li><li>{fill(t.events.seats, { n: e.data.seats })}</li>
+            </ul>
+            <a class="btn btn-line mt-5" data-message={messageOf(e)} href={whatsappLink(messageOf(e).replace('{date}', date ? dateText(date, intl, { weekday: 'long', day: 'numeric', month: 'long' }) : ''), site.contact.whatsapp)} target="_blank" rel="noopener">{t.events.book}<span class="sr-only">{locale === 'fr' ? ' : ' : ': '}{pick(e.data.title, locale)}</span></a>
+          </div>
+          {e.data.note && <Note locale={locale} by={e.data.note.by.id} text={pick(e.data.note.text, locale)} shelf={false} />}
+        </div>
+      </li>
+    ))}
+  </ul>
+  <div class="after-margin pe-0! pt-section"><Image src={conte} alt={t.events.photoAlt} widths={[640, 1100, 1600]} sizes="(min-width: 64rem) 77vw, 95vw" class="aspect-[4/3] w-full object-cover object-[50%_35%] lg:aspect-[21/9]" /></div>
+</Base>
+<script>
+  import { refreshEvents } from '../../lib/events';
+  document.querySelectorAll<HTMLElement>('[data-events]').forEach(refreshEvents);
+</script>

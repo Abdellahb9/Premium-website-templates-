@@ -1,0 +1,167 @@
+---
+import rayons from '../../assets/photos/rayons.jpg';
+import { site, type Locale } from '../../config/site';
+import Base from '../../layouts/Base.astro';
+import { getList } from '../../lib/content';
+import { intlLocale, pick, useTexts } from '../../lib/i18n';
+import { whatsappLink } from '../../lib/message';
+import { href, localePaths } from '../../lib/routes';
+export const getStaticPaths = localePaths;
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const t = useTexts(locale);
+const l = t.list;
+const items = Object.fromEntries([
+  ...(await getList('books')).map((b) => [`book:${b.id}`, { name: b.data.title, detail: b.data.author, lang: b.data.language, price: b.data.price, url: href('catalog', locale, b.id) }]),
+  ...(await getList('supplies')).map((s) => [`supply:${s.id}`, { name: pick(s.data.name, locale), detail: pick(s.data.detail, locale), lang: locale, price: s.data.price, url: href('supplies', locale) }]),
+]);
+const data = { items, texts: l, money: pick(site.currency.label, locale), intl: intlLocale(locale), hours: site.hours, closed: site.closedDates, timeZone: site.timeZone, whatsapp: site.contact.whatsapp, email: site.contact.email };
+---
+<Base locale={locale} page="list" image={rayons}>
+  <div class="ruled min-h-[60vh]">
+    <div class="after-margin pt-10 pb-section lg:pt-14">
+      <h1 class="text-title">{l.title}</h1>
+      <noscript><p class="mt-6 max-w-[44ch] bg-page text-lead">{l.noScript} <a class="link" href={whatsappLink(t.contact.hello, site.contact.whatsapp)}>{t.contact.whatsapp}</a></p></noscript>
+      <div class="needs-js">
+        <div id="empty" class="mt-8">
+          <p class="hand text-[1.3rem]!"><span class="bg-page">{l.empty}</span></p>
+          <p class="mt-3 max-w-[46ch]"><span class="bg-page">{l.emptyText}</span></p>
+          <p class="mt-6 flex flex-wrap gap-3"><a class="btn" href={href('catalog', locale)}>{t.nav.catalog}</a><a class="btn btn-line" href={href('supplies', locale)}>{t.supplies.title}</a></p>
+        </div>
+        <div id="full" hidden class="mt-8 grid gap-10 xl:grid-cols-[minmax(0,1fr)_23rem] xl:items-start">
+          <div class="border-2 border-encre bg-page">
+            <ul id="rows" class="px-4 sm:px-6"></ul>
+            <div class="flex flex-wrap items-baseline justify-between gap-3 border-t-2 border-encre px-4 py-4 sm:px-6"><p class="ui text-[1.25rem] font-bold">{l.total}</p><p id="total" class="font-display text-[1.8rem] font-extrabold tabular-nums"></p></div>
+            <p class="px-4 pb-4 sm:px-6"><button type="button" id="clear" class="link min-h-11" data-sure={l.clearSure}>{l.clear}</button></p>
+          </div>
+          <form id="send" novalidate class="grid gap-5 border-2 border-encre bg-page p-5">
+            <div><label class="font-bold" for="name">{l.name}</label><input class="field mt-1.5" id="name" name="name" autocomplete="name" required maxlength="80" aria-describedby="name-error" /><p id="name-error" class="ui mt-1.5 font-semibold text-rouge empty:hidden"></p></div>
+            <div><label class="font-bold" for="day">{l.day}</label><select class="field mt-1.5" id="day" name="day"><option value="">{l.anyDay}</option></select></div>
+            <button class="btn">{l.send}</button>
+            <p class="ui text-[0.95rem]">{l.pay}</p>
+          </form>
+          <section id="after" hidden tabindex="-1" class="border-2 border-encre bg-jaune p-5 outline-none sm:p-7 xl:col-span-2" aria-labelledby="after-title">
+            <h2 id="after-title" class="text-heading">{l.after}</h2>
+            <p class="mt-3 max-w-[54ch] text-lead">{l.afterText}</p>
+            <p class="ui mt-5 font-semibold">{l.nothing}</p>
+            <p class="flex flex-wrap gap-x-6"><a id="after-whatsapp" class="link inline-flex min-h-11 items-center" target="_blank" rel="noopener">{l.openWhatsapp}</a>{site.contact.email && <a id="after-email" class="link inline-flex min-h-11 items-center">{l.openEmail}</a>}<button type="button" id="after-copy" class="link min-h-11">{l.copy}</button></p>
+            <p id="copy-status" role="status" class="ui font-semibold"></p>
+            <pre id="after-text" class="mt-3 border-s-4 border-rouge ps-4 font-[inherit] break-words whitespace-pre-wrap"></pre>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+  <template id="row">
+    <li class="flex flex-wrap items-center gap-x-2 gap-y-2 border-b border-ligne py-4 last:border-0">
+      <div class="min-w-0 basis-full sm:basis-0 sm:grow"><p class="ui text-[1.12rem] leading-snug font-bold"><a data-name class="hover:underline"></a></p><p data-detail class="ui leading-snug text-encre-pale"></p></div>
+      <div class="ui flex items-center" role="group" data-group>
+        <button type="button" data-less class="step">−</button><span data-quantity class="w-10 text-center font-bold tabular-nums"></span><button type="button" data-more class="step">+</button>
+      </div>
+      <p data-price class="ui ms-auto text-end sm:min-w-24 font-bold tabular-nums"></p>
+      <button type="button" data-remove class="grid size-11 place-items-center"><svg viewBox="0 0 20 20" class="size-5" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16" /></svg></button>
+    </li>
+  </template>
+  <script is:inline type="application/json" id="data" set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />
+</Base>
+
+<style is:global>
+  .step { width: 2.75rem; height: 2.75rem; border: 2px solid var(--color-encre); border-radius: 50%; font-size: 1.3rem; font-weight: 700; line-height: 1; }
+  .step:hover { background: var(--color-ligne-pale); }
+  .step:disabled { opacity: 0.35; cursor: default; }
+</style>
+<script>
+  import { dateText, nowAt, openDays, price } from '../../lib/format';
+  import { MAX, clearList, getList, onList, setQuantity, type List } from '../../lib/list';
+  import { mailLink, whatsappLink } from '../../lib/message';
+
+  const $ = <T extends HTMLElement = HTMLElement>(s: string) => document.querySelector<T>(s)!;
+  type Item = { name: string; detail: string; lang: string; price: number; url: string };
+  const data = JSON.parse($('#data').textContent!) as { items: Record<string, Item>; texts: Record<string, string>; money: string; intl: string; hours: { days: number[]; close: string }[]; closed: string[]; timeZone: string; whatsapp: string | null; email: string };
+  const t = data.texts as Record<string, string>;
+  const put = (text: string, values: Record<string, string | number>) => text.replace(/\{(\w+)\}/g, (_, k: string) => String(values[k] ?? ''));
+  const money = (n: number) => price(n, data.money, data.intl);
+  // Items that left the shop's files since the last visit are ignored.
+  const known = (list: List) => Object.entries(list).flatMap(([id, n]) => (data.items[id] ? [{ id, n, item: data.items[id] }] : []));
+  const total = (lines: ReturnType<typeof known>) => lines.reduce((sum, { n, item }) => sum + n * item.price, 0);
+
+  onList((list) => {
+    const lines = known(list);
+    const focused = (document.activeElement as HTMLElement | null)?.closest('#rows') ? (document.activeElement as HTMLElement).dataset.key : undefined;
+    $('#empty').hidden = lines.length > 0;
+    $('#full').hidden = lines.length === 0;
+    $('#after').hidden = true; // the text shown there would be out of date
+    $('#total').textContent = money(total(lines));
+    $('#rows').replaceChildren(...lines.map(({ id, n, item }) => {
+      const row = ($<HTMLTemplateElement>('#row').content.cloneNode(true) as DocumentFragment).firstElementChild as HTMLElement;
+      const part = <T extends HTMLElement = HTMLElement>(name: string) => row.querySelector<T>(`[data-${name}]`)!;
+      const link = part<HTMLAnchorElement>('name');
+      link.textContent = item.name; link.href = item.url; link.lang = item.lang;
+      part('detail').textContent = item.detail;
+      part('quantity').textContent = String(n);
+      part('price').textContent = money(n * item.price);
+      part('group').setAttribute('aria-label', put(t.quantity!, { name: item.name }));
+      const wire = (name: string, label: string, to: number, off = false) => {
+        const b = part<HTMLButtonElement>(name);
+        b.setAttribute('aria-label', put(label, { name: item.name }));
+        b.dataset.key = `${name} ${id}`;
+        b.disabled = off;
+        b.addEventListener('click', () => setQuantity(id, to));
+      };
+      wire('less', t.less!, n - 1, n === 1);
+      wire('more', t.more!, n + 1, n >= MAX);
+      wire('remove', t.remove!, 0);
+      return row;
+    }));
+    // Keep the keyboard where it was, although the rows are new.
+    if (focused) {
+      const same = document.querySelector<HTMLButtonElement>(`[data-key="${CSS.escape(focused)}"]`);
+      const next = same && !same.disabled ? same : same?.parentElement?.querySelector<HTMLElement>('button:not(:disabled)') ?? $('#rows').querySelector<HTMLElement>('button:not(:disabled)') ?? $('#main');
+      next.focus();
+    }
+  });
+
+  const day = $<HTMLSelectElement>('#day');
+  for (const d of openDays(data.hours, data.closed, nowAt(data.timeZone), 6)) {
+    const text = dateText(d, data.intl, { weekday: 'long', day: 'numeric', month: 'long' });
+    day.add(new Option(text.charAt(0).toUpperCase() + text.slice(1), text));
+  }
+
+  const clear = $<HTMLButtonElement>('#clear');
+  const clearText = clear.textContent!;
+  clear.addEventListener('click', () => {
+    if (clear.dataset.armed) { clearList(); clear.removeAttribute('data-armed'); clear.textContent = clearText; $('#main').focus(); return; }
+    clear.dataset.armed = 'true';
+    clear.textContent = clear.dataset.sure!;
+  });
+  clear.addEventListener('blur', () => { clear.removeAttribute('data-armed'); clear.textContent = clearText; });
+
+  const name = $<HTMLInputElement>('#name');
+  $('#send').addEventListener('submit', (event) => {
+    event.preventDefault();
+    const who = name.value.trim();
+    name.setAttribute('aria-invalid', String(!who));
+    $('#name-error').textContent = who ? '' : t.nameMissing!;
+    if (!who) return name.focus();
+    const lines = known(getList());
+    const message = [
+      t.message!, '',
+      ...lines.map(({ n, item }) => put(t.messageLine!, { n, name: item.name, price: money(n * item.price) })), '',
+      put(t.messageTotal!, { total: money(total(lines)) }),
+      put(t.messageName!, { name: who }),
+      put(t.messageDay!, { day: day.value || t.anyDay! }),
+    ].join('\n');
+    const whatsapp = whatsappLink(message, data.whatsapp);
+    window.open(whatsapp, '_blank', 'noopener');
+    $<HTMLAnchorElement>('#after-whatsapp').href = whatsapp;
+    const mail = document.querySelector<HTMLAnchorElement>('#after-email');
+    if (mail) mail.href = mailLink(data.email, put(t.subject!, { name: who }), message);
+    $('#after-text').textContent = message;
+    $('#copy-status').textContent = '';
+    $('#after').hidden = false;
+    $('#after').focus();
+  });
+  $('#after-copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText($('#after-text').textContent!); $('#copy-status').textContent = t.copied!; } catch { $('#copy-status').textContent = t.copyFailed!; }
+  });
+</script>

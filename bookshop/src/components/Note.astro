@@ -1,0 +1,13 @@
+---
+/** A bookseller's note, handwritten in red. */
+import { getEntry } from 'astro:content';
+import type { Locale } from '../config/site';
+import { pick } from '../lib/i18n';
+interface Props { locale: Locale; by: string; text: string; class?: string; shelf?: boolean; }
+const { locale, by, text, class: className, shelf = true } = Astro.props;
+const person = (await getEntry('booksellers', by))!.data;
+---
+<figure class:list={['max-w-[21rem] -rotate-1 rtl:rotate-1', className]}>
+  <blockquote class="hand">{text}</blockquote>
+  <figcaption class="mt-1.5"><span class="hand">{pick(person.name, locale)}</span>{shelf && <span class="ui ms-2 text-[0.88rem] text-encre-pale">{pick(person.shelf, locale)}</span>}</figcaption>
+</figure>

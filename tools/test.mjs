@@ -1,7 +1,7 @@
-// Usage: node test.mjs <site> [static|flows|axe]   Checks the built site in a real browser.
+// Usage: node test.mjs <site> [static|flows|axe] [1/3]   Checks the built site in a real browser. Large sites: run axe in parts, one after another.
 import { chromium } from 'playwright'; import { AxeBuilder } from '@axe-core/playwright'; import fs from 'node:fs/promises'; import path from 'node:path'; import { serve } from './serve.mjs';
-const [site, only] = process.argv.slice(2), dist = path.resolve(`../${site}/dist`), s = await serve(dist), browser = await chromium.launch({ channel: 'chrome' });
-let failed = 0; const ok = (c, m, extra = '') => { if (!c) failed++; if (!c || process.env.VERBOSE) console.log(c ? 'ok  ' : 'FAIL', m, c ? '' : extra); };
+const [site, only, part = '1/1'] = process.argv.slice(2), dist = path.resolve(`../${site}/dist`), s = await serve(dist), browser = await chromium.launch({ channel: 'chrome' });
+let failed = 0, checked = 0; const ok = (c, m, extra = '') => { if (!c) failed++; if (!c || process.env.VERBOSE) console.log(c ? 'ok  ' : 'FAIL', m, c ? '' : extra); };
 const routes = (await fs.readdir(dist, { recursive: true })).filter((f) => f.endsWith('index.html')).map((f) => '/' + f.replaceAll('\\', '/').replace(/index\.html$/, ''));
 const pool = async (items, n, fn) => { const q = [...items]; await Promise.all(Array.from({ length: n }, async () => { for (let i; (i = q.shift()) !== undefined; ) await fn(i); })); };
 const watch = (page, name) => { page.on('console', (m) => { if (['error', 'warning'].includes(m.type())) ok(false, `console ${name}`, m.text()); }); page.on('pageerror', (e) => ok(false, `script ${name}`, e.message)); };
@@ -28,11 +28,18 @@ const suites = {
     ok((await fetch(s.url + '/nope/')).status === 404, '404 page'); console.log('static:', routes.length, 'pages,', links.size, 'links');
   },
   async axe() {
-    await pool(routes.flatMap((r) => [[r, 390], [r, 1280]]), 4, async ([r, width]) => {
-      const ctx = await browser.newContext({ viewport: { width, height: 800 }, reducedMotion: 'reduce' }), page = await ctx.newPage(); await page.goto(s.url + r);
-      const v = (await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze()).violations;
-      ok(!v.length, `axe ${r} ${width}`, v.map((x) => `${x.id}: ${x.nodes.slice(0, 2).map((n) => n.html.slice(0, 110)).join(' | ')}`).join('\n   ')); await ctx.close();
-    }); console.log('axe: done');
+    // Three browsers, renewed every 12 views: more of them, or older ones, run out of memory.
+    const [nth, of] = part.split('/').map(Number);
+    const views = routes.flatMap((r) => [[r, 390], [r, 1280]]).filter((_, i) => i % of === nth - 1), groups = []; while (views.length) groups.push(views.splice(0, 12));
+    await pool(groups, 3, async (group) => {
+      const own = await chromium.launch({ channel: 'chrome' });
+      for (const [r, width] of group) {
+        const ctx = await own.newContext({ viewport: { width, height: 800 }, reducedMotion: 'reduce' }), page = await ctx.newPage(); await page.goto(s.url + r);
+        const v = (await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze()).violations;
+        ok(!v.length, `axe ${r} ${width}`, v.map((x) => `${x.id}: ${x.nodes.slice(0, 2).map((n) => n.html.slice(0, 110)).join(' | ')}`).join('\n   ')); await ctx.close(); checked++;
+      }
+      await own.close();
+    }); console.log('axe:', checked, 'views');
   },
   async flows() { await (await import(`./flows/${site}.mjs`)).default({ browser, url: s.url, ok, watch, now, AxeBuilder }); console.log('flows: done'); },
 };

@@ -1,0 +1,148 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import crayons from '../../assets/photos/crayons.jpg';
+import rayons from '../../assets/photos/rayons.jpg';
+import { Image } from 'astro:assets';
+import Cover from '../../components/Cover.astro';
+import EventDate from '../../components/EventDate.astro';
+import Note from '../../components/Note.astro';
+import { genres } from '../../content.config';
+import { site, type Locale } from '../../config/site';
+import Base from '../../layouts/Base.astro';
+import { getList } from '../../lib/content';
+import { nextDate, nowAt, price } from '../../lib/format';
+import { fill, intlLocale, pick, useTexts } from '../../lib/i18n';
+import { whatsappLink } from '../../lib/message';
+import { filterHref, href, localePaths } from '../../lib/routes';
+export const getStaticPaths = localePaths;
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const t = useTexts(locale);
+const books = await getList('books');
+const team = await getList('booksellers');
+const host = team[0]!;
+const hostName = pick(host.data.name, locale);
+const isPick = (b: CollectionEntry<'books'>) => b.data.pick && b.data.note;
+const picks = books.filter(isPick).slice(0, 3);
+const shelf = books.filter((b) => !isPick(b)).slice(0, 9);
+const levels = await getList('schoolLists');
+const now = nowAt(site.timeZone);
+const events = (await getList('events'))
+  .map((e) => ({ e, date: nextDate(e.data.when, e.data.end, now) }))
+  .sort((a, b) => (a.date ?? '9').localeCompare(b.date ?? '9'));
+const counts = genres.map((g) => ({ g, n: books.filter((b) => b.data.genre === g).length })).filter((x) => x.n);
+---
+<Base locale={locale} page="home" image={rayons}>
+  <section class="ruled relative overflow-hidden border-b-4 border-encre">
+    <div class="row pt-[calc(var(--spacing-cell)*1.5)]">
+      <div class="in-margin order-2 pb-2 lg:order-none lg:pt-[calc(var(--spacing-cell)*0.6)]">
+        <div class="lg:max-w-none">
+          <Note locale={locale} by={host.id} text={t.home.note} />
+          <a class="link mt-2 inline-flex min-h-11 items-center" href={whatsappLink(fill(t.home.message, { name: hostName }), site.contact.whatsapp)} target="_blank" rel="noopener">{fill(t.home.write, { name: hostName })}</a>
+        </div>
+      </div>
+      <div class="max-w-[62rem]">
+        <h1 class="hero">{t.home.title}</h1>
+        <form action={href('catalog', locale)} role="search" class="mt-[calc(var(--spacing-cell)*0.9)] flex max-w-2xl items-end gap-3">
+          <label class="min-w-0 grow">
+            <span class="ui font-bold">{t.home.search}</span>
+            <input name="q" type="search" autocomplete="off" placeholder={t.home.placeholder} class="write" />
+          </label>
+          <button class="btn">{t.home.go}</button>
+        </form>
+      </div>
+    </div>
+    <div class="after-margin pe-0! pt-[calc(var(--spacing-cell)*1.4)]">
+      <h2 class="sr-only">{t.home.shelf}</h2>
+      <ul class="flex items-end gap-x-[clamp(0.9rem,1.6vw,1.6rem)]">
+        {shelf.map((b, i) => (
+          <li class:list={[`w-${b.data.format}`, 'shrink-0']}>
+            <a href={href('catalog', locale, b.id)} class="lift block"><span class="sr-only" lang={b.data.language}>{b.data.title}</span><Cover book={b} eager={i < 4} /></a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  {site.sections.picks && (
+    <section class="pt-section">
+      <h2 class="after-margin text-title">{t.home.picks}</h2>
+      {picks.map((b) => (
+        <article class="row pt-12 lg:pt-16">
+          <div class="in-margin order-2 lg:order-none lg:pt-6"><Note locale={locale} by={b.data.note!.by.id} text={pick(b.data.note!.text, locale)} /></div>
+          <div class="grid gap-x-[clamp(1.25rem,4vw,4rem)] gap-y-5 sm:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] sm:items-end">
+            <a href={href('catalog', locale, b.id)} class="lift block w-[min(12rem,62%)] sm:w-auto" tabindex="-1" aria-hidden="true"><Cover book={b} /></a>
+            <div class="sm:pb-2">
+              <h3 class="text-heading"><a class="decoration-rouge decoration-4 underline-offset-4 hover:underline" href={href('catalog', locale, b.id)}><bdi lang={b.data.language}>{b.data.title}</bdi></a></h3>
+              <p class="ui mt-2 text-lead font-semibold">{b.data.author}</p>
+              <p class="mt-4 max-w-[56ch]">{pick(b.data.summary, locale)}</p>
+              <p class="ui mt-4 font-bold">{price(b.data.price, pick(site.currency.label, locale), intlLocale(locale))}</p>
+            </div>
+          </div>
+        </article>
+      ))}
+      <p class="after-margin pt-12"><a class="btn" href={href('catalog', locale)}>{t.home.all}</a></p>
+    </section>
+  )}
+
+  {site.sections.genres && (
+    <section class="after-margin pt-section">
+      <h2 class="text-heading">{t.home.genres}</h2>
+      <p class="mt-3 max-w-[50ch]">{t.home.genresText}</p>
+      <ul class="mt-6 flex flex-wrap gap-x-[0.35em] gap-y-1 font-display text-[clamp(2.6rem,7.6vw,7.4rem)] leading-[1.02] font-extrabold tracking-[-0.05em] rtl:leading-[1.35] rtl:tracking-normal">
+        {counts.map(({ g, n }) => (
+          <li><a class="genre inline-flex items-start" href={filterHref(locale, { genre: g })}><span>{t.genres[g]}</span><span class="ui ms-[0.35em] mt-[0.5em] text-[0.22em] tracking-normal" aria-hidden="true">{n}</span></a></li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  {site.sections.schoolLists && (
+    <section class="mt-section bg-vert">
+      <div class="after-margin grid items-stretch gap-x-12 gap-y-8 pe-0! xl:grid-cols-[minmax(0,1fr)_minmax(0,24rem)]">
+        <div class="py-14 pe-gutter lg:py-20">
+          <h2 class="max-w-[15ch] text-title">{t.home.school}</h2>
+          <p class="mt-5 max-w-[48ch] text-lead">{t.home.schoolText}</p>
+          <ul class="mt-7 flex flex-wrap gap-3">
+            {levels.map((l) => <li><a class="btn btn-line" href={`${href('supplies', locale)}?niveau=${l.id}`}>{pick(l.data.level, locale)}</a></li>)}
+          </ul>
+        </div>
+        <Image src={crayons} alt="" widths={[480, 800]} sizes="24rem" class="hidden h-full w-full object-cover xl:block" />
+      </div>
+    </section>
+  )}
+
+  {site.sections.events && (
+    <section class="pt-section">
+      <h2 class="after-margin text-heading">{t.home.events}</h2>
+      <ul class="mt-4" data-events data-max="3" data-time-zone={site.timeZone} data-intl={intlLocale(locale)}>
+        {events.map(({ e, date }, i) => (
+          <li class="row border-b border-ligne py-7" data-when={JSON.stringify(e.data.when)} data-start={e.data.start} data-end={e.data.end} hidden={!date || i > 2}>
+            <div class="in-margin"><EventDate locale={locale} event={e} /></div>
+            <div><h3 class="text-[clamp(1.4rem,2.2vw,2rem)]">{pick(e.data.title, locale)}</h3><p class="ui mt-1.5">{pick(e.data.audience, locale)}</p></div>
+          </li>
+        ))}
+      </ul>
+      <p class="after-margin pt-8"><a class="link inline-flex min-h-11 items-center text-lead" href={href('events', locale)}>{t.home.allEvents}</a></p>
+    </section>
+  )}
+  <div class="h-section"></div>
+</Base>
+
+<style>
+  /* Each line of the title stands on a line of the ruling. */
+  .hero { font-size: calc(var(--spacing-cell) * 2.2); line-height: calc(var(--spacing-cell) * 2); letter-spacing: -0.055em; position: relative; top: calc(var(--spacing-cell) * -0.23); }
+  :global(html[lang='ar']) .hero { font-size: calc(var(--spacing-cell) * 1.9); line-height: calc(var(--spacing-cell) * 2.5); letter-spacing: 0; }
+  .write { width: 100%; height: 3rem; border: 0; border-bottom: 3px solid var(--color-encre); background: var(--color-page); padding-inline: 0.7rem; font-size: 1.12rem; font-weight: 500; border-radius: 0; }
+  .write::placeholder { color: var(--color-encre-pale); opacity: 1; }
+  .lift { transition: transform 0.18s ease-out; }
+  .lift:hover { transform: translateY(-0.6rem); }
+  .w-poche { width: clamp(6.4rem, 9.6vw, 10rem); } .w-grand { width: clamp(7.7rem, 11.6vw, 12rem); } .w-album { width: clamp(8.4rem, 12.4vw, 13rem); } .w-bd { width: clamp(8.6rem, 12.6vw, 13.2rem); }
+  .genre { text-decoration: underline transparent 0.07em; text-underline-offset: 0.08em; }
+  li:nth-child(4n + 1) .genre:hover { background: var(--color-jaune); } li:nth-child(4n + 2) .genre:hover { background: var(--color-rose); }
+  li:nth-child(4n + 3) .genre:hover { background: var(--color-ciel); } li:nth-child(4n) .genre:hover { background: var(--color-vert); }
+</style>
+<script>
+  import { refreshEvents } from '../../lib/events';
+  document.querySelectorAll<HTMLElement>('[data-events]').forEach(refreshEvents);
+</script>

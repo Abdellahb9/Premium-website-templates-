@@ -1,0 +1,241 @@
+{
+  "skip": "Skip to content",
+  "languageName": "English",
+  "languageShort": "EN",
+  "nav": {
+    "label": "Sections",
+    "home": "Home",
+    "catalog": "Books",
+    "supplies": "School",
+    "events": "Events",
+    "contact": "Contact",
+    "list": "My list"
+  },
+  "meta": {
+    "home": {
+      "title": "bookshop in Rabat",
+      "description": "Books in French, Arabic and English, school supplies and booksellers’ advice in Agdal, Rabat. Reserve by WhatsApp, collect at the shop."
+    },
+    "catalog": {
+      "title": "All books",
+      "description": "Search by title, author or mood. Filter by genre, language, age and price, then reserve by WhatsApp."
+    },
+    "supplies": {
+      "title": "School supplies",
+      "description": "Pick the school year, tick what is missing and send the list. Notebooks, pens, calculators and art materials in Rabat."
+    },
+    "events": {
+      "title": "Events and workshops",
+      "description": "Story hour, book club, calligraphy workshop and author talks in our bookshop in Agdal, Rabat."
+    },
+    "contact": {
+      "title": "Address and hours",
+      "description": "How to find the shop, opening hours, WhatsApp, and how to order a book that is not on the shelves."
+    },
+    "list": {
+      "title": "My reservation list",
+      "description": "Check the books and supplies on your list, pick a day and send it to the shop by WhatsApp or email."
+    }
+  },
+  "genres": {
+    "roman": "Fiction",
+    "polar": "Crime",
+    "poesie": "Poetry",
+    "essai": "Essays",
+    "pratique": "How-to",
+    "jeunesse": "Children’s",
+    "bd": "Comics"
+  },
+  "ages": {
+    "0-3": "0 to 3",
+    "4-7": "4 to 7",
+    "8-11": "8 to 11",
+    "12-15": "12 to 15",
+    "16+": "16 and over"
+  },
+  "languages": {
+    "fr": "French",
+    "ar": "Arabic",
+    "en": "English"
+  },
+  "formats": {
+    "poche": "Pocket",
+    "grand": "Large",
+    "album": "Picture book",
+    "bd": "Comic"
+  },
+  "shelves": {
+    "cahiers": "Notebooks and paper",
+    "ecrire": "Writing",
+    "tracer": "Measuring and maths",
+    "colorier": "Drawing and painting",
+    "ranger": "Cutting, gluing, filing"
+  },
+  "bookCount": {
+    "zero": "No books",
+    "one": "{n} book",
+    "two": "{n} books",
+    "few": "{n} books",
+    "many": "{n} books",
+    "other": "{n} books"
+  },
+  "itemCount": {
+    "zero": "No items",
+    "one": "{n} item",
+    "two": "{n} items",
+    "few": "{n} items",
+    "many": "{n} items",
+    "other": "{n} items"
+  },
+  "add": {
+    "add": "Add to my list",
+    "added": "On my list",
+    "remove": "Remove from my list",
+    "see": "See my list",
+    "listAdded": "Added to your list: {items}."
+  },
+  "home": {
+    "title": "We read the margins too.",
+    "search": "Find a book",
+    "placeholder": "Title or author",
+    "go": "Search",
+    "note": "Tell us the last book you loved. We’ll find the next one.",
+    "write": "Write to {name}",
+    "message": "Hello {name}, the last book I loved is: ",
+    "shelf": "A few books from the shelves",
+    "picks": "Notes of the week",
+    "all": "See all books",
+    "genres": "Where to start?",
+    "genresText": "Your favourite shelf, or the one you never visit.",
+    "school": "The school list, without the running around",
+    "schoolText": "Pick the year and untick what you already have. We’ll get the rest ready.",
+    "events": "Coming up at the shop",
+    "allEvents": "All events"
+  },
+  "catalog": {
+    "title": "All books",
+    "genre": "Genre",
+    "language": "Language",
+    "age": "Age",
+    "price": "Price",
+    "any": "All",
+    "anyF": "All",
+    "upTo": "Up to {price}",
+    "reset": "Clear all",
+    "none": "Not on the shelves. But we can find it.",
+    "noneText": "Try fewer filters, or ask us to order it.",
+    "ask": "Ask by WhatsApp",
+    "askMessage": "Hello {shop}, I am looking for this book: {query}",
+    "order": "To order",
+    "note": "Three letters will do. Even with a typo."
+  },
+  "book": {
+    "back": "All books",
+    "by": "by {author}",
+    "genre": "Genre",
+    "language": "Language",
+    "age": "Age",
+    "pages": "Pages",
+    "format": "Format",
+    "publisher": "Publisher",
+    "year": "Year",
+    "in": "In stock. Kept for {days} days once reserved.",
+    "order": "To order. We tell you how long before you confirm.",
+    "ask": "Ask a question",
+    "askMessage": "Hello {shop}, I have a question about “{title}”: ",
+    "related": "Right next to it",
+    "coverAlt": "Cover of {title}",
+    "description": "{title}, by {author}. {summary}"
+  },
+  "supplies": {
+    "title": "The school list",
+    "intro": "Pick a year. Untick what is left from last year.",
+    "level": "School year",
+    "note": "Your school has its own list? Send us a photo and we’ll prepare it.",
+    "send": "Send the photo",
+    "sendMessage": "Hello {shop}, here is the school list: ",
+    "addList": "Add to my list",
+    "total": "Total",
+    "sample": "A typical list: check with the teacher.",
+    "nothing": "Tick at least one item.",
+    "shelf": "The whole stationery shelf"
+  },
+  "events": {
+    "title": "What’s on next",
+    "intro": "In the back room, between the novels and the coffee machine.",
+    "free": "Free",
+    "seats": "{n} seats",
+    "book": "Book a seat",
+    "message": "Hello {shop}, I would like to book: {title}, {date} at {time}. Number of people: ",
+    "weekly": "Every week",
+    "monthly": "Every month",
+    "once": "One date only",
+    "photoAlt": "A father reads a book to his child on a bench"
+  },
+  "contact": {
+    "title": "Come on in",
+    "hours": "Opening hours",
+    "address": "Address",
+    "reach": "Reach us",
+    "whatsapp": "Message us on WhatsApp",
+    "hello": "Hello {shop}, ",
+    "phone": "Phone",
+    "phonePlaceholder": "number to be added",
+    "directions": "Get directions",
+    "showMap": "Show the map",
+    "mapNote": "OpenStreetMap, loaded only when you ask for it.",
+    "mapTitle": "Map around the bookshop",
+    "note": "The tram stops two streets away. Bikes sleep by the window.",
+    "photoAlt": "An aisle between tall shelves full of books",
+    "order": "Can’t find a book?",
+    "orderText": "Tell us what you know, even half a title. We’ll look and reply with the price and the wait.",
+    "bookTitle": "Title, or what you remember of it",
+    "bookAuthor": "Author, if you know it",
+    "titleMissing": "Write at least one word of the title.",
+    "orderSend": "Continue in WhatsApp",
+    "orderMessage": "Hello {shop}, I am looking for a book.\nTitle: {title}",
+    "orderAuthor": "\nAuthor: {author}"
+  },
+  "list": {
+    "title": "My list",
+    "empty": "The page is still blank.",
+    "emptyText": "Add books or supplies. They wait for you here, even if you close the site.",
+    "quantity": "Quantity: {name}",
+    "more": "One more: {name}",
+    "less": "One fewer: {name}",
+    "remove": "Remove {name}",
+    "total": "Estimated total",
+    "pay": "You pay at the shop. We confirm availability before you come.",
+    "name": "Your name",
+    "nameMissing": "Write your name, for the reservation label.",
+    "day": "When will you come by?",
+    "anyDay": "I don’t know yet",
+    "send": "Send by WhatsApp",
+    "clear": "Empty the list",
+    "clearSure": "Really remove everything?",
+    "noScript": "This page needs JavaScript. You can also send us your titles on WhatsApp.",
+    "message": "Hello {shop}, I would like to reserve:",
+    "messageLine": "{n} × {name} ({price})",
+    "messageTotal": "Estimated total: {total}",
+    "messageName": "Name: {name}",
+    "messageDay": "Collection: {day}",
+    "subject": "Reservation, {name}",
+    "after": "One step left",
+    "afterText": "WhatsApp has opened with your list. Press send in WhatsApp so that it reaches us.",
+    "nothing": "Nothing opened?",
+    "openWhatsapp": "Open WhatsApp",
+    "openEmail": "Open email",
+    "copy": "Copy the list",
+    "copied": "List copied",
+    "copyFailed": "Could not copy. Select the text below."
+  },
+  "footer": {
+    "by": "Website by",
+    "closed": "Closed"
+  },
+  "notFound": {
+    "title": "This page was torn out",
+    "text": "The address has changed, or the page was never written.",
+    "link": "Back to the first page"
+  }
+}
