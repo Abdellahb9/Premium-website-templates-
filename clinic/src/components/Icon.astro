@@ -1,0 +1,14 @@
+---
+/** Small line icons drawn for this site. */
+interface Props { name: 'home' | 'specialties' | 'doctors' | 'info' | 'appointment' | 'phone'; class?: string; }
+const { name, class: className = 'size-6' } = Astro.props;
+const paths = {
+  home: 'M4 11 12 4l8 7v9h-5.5v-6h-5v6H4z',
+  specialties: 'M4 6h16M4 12h16M4 18h9',
+  doctors: 'M6 4v5a4 4 0 0 0 8 0V4M10 13v2.5a4.5 4.5 0 0 0 9 0V13M19 13a1.6 1.6 0 1 0 0-3.2 1.6 1.6 0 0 0 0 3.2z',
+  info: 'M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
+  appointment: 'M4 6h16v14H4zM4 10.500h16M8.5 3.500V7M15.5 3.500V7M9 15.200l2.2 2.1 4-4.1',
+  phone: 'M7 4h3l1.5 4-2 1.500a11 11 0 0 0 5 5l1.5-2 4 1.500v3a2 2 0 0 1-2 2C11 19 5 13 5 6a2 2 0 0 1 2-2z',
+};
+---
+<svg viewBox="0 0 24 24" class={className} fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={paths[name]} /></svg>

@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import RequestForm from '../../components/RequestForm.astro';
+import cover from '../../assets/photos/consultation.jpg';
+import type { Locale } from '../../config/site';
+import { useTexts } from '../../lib/i18n';
+import { localePaths } from '../../lib/routes';
+export const getStaticPaths = localePaths;
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+---
+<Base locale={locale} page="appointment" image={cover}>
+  <div class="max-w-[78rem] px-gutter pt-8 pb-section lg:pt-14">
+    <h1 class="text-heading">{useTexts(locale).request.title}</h1>
+    <RequestForm locale={locale} />
+  </div>
+</Base>

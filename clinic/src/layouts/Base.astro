@@ -1,0 +1,61 @@
+---
+import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import latinFont from '../assets/fonts/readex-pro-latin-wght-normal.woff2?url';
+import arabicFont from '../assets/fonts/readex-pro-arabic-wght-normal.woff2?url';
+import { site, type Locale } from '../config/site';
+import { defaultLocale, direction, pick, useTexts } from '../lib/i18n';
+import { href, type PageKey } from '../lib/routes';
+import BottomBar from '../components/BottomBar.astro';
+import ClinicData from '../components/ClinicData.astro';
+import Footer from '../components/Footer.astro';
+import Navigation from '../components/Navigation.astro';
+
+interface Props { locale: Locale; page: PageKey; image: ImageMetadata; /** For a specialty page */ slug?: string; title?: string; description?: string; }
+const { locale, page, image, slug } = Astro.props;
+const t = useTexts(locale);
+const name = pick(site.name, locale);
+const meta = { ...t.meta[page], ...(Astro.props.title && { title: Astro.props.title }), ...(Astro.props.description && { description: Astro.props.description }) };
+const title = page === 'home' ? `${name}, ${meta.title}` : `${meta.title} | ${name}`;
+const absolute = (path: string) => new URL(path, site.url).href;
+const social = await getImage({ src: image, width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 78 });
+const fonts = locale === 'ar' ? [arabicFont, latinFont] : [latinFont];
+const ogLocale = { fr: 'fr_MA', ar: 'ar_MA', en: 'en_GB' };
+const base = site.base.replace(/\/$/, '');
+---
+<!doctype html>
+<html lang={locale} dir={direction(locale)}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={meta.description} />
+    {site.noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={absolute(href(page, locale, slug))} />
+    {site.locales.length > 1 && site.locales.map((l) => <link rel="alternate" hreflang={l} href={absolute(href(page, l, slug))} />)}
+    {site.locales.length > 1 && <link rel="alternate" hreflang="x-default" href={absolute(href(page, defaultLocale, slug))} />}
+    {fonts.map((font) => <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />)}
+    <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
+    <link rel="sitemap" href={`${base}/sitemap-index.xml`} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={meta.description} />
+    <meta property="og:url" content={absolute(href(page, locale, slug))} />
+    <meta property="og:locale" content={ogLocale[locale]} />
+    <meta property="og:image" content={absolute(social.src)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <ClinicData locale={locale} image={absolute(social.src)} />
+    <slot name="head" />
+  </head>
+  <body class="lg:ps-rail">
+    <a href="#main" class="btn btn-warm fixed start-4 top-3 z-50 -translate-y-24 focus:translate-y-0">{t.skip}</a>
+    <Navigation locale={locale} page={page} slug={slug} />
+    <main id="main" tabindex="-1" class="outline-none"><slot /></main>
+    <Footer locale={locale} page={page} slug={slug} />
+    <BottomBar locale={locale} page={page} slug={slug} />
+  </body>
+</html>

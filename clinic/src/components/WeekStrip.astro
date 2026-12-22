@@ -1,0 +1,21 @@
+---
+/** One doctor's week: six days, morning above afternoon. The sentence is for screen readers. */
+import type { Locale } from '../config/site';
+import { dayName, weekText } from '../lib/dates';
+import { useTexts } from '../lib/i18n';
+import { dayKeys, type Week } from '../lib/schedule';
+interface Props { week: Week; locale: Locale; /** Hide the day names on desktop, when a header row shows them */ bare?: boolean; }
+const { week, locale, bare } = Astro.props;
+const t = useTexts(locale).week;
+---
+<p class="sr-only">{weekText(week, locale)}</p>
+<div aria-hidden="true" class="grid grid-cols-6 gap-1.5">
+  {dayKeys.map((key, i) => (
+    <div data-col={key} class="text-center text-[0.72rem]">
+      <span class:list={['mb-1 block', bare && 'lg:hidden']}>{dayName(i + 1, locale, 'short')}</span>
+      {(['am', 'pm'] as const).map((half) => (
+        <span title={`${dayName(i + 1, locale)} ${t[half]}`} class:list={['mt-1 block h-5.5 rounded-[0.3rem]', week[key]?.includes(half) ? 'bg-petrol' : 'bg-mist']}></span>
+      ))}
+    </div>
+  ))}
+</div>

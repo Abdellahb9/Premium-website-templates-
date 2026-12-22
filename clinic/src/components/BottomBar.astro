@@ -1,0 +1,18 @@
+---
+import type { Locale } from '../config/site';
+import { useTexts } from '../lib/i18n';
+import { href, pages, type PageKey } from '../lib/routes';
+import Icon from './Icon.astro';
+interface Props { locale: Locale; page: PageKey; slug?: string; }
+const { locale, page, slug } = Astro.props;
+const t = useTexts(locale);
+---
+<nav aria-label={t.nav.label} class="fixed inset-x-0 bottom-0 z-30 border-t border-mist-dark bg-ground pb-[env(safe-area-inset-bottom)] lg:hidden">
+  <ul class="grid grid-cols-[repeat(4,1fr)_1.3fr]">
+    {pages.map((key) => (
+      <li><a href={href(key, locale)} aria-current={key === page ? (slug ? 'true' : 'page') : undefined}
+        class:list={['flex min-h-16 flex-col items-center justify-center gap-0.5 text-center text-[0.68rem] leading-tight aria-[current]:font-semibold aria-[current]:shadow-[inset_0_4px_0_var(--color-apricot)]', key === 'appointment' && 'bg-petrol text-ground']}>
+        <Icon name={key} class="size-6" />{t.nav[key]}</a></li>
+    ))}
+  </ul>
+</nav>

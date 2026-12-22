@@ -1,0 +1,61 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import SentenceForm from '../../components/SentenceForm.astro';
+import Today from '../../components/Today.astro';
+import hands from '../../assets/photos/mains.jpg';
+import waiting from '../../assets/photos/accueil.jpg';
+import { site, type Locale } from '../../config/site';
+import { getList } from '../../lib/content';
+import { pick, useTexts } from '../../lib/i18n';
+import { href, localePaths } from '../../lib/routes';
+export const getStaticPaths = localePaths;
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const t = useTexts(locale);
+const specialties = await getList('specialties');
+---
+<Base locale={locale} page="home" image={hands}>
+  <section class="grid xl:min-h-dvh xl:grid-cols-[minmax(0,1fr)_38%]">
+    <div class="flex flex-col justify-center px-gutter py-10 lg:py-16">
+      <h1 class="text-heading">{t.home.title}</h1>
+      <div class="mt-4"><SentenceForm locale={locale} /></div>
+    </div>
+    <Picture src={hands} alt={t.home.photoAlt} formats={['avif', 'webp']} widths={[420, 780, 1200, 1800]} sizes="(min-width: 80rem) 34vw, 100vw" loading="eager" fetchpriority="high" pictureAttributes={{ class: 'block h-64 sm:h-96 xl:h-auto xl:relative' }} class="h-full w-full rounded-es-photo object-cover object-[45%_60%] xl:absolute xl:inset-0" />
+  </section>
+
+  {site.sections.today && <Today locale={locale} />}
+
+  <section class="px-gutter py-section">
+    <div class="max-w-[78rem]">
+      <h2 class="max-w-[16ch] text-title">{t.home.specialties.title}</h2>
+      <p class="mt-5 max-w-[52ch] text-lead">{t.home.specialties.text}</p>
+      <ul class="mt-10 flex flex-wrap gap-x-[0.7em] gap-y-1 text-[clamp(1.4rem,2.9vw,2.7rem)] leading-[1.5] font-light">
+        {specialties.map((s) => <li><a href={href('specialties', locale, s.id)} class="text-petrol underline decoration-mist-dark decoration-2 underline-offset-[0.22em] hover:decoration-apricot hover:decoration-4">{pick(s.data.name, locale)}</a></li>)}
+      </ul>
+    </div>
+  </section>
+
+  {site.sections.visit && (
+    <section class="grid items-stretch xl:grid-cols-[42%_minmax(0,1fr)]">
+      <Picture src={waiting} alt={t.home.visit.photoAlt} formats={['avif', 'webp']} widths={[420, 780, 1200, 1800]} sizes="(min-width: 80rem) 36vw, 100vw" pictureAttributes={{ class: 'block h-72 sm:h-[28rem] xl:h-auto xl:relative' }} class="h-full w-full rounded-ee-photo object-cover xl:absolute xl:inset-0" />
+      <div class="px-gutter py-12 xl:py-section">
+        <h2 class="text-title">{t.home.visit.title}</h2>
+        <ol class="mt-9 grid max-w-[40rem] gap-8">
+          {t.home.visit.steps.map((step, i) => (
+            <li class="grid grid-cols-[3.2rem_1fr]"><span aria-hidden="true" class="text-[2.6rem] leading-none font-light text-petrol tabular-nums">{i + 1}</span><div><h3 class="text-[1.3rem] font-medium tracking-normal">{step.title}</h3><p class="mt-1">{step.text}</p></div></li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  )}
+
+  <section class="mt-section bg-petrol-dark on-dark px-gutter py-14 text-ground lg:py-20">
+    <div class="flex max-w-[78rem] flex-wrap items-center justify-between gap-x-12 gap-y-7">
+      <div><h2 class="max-w-[20ch] text-heading">{t.emergency.band}</h2><p class="mt-3 max-w-[46ch]">{t.emergency.bandText} {site.emergency.open247 && t.emergency.clinic}</p></div>
+      <ul class="flex gap-10">
+        {site.emergency.numbers.map((e) => <li><a href={`tel:${e.number}`} class="block hover:underline hover:decoration-apricot hover:decoration-2 hover:underline-offset-4"><strong class="block text-[3.6rem] leading-none font-light text-apricot">{e.number}</strong><span class="mt-2 block text-[0.92rem]">{pick(e.label, locale)}</span></a></li>)}
+      </ul>
+    </div>
+  </section>
+</Base>

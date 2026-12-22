@@ -1,0 +1,25 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import type { Locale } from '../config/site';
+import { pick, useTexts } from '../lib/i18n';
+import { requestHref } from '../lib/routes';
+import WeekStrip from './WeekStrip.astro';
+interface Props { doctor: CollectionEntry<'doctors'>; locale: Locale; specialty?: string; level?: 2 | 3; bare?: boolean; }
+const { doctor, locale, specialty, level = 2, bare } = Astro.props;
+const { name, note, languages, week, photo } = doctor.data;
+const t = useTexts(locale);
+const Title = `h${level}` as 'h2' | 'h3';
+const join = locale === 'ar' ? '، ' : ', ';
+---
+<div class="grid items-center gap-x-10 gap-y-4 py-6 lg:grid-cols-[1fr_minmax(20rem,27rem)]">
+  <div class="flex items-center gap-5">
+    {photo && <Image src={photo} alt="" width={160} height={160} class="size-20 shrink-0 rounded-full object-cover" />}
+    <div>
+      <Title class="text-[clamp(1.35rem,1.9vw,1.8rem)]"><a href={requestHref(locale, { specialite: doctor.data.specialty.id, medecin: doctor.id })} class="decoration-apricot decoration-3 underline-offset-[0.25em] hover:underline">{pick(name, locale)}</a></Title>
+      <p class="mt-1">{specialty && <span class="font-medium">{specialty}. </span>}{pick(note, locale)}</p>
+      <p class="text-[0.92rem] text-slate">{t.doctors.speaks} {languages.map((l) => t.languages[l]).join(join)}</p>
+    </div>
+  </div>
+  <WeekStrip week={week} locale={locale} bare={bare} />
+</div>

@@ -1,0 +1,59 @@
+---
+/** The request as a sentence. Works without JavaScript: it is a plain form that opens the request page. */
+import { site, type Locale } from '../config/site';
+import { getList } from '../lib/content';
+import { pick, useTexts } from '../lib/i18n';
+import { href } from '../lib/routes';
+import { periods } from '../lib/schedule';
+import { sentenceParts } from '../lib/sentence';
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const t = useTexts(locale);
+const specialties = await getList('specialties');
+const doctors = await getList('doctors');
+const settings = { timeZone: site.timeZone, closedDates: site.closedDates, consultations: site.consultations, weeks: Object.fromEntries(specialties.map((s) => [s.id, doctors.filter((d) => d.data.specialty.id === s.id).map((d) => d.data.week)])) };
+const fields = {
+  who: { name: 'specialite', options: specialties.map((s) => [s.id, pick(s.data.asked, locale)]) },
+  when: { name: 'quand', options: periods.map((p) => [p, t.sentence.when[p]]) },
+  moment: { name: 'moment', options: (['am', 'pm', 'any'] as const).map((m) => [m, t.sentence.moment[m]]) },
+};
+---
+<form id="sentence" action={href('appointment', locale)} data-settings={JSON.stringify(settings)}>
+  <p class="text-sentence leading-[1.55] font-light tracking-[-0.02em] text-petrol rtl:tracking-normal">
+    {sentenceParts(t.sentence.text).map((part) => part.blank ? <span class="whitespace-nowrap"><select name={fields[part.blank].name} aria-label={t.sentence.labels[part.blank]} class="blank answer">{fields[part.blank].options.map(([value, label]) => <option value={value}>{label}</option>)}</select>{part.text}</span> : <span>{part.text}</span>)}
+  </p>
+  <div class="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
+    <button class="btn min-w-44">{t.home.submit}</button>
+    <p class="max-w-[30ch] text-[0.95rem]">{t.home.note}</p>
+  </div>
+</form>
+<style>
+  .answer {
+    field-sizing: content; appearance: none; max-width: calc(100% - 0.4em); padding: 0 1.05em 0.02em 0; font-size: 1em; line-height: 1.3; letter-spacing: inherit; background: transparent no-repeat;
+    background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(-45deg, transparent 50%, currentColor 50%);
+    background-size: 0.2em 0.2em; background-position: right 0.42em top 60%, right 0.22em top 60%;
+  }
+  :global([dir='rtl']) .answer { padding: 0 0 0.02em 1.05em; background-position: left 0.22em top 60%, left 0.42em top 60%; }
+  .answer:hover { background-color: var(--color-apricot-light); }
+  .answer option { font-size: 1rem; background: var(--color-ground); color: var(--color-petrol-dark); }
+</style>
+<script>
+  import { halvesIn, nowAt, type Half, type Period } from '../lib/schedule';
+  // Weeks and moments without any consultation are switched off, so the sentence is always possible.
+  const form = document.querySelector<HTMLFormElement>('#sentence')!;
+  const settings = JSON.parse(form.dataset.settings!);
+  const [who, when, moment] = ['specialite', 'quand', 'moment'].map((name) => form.elements.namedItem(name) as HTMLSelectElement) as [HTMLSelectElement, HTMLSelectElement, HTMLSelectElement];
+  function limit(select: HTMLSelectElement, possible: (value: string) => boolean) {
+    for (const option of select.options) option.disabled = !possible(option.value);
+    if (select.selectedOptions[0]?.disabled) select.value = [...select.options].find((o) => !o.disabled)!.value;
+  }
+  function update() {
+    const now = nowAt(settings.timeZone);
+    const halves = (period: string) => halvesIn(period as Period, settings.weeks[who.value], settings, now);
+    limit(when, (value) => halves(value).size > 0);
+    limit(moment, (value) => value === 'any' || halves(when.value).has(value as Half));
+  }
+  form.addEventListener('change', update);
+  addEventListener('pageshow', update);
+  update();
+</script>

@@ -1,0 +1,49 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Address from '../../components/Address.astro';
+import ContactLinks from '../../components/ContactLinks.astro';
+import Hours from '../../components/Hours.astro';
+import MapFrame from '../../components/MapFrame.astro';
+import cover from '../../assets/photos/couloir.jpg';
+import { site, type Locale } from '../../config/site';
+import { getList } from '../../lib/content';
+import { pick, useTexts } from '../../lib/i18n';
+import { href, localePaths } from '../../lib/routes';
+export const getStaticPaths = localePaths;
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const t = useTexts(locale);
+const faq = await getList('faq');
+const faqData = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((q) => ({ '@type': 'Question', name: pick(q.data.question, locale), acceptedAnswer: { '@type': 'Answer', text: pick(q.data.answer, locale) } })) };
+---
+<Base locale={locale} page="info" image={cover}>
+  {site.sections.faq && <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(faqData).replace(/</g, '\\u003c')} />}
+  <div class="grid items-end bg-apricot-light md:grid-cols-[1fr_auto]">
+    <div class="px-gutter py-10 lg:py-16"><h1 class="max-w-[12ch] text-title">{t.info.title}</h1><p class="mt-4 max-w-[36ch] text-lead">{t.info.intro}</p></div>
+    <Picture src={cover} alt={t.info.photoAlt} formats={['avif', 'webp']} widths={[420, 780, 1200]} sizes="(min-width: 48rem) 40vw, 100vw" loading="eager" pictureAttributes={{ class: 'block h-64 md:h-full md:min-h-88 md:w-[clamp(20rem,38vw,44rem)]' }} class="h-full w-full object-cover object-[50%_30%]" />
+  </div>
+
+  <div class="max-w-[78rem] px-gutter pb-section">
+    <section class="part"><h2 class="text-heading">{t.info.hours}</h2><div><div class="text-lead"><Hours locale={locale} /></div><p class="mt-3"><a class="link" href={href('doctors', locale)}>{t.info.hoursNote}</a></p></div></section>
+    <section class="part"><h2 class="text-heading">{t.info.contact}</h2><div><ContactLinks locale={locale} /></div></section>
+    <section class="part" id="acces"><h2 class="text-heading">{t.info.access}</h2>
+      <div><div class="text-lead"><Address locale={locale} /></div><ul class="mt-4 mb-6 grid gap-1.5">{t.info.accessList.map((item) => <li>{item}</li>)}</ul><MapFrame locale={locale} /></div>
+    </section>
+    <section class="part"><h2 class="text-heading">{t.info.bring}</h2><ul class="grid gap-x-10 sm:grid-cols-2">{t.info.bringList.map((item) => <li class="border-b border-mist-dark py-2.5">{item}</li>)}</ul></section>
+    <section class="part"><h2 class="text-heading">{t.info.pay}</h2><p class="max-w-[58ch]">{t.info.payText}</p></section>
+    <section class="part"><h2 class="text-heading">{t.info.stay}</h2><p class="max-w-[58ch]">{t.info.stayText}</p></section>
+    {site.sections.faq && (
+      <section class="mt-section" id="questions">
+        <h2 class="text-title">{t.info.faq}</h2>
+        <div class="mt-8 border-t-3 border-petrol">
+          {faq.map((q) => <details class="group border-b border-mist-dark"><summary class="flex min-h-16 list-none items-center justify-between gap-6 py-4 text-lead text-petrol [&::-webkit-details-marker]:hidden">{pick(q.data.question, locale)}<span aria-hidden="true" class="relative size-5 shrink-0 before:absolute before:inset-x-0 before:top-1/2 before:h-0.5 before:-translate-y-1/2 before:bg-petrol after:absolute after:inset-y-0 after:left-1/2 after:w-0.5 after:-translate-x-1/2 after:bg-petrol group-open:after:hidden"></span></summary><p class="max-w-[62ch] pb-6">{pick(q.data.answer, locale)}</p></details>)}
+        </div>
+      </section>
+    )}
+  </div>
+</Base>
+<style>
+  .part { display: grid; gap: 1rem 3rem; padding-block: 2.5rem; border-bottom: 1px solid var(--color-mist-dark); }
+  @media (min-width: 64rem) { .part { grid-template-columns: 1fr 1.7fr; padding-block: 3.25rem; } }
+</style>

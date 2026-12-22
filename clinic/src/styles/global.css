@@ -1,0 +1,45 @@
+@import 'tailwindcss';
+@import './theme.css';
+
+@layer base {
+  html { background: var(--color-ground); color: var(--color-petrol-dark); font-family: var(--font-text); font-size: 112.5%; line-height: 1.6; font-weight: 350; scroll-padding-block: 5rem 6rem; -webkit-text-size-adjust: 100%; }
+  html[lang='ar'] { line-height: 1.85; }
+  body { min-height: 100dvh; }
+  h1, h2, h3 { color: var(--color-petrol); font-weight: 300; line-height: 1.14; letter-spacing: -0.025em; text-wrap: balance; }
+  html[lang='ar'] :is(h1, h2, h3), [lang='ar'] :is(h1, h2, h3) { line-height: 1.45; letter-spacing: 0; }
+  .on-dark :is(h1, h2, h3) { color: inherit; }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--color-apricot); color: var(--color-petrol-dark); }
+  :focus-visible { outline: 3px solid var(--focus, var(--color-petrol)); outline-offset: 3px; }
+  .on-dark { --focus: var(--color-apricot); }
+  button, select, summary, label { cursor: pointer; }
+  /* An element switched off by a script always stays hidden, whatever its layout class. */
+  [hidden] { display: none !important; }
+}
+
+@utility btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem;
+  padding: 0.65rem 1.6rem; border-radius: var(--radius-control); font-weight: 500; text-align: center;
+  background: var(--color-petrol); color: var(--color-ground); transition: background-color 0.15s;
+  &:hover { background: var(--color-petrol-dark); }
+}
+@utility btn-warm { background: var(--color-apricot); color: var(--color-petrol-dark); &:hover { background: var(--color-apricot-light); } }
+@utility btn-quiet { background: var(--color-mist); color: var(--color-petrol-dark); &:hover { background: var(--color-mist-dark); } }
+@utility link {
+  font-weight: 500; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.3em;
+  text-decoration-color: var(--color-apricot);
+  &:hover { text-decoration-color: currentColor; }
+}
+@utility field {
+  width: 100%; min-height: 3.5rem; padding: 0.65rem 1rem; border: 1.5px solid var(--color-slate);
+  border-radius: var(--radius-control); background: var(--color-ground); color: inherit; font: inherit;
+  &[aria-invalid='true'] { border-color: var(--color-alert); border-width: 2px; }
+}
+/* An answer inside the sentence. */
+@utility blank {
+  border-bottom: 3px solid var(--color-apricot); color: var(--color-petrol); font-weight: 500; text-align: start;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

@@ -1,0 +1,11 @@
+---
+import { site, type Locale } from '../config/site';
+import { pick } from '../lib/i18n';
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const a = site.address;
+const comma = locale === 'ar' ? '، ' : ', ';
+---
+<address class="not-italic">
+  {pick(a.street, locale)}<br />{pick(a.district, locale)}{comma}{locale === 'en' ? `${pick(a.city, locale)} ${a.postalCode}` : `${a.postalCode} ${pick(a.city, locale)}`}
+</address>

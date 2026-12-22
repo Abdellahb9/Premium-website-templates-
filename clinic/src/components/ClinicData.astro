@@ -1,0 +1,35 @@
+---
+/** Structured data read by search engines. Built from config/site.ts and the content files. */
+import { site, type Locale } from '../config/site';
+import { getList } from '../lib/content';
+import { schemaHours } from '../lib/dates';
+import { pick } from '../lib/i18n';
+import { href } from '../lib/routes';
+interface Props { locale: Locale; image: string; }
+const { locale, image } = Astro.props;
+const absolute = (path: string) => new URL(path, site.url).href;
+const specialties = await getList('specialties');
+const data = {
+  '@context': 'https://schema.org',
+  '@type': 'MedicalClinic',
+  '@id': absolute(href('home', site.locales[0]!)) + '#clinic',
+  name: pick(site.name, locale),
+  url: absolute(href('home', locale)),
+  image,
+  medicalSpecialty: specialties.flatMap((s) => (s.data.schema ? [`https://schema.org/${s.data.schema}`] : [])),
+  currenciesAccepted: site.currency,
+  email: site.contact.email || undefined,
+  telephone: site.contact.phone ?? undefined,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: pick(site.address.street, locale),
+    addressLocality: pick(site.address.city, locale),
+    postalCode: site.address.postalCode,
+    addressCountry: site.address.country,
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: site.map.lat, longitude: site.map.lng },
+  openingHoursSpecification: schemaHours(),
+  sameAs: Object.values(site.social).filter(Boolean),
+};
+---
+<script is:inline type="application/ld+json" set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />

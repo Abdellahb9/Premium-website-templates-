@@ -1,0 +1,301 @@
+---
+/** The appointment request, one question at a time. It never asks about health. */
+import { site, type Locale } from '../config/site';
+import { getList } from '../lib/content';
+import { weekText } from '../lib/dates';
+import { intlLocale, pick, useTexts } from '../lib/i18n';
+import { periods } from '../lib/schedule';
+import { sentenceParts } from '../lib/sentence';
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const t = useTexts(locale);
+const r = t.request;
+const specialties = await getList('specialties');
+const doctors = await getList('doctors');
+const settings = {
+  timeZone: site.timeZone, closedDates: site.closedDates, consultations: site.consultations, whatsapp: site.contact.whatsapp, email: site.contact.email,
+  language: intlLocale(locale), clinic: pick(site.name, locale), texts: r, sentence: t.sentence,
+  specialties: Object.fromEntries(specialties.map((s) => [s.id, { name: pick(s.data.name, locale), asked: pick(s.data.asked, locale) }])),
+  doctors: Object.fromEntries(doctors.map((d) => [d.id, { name: pick(d.data.name, locale), specialty: d.data.specialty.id, week: d.data.week, days: weekText(d.data.week, locale) }])),
+};
+const empty = { who: t.sentence.whoEmpty, when: t.sentence.whenEmpty, moment: t.sentence.momentEmpty };
+---
+<p id="told" class="mt-4 text-sentence leading-[1.5] font-light tracking-[-0.02em] text-petrol rtl:tracking-normal">
+  {sentenceParts(t.sentence.text).map((part) => part.blank ? <span><a data-blank={part.blank} class="told">{empty[part.blank]}</a>{part.text}</span> : <span>{part.text}</span>)}
+</p>
+
+<form id="request" novalidate data-settings={JSON.stringify(settings)} class="mt-10 border-t-3 border-petrol pt-6">
+  <p id="progress" hidden class="text-slate"></p>
+
+  <fieldset data-step="1"><legend tabindex="-1"><h2>{r.steps.specialty}</h2></legend>
+    <div class="grid gap-3 sm:grid-cols-2">
+      {specialties.map((s) => <label class="choice"><input type="radio" name="specialty" value={s.id} aria-describedby="error-1" /><span><strong>{pick(s.data.name, locale)}</strong><small>{pick(s.data.summary, locale)}</small></span></label>)}
+    </div>
+    <p id="error-1" role="alert" class="error"></p>
+  </fieldset>
+
+  <fieldset data-step="2"><legend tabindex="-1"><h2>{r.steps.doctor}</h2></legend>
+    <div class="grid gap-3">
+      <label class="choice"><input type="radio" name="doctor" value="any" aria-describedby="error-2" /><span><strong>{r.anyDoctor}</strong><small>{r.anyDoctorNote}</small></span></label>
+      {doctors.map((d) => <label class="choice" data-specialty={d.data.specialty.id}><input type="radio" name="doctor" value={d.id} aria-describedby="error-2" /><span><strong>{pick(d.data.name, locale)}</strong><small>{pick(d.data.note, locale)}<br />{weekText(d.data.week, locale)}</small></span></label>)}
+    </div>
+    <p id="error-2" role="alert" class="error"></p>
+  </fieldset>
+
+  <fieldset data-step="3"><legend tabindex="-1"><h2>{r.steps.time}</h2></legend>
+    <p id="consults" class="-mt-2 mb-6"></p>
+    <div class="grid gap-x-10 gap-y-8 lg:grid-cols-2">
+      <div role="radiogroup" aria-labelledby="period-title"><h3 id="period-title" class="group-title">{r.period}</h3><div class="grid gap-3">
+        {periods.map((p) => <label class="choice"><input type="radio" name="period" value={p} aria-describedby="error-3" /><span><strong class="first-letter:uppercase">{t.sentence.when[p]}</strong><small data-note={p}></small></span></label>)}
+      </div></div>
+      <div role="radiogroup" aria-labelledby="moment-title"><h3 id="moment-title" class="group-title">{r.moment}</h3><div class="grid gap-3">
+        {(['am', 'pm', 'any'] as const).map((m) => <label class="choice"><input type="radio" name="moment" value={m} aria-describedby="error-3" /><span><strong class="first-letter:uppercase">{t.sentence.moment[m]}</strong>{m !== 'any' && <small><span dir="ltr">{site.consultations[m].start} – {site.consultations[m].end}</span><span data-note={m}></span></small>}</span></label>)}
+      </div></div>
+    </div>
+    <p id="error-3" role="alert" class="error"></p>
+  </fieldset>
+
+  <fieldset data-step="4"><legend tabindex="-1"><h2>{r.steps.contact}</h2></legend>
+    <div class="grid gap-x-10 gap-y-6 lg:grid-cols-2">
+      <div class="grid content-start gap-6">
+        <div role="radiogroup" aria-labelledby="patient-title"><h3 id="patient-title" class="group-title">{r.forWho}</h3><div class="flex flex-wrap gap-3">{Object.entries(r.patients).map(([key, label], i) => <label class="choice small"><input type="radio" name="patient" value={key} checked={i === 0} /><span>{label}</span></label>)}</div></div>
+        <div><label for="name">{r.name}</label><input class="field" id="name" name="name" autocomplete="name" maxlength="80" required aria-describedby="name-error" /><p id="name-error" class="error"></p></div>
+        <div><label for="phone">{r.phone}</label><input class="field text-start" type="tel" id="phone" name="phone" autocomplete="tel" maxlength="24" dir="ltr" required aria-describedby="phone-hint phone-error" /><p id="phone-hint" class="mt-1 text-[0.92rem] text-slate">{r.phoneHint}</p><p id="phone-error" class="error"></p></div>
+      </div>
+      <div class="self-start rounded-ee-[4rem] bg-apricot-light p-7"><h3 class="text-[1.15rem] font-medium tracking-normal">{r.privacyTitle}</h3><p class="mt-2">{r.privacy}</p></div>
+    </div>
+  </fieldset>
+
+  <div id="actions" hidden class="mt-8 flex flex-wrap items-center gap-3">
+    <button type="submit" value="whatsapp" id="send" class="btn">{r.submit}</button>
+    <button type="submit" id="next" class="btn min-w-44">{r.next}</button>
+    <button type="button" id="back" class="btn btn-quiet">{r.back}</button>
+    {site.contact.email && <button type="submit" value="email" id="send-mail" class="link min-h-11 px-3">{r.byEmail}</button>}
+  </div>
+</form>
+
+<section id="after" hidden tabindex="-1" aria-labelledby="after-title" class="mt-10 rounded-ee-photo bg-mist p-7 outline-none sm:p-10">
+  <h2 id="after-title" class="text-heading">{r.after.title}</h2>
+  <p id="after-text" class="mt-3 max-w-[54ch] text-lead"></p>
+  <p class="mt-2 max-w-[54ch]">{r.after.then}</p>
+  <p class="mt-6">{r.after.blocked}</p>
+  <p class="flex flex-wrap gap-x-6" style="--color-apricot: var(--color-petrol)">
+    <a id="after-whatsapp" class="link inline-flex min-h-11 items-center" target="_blank" rel="noopener">{r.after.open}</a>
+    {site.contact.email && <a id="after-email" class="link inline-flex min-h-11 items-center">{r.after.mail}</a>}
+    <button type="button" id="after-copy" class="link min-h-11">{r.after.copy}</button>
+    <span id="after-copied" role="status" class="inline-flex min-h-11 items-center"></span>
+  </p>
+  <pre id="after-message" tabindex="0" class="mt-4 border-s-4 border-petrol ps-4 font-text whitespace-pre-wrap"></pre>
+</section>
+<noscript><p class="mt-6 text-lead">{r.noscript} {site.contact.email}</p></noscript>
+
+<style>
+  .told { padding-bottom: 0.04em; border-bottom: 3px dashed var(--color-mist-dark); color: var(--color-slate); }
+  .told[data-filled] { border-bottom: 3px solid var(--color-apricot); color: var(--color-petrol); font-weight: 500; }
+  .told[data-filled]:hover { background: var(--color-apricot-light); }
+  legend { margin-block: 0.25rem 1.5rem; outline: none; color: var(--color-petrol); font-size: var(--text-heading); font-weight: 300; line-height: 1.25; }
+  legend h2 { text-wrap: wrap; }
+  fieldset + fieldset { margin-top: 3rem; }
+  form[data-ready] fieldset { margin-top: 0; }
+  .group-title { margin-bottom: 0.75rem; font-size: 1.05rem; font-weight: 500; letter-spacing: 0; }
+  div > label:not(.choice) { display: block; margin-bottom: 0.4rem; font-weight: 500; }
+  .choice { position: relative; display: flex; align-items: center; min-height: 4.25rem; gap: 1rem; padding: 0.75rem 1.1rem; border-radius: var(--radius-control); background: var(--color-mist); }
+  .choice:hover { background: var(--color-mist-dark); }
+  .choice strong { display: block; font-weight: 500; }
+  .choice small { display: block; font-size: 0.9rem; line-height: 1.5; }
+  .choice.small { min-height: 3.25rem; padding-block: 0.4rem; }
+  .choice input { flex: none; width: 1.35rem; height: 1.35rem; appearance: none; border: 2px solid var(--color-petrol); border-radius: 50%; background: var(--color-ground); }
+  .choice input:checked { border: 0.42rem solid var(--color-apricot); background: var(--color-petrol-dark); }
+  .choice:has(:checked) { background: var(--color-petrol); color: var(--color-ground); }
+  .choice:has(:focus-visible) { outline: 3px solid var(--color-petrol); outline-offset: 3px; }
+  .choice input:focus-visible { outline: none; }
+  .choice:has(:disabled) { background: none; box-shadow: inset 0 0 0 1.5px var(--color-mist-dark); color: var(--color-slate); cursor: not-allowed; }
+  .choice input:disabled { border-color: var(--color-mist-dark); }
+  .error { color: var(--color-alert); font-weight: 500; }
+  .error:not(:empty) { margin-top: 0.75rem; }
+</style>
+
+<script>
+  import { mailLink, whatsappLink } from '../lib/message';
+  import { halvesIn, nowAt, rangeOf, type Half, type Period, type Week } from '../lib/schedule';
+
+  const form = document.querySelector<HTMLFormElement>('#request')!;
+  const settings = JSON.parse(form.dataset.settings!);
+  const texts = settings.texts;
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const fieldsets = [...form.querySelectorAll<HTMLElement>('fieldset')];
+  const radios = (name: string) => [...form.querySelectorAll<HTMLInputElement>(`[name="${name}"]`)];
+  const value = (name: string) => radios(name).find((r) => r.checked)?.value ?? '';
+  const choose = (name: string, wanted: string | null) => { const radio = radios(name).find((r) => r.value === wanted && !r.disabled); if (radio) radio.checked = true; return Boolean(radio); };
+  const now = () => nowAt(settings.timeZone);
+  const shortDate = (date: string) => new Intl.DateTimeFormat(settings.language, { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(`${date}T12:00:00Z`));
+  const rangeText = (period: Period) => { const { from, to } = rangeOf(period, now()); return from === to ? shortDate(from) : texts.range.replace('{from}', shortDate(from)).replace('{to}', shortDate(to)); };
+  const doctor = () => settings.doctors[value('doctor')] as { name: string; days: string; week: Week } | undefined;
+  const weeks = (): Week[] => doctor() ? [doctor()!.week] : Object.values<{ specialty: string; week: Week }>(settings.doctors).filter((d) => d.specialty === value('specialty')).map((d) => d.week);
+  let step = 1;
+
+  /** Keeps the choices consistent: doctors of the specialty, weeks and moments with consultations. */
+  function update() {
+    const specialty = value('specialty');
+    for (const label of form.querySelectorAll<HTMLElement>('[data-specialty]')) {
+      label.hidden = label.dataset.specialty !== specialty;
+      if (label.hidden) label.querySelector('input')!.checked = false;
+    }
+    let dropped = false;
+    const limit = (name: string, possible: (v: string) => boolean) => {
+      for (const radio of radios(name)) {
+        radio.disabled = !possible(radio.value);
+        if (radio.disabled && radio.checked) { radio.checked = false; dropped = true; }
+      }
+    };
+    if (specialty) {
+      const halves = (period: string) => halvesIn(period as Period, weeks(), settings, now());
+      limit('period', (p) => halves(p).size > 0);
+      const period = value('period') || 'any';
+      limit('moment', (m) => m === 'any' || halves(period).has(m as Half));
+      for (const note of form.querySelectorAll<HTMLElement>('[data-note]')) {
+        const key = note.dataset.note!;
+        const off = note.closest('label')!.querySelector('input')!.disabled;
+        note.textContent = key === 'am' || key === 'pm' ? (off ? `, ${texts.noConsultation}` : '') : off ? texts.noConsultation : key === 'any' ? '' : rangeText(key as Period);
+      }
+    }
+    $('consults').textContent = doctor() ? texts.consults.replace('{name}', doctor()!.name).replace('{days}', doctor()!.days) : '';
+
+    const s = settings.sentence;
+    const told: Record<string, string> = {
+      who: specialty ? settings.specialties[specialty].asked + (doctor() ? ` (${doctor()!.name})` : '') : '',
+      when: value('period') && s.when[value('period')],
+      moment: value('moment') && s.moment[value('moment')],
+    };
+    for (const blank of document.querySelectorAll<HTMLElement>('[data-blank]')) {
+      const answer = told[blank.dataset.blank!];
+      blank.textContent = answer || s[`${blank.dataset.blank}Empty`];
+      blank.toggleAttribute('data-filled', Boolean(answer));
+      if (answer) { blank.setAttribute('href', '#request'); blank.title = s.edit.replace('{answer}', answer); }
+      else { blank.removeAttribute('href'); blank.removeAttribute('title'); }
+    }
+    return dropped;
+  }
+
+  function show(to: number, { focus = true, push = true } = {}) {
+    step = to;
+    fieldsets.forEach((fieldset, i) => (fieldset.hidden = i + 1 !== step));
+    $('progress').textContent = texts.progress.replace('{step}', String(step)).replace('{total}', String(fieldsets.length));
+    $('back').hidden = step === 1;
+    $('next').hidden = step === fieldsets.length;
+    for (const id of ['send', 'send-mail']) if ($(id)) $(id).hidden = step !== fieldsets.length;
+    $('after').hidden = true;
+    if (push) history.pushState({ step }, '');
+    if (focus) {
+      const legend = fieldsets[step - 1]!.querySelector('legend')!;
+      legend.focus({ preventScroll: true });
+      if (form.getBoundingClientRect().top < 0) form.scrollIntoView();
+    }
+  }
+
+  const fieldError = (id: string, message: string) => {
+    $(`${id}-error`).textContent = message;
+    if (message) $(id).setAttribute('aria-invalid', 'true'); else $(id).removeAttribute('aria-invalid');
+    return message;
+  };
+  const checks: Record<string, () => string> = {
+    name: () => ($<HTMLInputElement>('name').value.trim() ? '' : texts.errors.name),
+    phone: () => (/^\d{9,15}$/.test($<HTMLInputElement>('phone').value.replace(/[\s().+-]/g, '')) ? '' : texts.errors.phone),
+  };
+  /** Checks one step, shows what is missing and puts the focus there. */
+  function valid(number: number) {
+    if (number === 4) {
+      const wrong = Object.keys(checks).filter((id) => fieldError(id, checks[id]!()));
+      if (wrong[0]) $(wrong[0]).focus();
+      return wrong.length === 0;
+    }
+    const names = number === 3 ? ['period', 'moment'] : [number === 1 ? 'specialty' : 'doctor'];
+    const missing = names.filter((name) => !value(name));
+    $(`error-${number}`).textContent = missing.map((name) => texts.errors[name]).join(' ');
+    if (missing[0]) radios(missing[0]).find((r) => !r.disabled && !r.closest<HTMLElement>('label')!.hidden)?.focus();
+    return missing.length === 0;
+  }
+
+  form.addEventListener('change', (event) => {
+    const dropped = update();
+    if ((event.target as HTMLInputElement).type === 'radio') $('after').hidden = true;
+    if (step < 4) $(`error-${step}`).textContent = step === 3 && dropped ? texts.errors.impossible : '';
+  });
+  for (const id of Object.keys(checks)) $(id).addEventListener('input', () => { if ($(id).hasAttribute('aria-invalid')) fieldError(id, checks[id]!()); });
+  $('back').addEventListener('click', () => show(step - 1));
+  $('told').addEventListener('click', (event) => {
+    const blank = (event.target as HTMLElement).closest<HTMLElement>('[data-blank][href]');
+    if (!blank) return;
+    event.preventDefault();
+    show(blank.dataset.blank === 'who' ? 1 : 3);
+  });
+  addEventListener('popstate', (event) => { if (event.state?.step) show(event.state.step, { push: false }); });
+
+  function message() {
+    const m = texts.message;
+    const colon = document.documentElement.lang === 'fr' ? ' : ' : ': ';
+    const line = (label: string, content: string) => `${label}${colon}${content}`;
+    const s = settings.sentence;
+    const period = value('period') as Period;
+    return [
+      m.hello.replace('{name}', settings.clinic), '',
+      line(m.specialty, settings.specialties[value('specialty')].name),
+      line(m.doctor, doctor()?.name ?? texts.anyDoctor),
+      line(m.period, period === 'any' ? s.when.any : `${s.when[period]} (${rangeText(period)})`),
+      line(m.moment, s.moment[value('moment')]), '',
+      line(m.patient, texts.patients[value('patient')]),
+      line(m.name, $<HTMLInputElement>('name').value.trim()), line(m.phone, $<HTMLInputElement>('phone').value.trim()),
+    ].join('\n');
+  }
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (step < 4) { if (valid(step)) show(step + 1); return; }
+    // An earlier answer may have expired while the page stayed open.
+    update();
+    const incomplete = [1, 2, 3].find((n) => !valid(n));
+    if (incomplete) { show(incomplete); valid(incomplete); return; }
+    if (!valid(4)) { $('after').hidden = true; return; }
+
+    const text = message();
+    const whatsapp = whatsappLink(text, settings.whatsapp);
+    const mail = mailLink(settings.email, texts.message.subject.replace('{specialty}', settings.specialties[value('specialty')].name), text);
+    const byEmail = (event.submitter as HTMLButtonElement | null)?.value === 'email';
+    $<HTMLAnchorElement>('after-whatsapp').href = whatsapp;
+    const mailAnchor = document.getElementById('after-email') as HTMLAnchorElement | null;
+    if (mailAnchor) mailAnchor.href = mail;
+    $('after-message').textContent = text;
+    $('after-text').textContent = byEmail ? texts.after.email : texts.after.whatsapp;
+    $('after-copied').textContent = '';
+    $('after').hidden = false;
+    if (byEmail) location.href = mail;
+    else window.open(whatsapp, '_blank', 'noopener');
+    $('after').focus();
+  });
+
+  $('after-copy').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText($('after-message').textContent!);
+      $('after-copied').textContent = texts.after.copied;
+    } catch {
+      $('after-copied').textContent = texts.after.copyFailed;
+    }
+  });
+
+  // Answers that came from the sentence, a specialty page or a doctor's name.
+  const asked = new URLSearchParams(location.search);
+  if (choose('specialty', asked.get('specialite'))) {
+    update();
+    const known = settings.doctors[asked.get('medecin') ?? '']?.specialty === asked.get('specialite') && choose('doctor', asked.get('medecin'));
+    update();
+    if (choose('period', asked.get('quand'))) update();
+    choose('moment', asked.get('moment'));
+    step = known ? 3 : 2;
+  }
+  update();
+  form.dataset.ready = '';
+  $('progress').hidden = false;
+  $('actions').hidden = false;
+  show(step, { focus: false, push: false });
+  history.replaceState({ step }, '');
+</script>

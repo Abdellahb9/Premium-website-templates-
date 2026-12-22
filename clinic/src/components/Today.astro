@@ -1,0 +1,67 @@
+---
+/** Who consults on a day. Opens on today at the clinic, or on the next working day. */
+import { site, type Locale } from '../config/site';
+import { getList } from '../lib/content';
+import { dayName } from '../lib/dates';
+import { fill, pick, useTexts } from '../lib/i18n';
+import { href, requestHref } from '../lib/routes';
+import { dayKeys } from '../lib/schedule';
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const t = useTexts(locale);
+const doctors = await getList('doctors');
+const names = new Map((await getList('specialties')).map((s) => [s.id, pick(s.data.name, locale)]));
+/** When the last consultation of each day ends. */
+const ends = dayKeys.map((key) => site.consultations[doctors.some((d) => d.data.week[key]?.includes('pm')) ? 'pm' : 'am'].end);
+const onDay = dayKeys.map((_, i) => fill(t.home.today.onDay, { day: dayName(i + 1, locale) }));
+---
+<section id="today" class="bg-mist px-gutter py-section" data-zone={site.timeZone} data-ends={JSON.stringify(ends)} data-closed={JSON.stringify(site.closedDates)} data-texts={JSON.stringify({ today: t.home.today.today, tomorrow: t.home.today.tomorrow, onDay })}>
+  <div class="max-w-[78rem]">
+    <h2 class="text-title" aria-live="polite">{t.home.today.title} <span data-label class="blank">{onDay[0]}</span></h2>
+    <div role="group" aria-label={t.home.today.choose} data-days hidden class="mt-7 flex flex-wrap gap-2">
+      {dayKeys.map((_, i) => <button type="button" data-day={i} aria-pressed={i === 0 ? 'true' : 'false'} class="min-h-11 rounded-control border-[1.5px] border-petrol px-4 first-letter:uppercase aria-pressed:bg-petrol aria-pressed:text-ground">{dayName(i + 1, locale)}</button>)}
+    </div>
+    {dayKeys.map((key, i) => (
+      <div data-panel={i} hidden={i !== 0} class="mt-10 grid gap-x-12 gap-y-10 md:grid-cols-2">
+        {(['am', 'pm'] as const).map((half) => {
+          const present = doctors.filter((d) => d.data.week[key]?.includes(half));
+          return present.length > 0 && (
+            <div>
+              <h3 class="flex items-baseline gap-3 text-heading">{t.week[`${half}Short`]} <span dir="ltr" class="text-[1rem] tracking-normal text-petrol-dark tabular-nums">{site.consultations[half].start} – {site.consultations[half].end}</span></h3>
+              <ul class="mt-3 border-t-3 border-petrol">
+                {present.map((d) => <li class="border-b border-mist-dark"><a href={requestHref(locale, { specialite: d.data.specialty.id, medecin: d.id })} class="flex min-h-13 flex-wrap items-center justify-between gap-x-4 py-2 decoration-petrol decoration-2 underline-offset-4 hover:underline"><span class="font-medium">{pick(d.data.name, locale)}</span><span>{names.get(d.data.specialty.id)}</span></a></li>)}
+              </ul>
+            </div>
+          );
+        })}
+      </div>
+    ))}
+    <p class="mt-8"><a class="link inline-flex min-h-11 items-center" style="--color-apricot: var(--color-petrol)" href={href('doctors', locale)}>{t.home.today.all}</a></p>
+  </div>
+</section>
+<script>
+  import { addDays, nowAt } from '../lib/schedule';
+  const section = document.querySelector<HTMLElement>('#today')!;
+  const texts = JSON.parse(section.dataset.texts!);
+  const closed: string[] = JSON.parse(section.dataset.closed!);
+  const now = nowAt(section.dataset.zone!);
+  const dayOf = (date: string) => new Date(`${date}T12:00:00Z`).getUTCDay();
+  // Once the last consultation of the day is over, the visitor is planning for the next day.
+  const ends: string[] = JSON.parse(section.dataset.ends!);
+  const clock = `${String(Math.floor(now.minutes / 60)).padStart(2, '0')}:${String(now.minutes % 60).padStart(2, '0')}`;
+  let date = clock >= (ends[dayOf(now.date) - 1] ?? '') ? addDays(now.date, 1) : now.date;
+  for (let i = 0; i < 30 && (dayOf(date) === 0 || closed.includes(date)); i++) date = addDays(date, 1);
+  const near = date === now.date ? texts.today : date === addDays(now.date, 1) ? texts.tomorrow : '';
+  const nearDay = dayOf(date) - 1;
+  const show = (day: number) => {
+    section.querySelector('[data-label]')!.textContent = day === nearDay && near ? near : texts.onDay[day];
+    for (const panel of section.querySelectorAll<HTMLElement>('[data-panel]')) panel.hidden = panel.dataset.panel !== String(day);
+    for (const button of section.querySelectorAll<HTMLElement>('[data-day]')) button.setAttribute('aria-pressed', String(button.dataset.day === String(day)));
+  };
+  section.querySelector<HTMLElement>('[data-days]')!.hidden = false;
+  section.addEventListener('click', (event) => {
+    const day = (event.target as HTMLElement).closest<HTMLElement>('[data-day]')?.dataset.day;
+    if (day) show(Number(day));
+  });
+  show(nearDay);
+</script>

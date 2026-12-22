@@ -1,0 +1,48 @@
+/*
+ * THE LOOK OF THE SITE LIVES HERE: colours, fonts, corners, spacing.
+ * Components only use these names. Changing a value here changes it everywhere.
+ */
+
+/* One family for French, English and Arabic. Files are in src/assets/fonts. */
+@font-face {
+  font-family: 'Readex Pro';
+  src: url('../assets/fonts/readex-pro-latin-wght-normal.woff2') format('woff2-variations');
+  font-weight: 160 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Readex Pro';
+  src: url('../assets/fonts/readex-pro-arabic-wght-normal.woff2') format('woff2-variations');
+  font-weight: 160 700;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFC;
+}
+/* System font resized to match, so the page does not move while the real font loads. */
+@font-face { font-family: 'Text Fallback'; src: local('Verdana'); size-adjust: 95%; }
+
+@theme {
+  --color-*: initial;
+  --color-ground: #ffffff;       /* page ground */
+  --color-petrol: #0f4c5c;       /* side rail, actions, headings */
+  --color-petrol-dark: #0a3540;  /* text, hovered actions */
+  --color-slate: #48666e;        /* secondary text */
+  --color-mist: #e4eff0;         /* quiet areas */
+  --color-mist-dark: #b9d0d3;    /* lines */
+  --color-apricot: #f8b98b;      /* answers, main action on petrol */
+  --color-apricot-light: #fde8d8;
+  --color-alert: #b3261e;        /* form errors */
+
+  --font-text: 'Readex Pro', 'Text Fallback', sans-serif;
+
+  --radius-control: 0.75rem;     /* buttons, fields */
+  --radius-photo: clamp(5rem, 14vw, 13rem); /* the one large corner of each photo */
+
+  --spacing-rail: 17.5rem;                        /* side rail on desktop */
+  --spacing-gutter: clamp(1.25rem, 4.5vw, 5rem);  /* page side margin */
+  --spacing-section: clamp(4.5rem, 9vw, 8.5rem);  /* space between sections */
+
+  --text-sentence: clamp(1.85rem, 3.5vw, 3.6rem);
+  --text-title: clamp(2.2rem, 4.4vw, 4.25rem);
+  --text-heading: clamp(1.6rem, 2.5vw, 2.4rem);
+  --text-lead: clamp(1.15rem, 1.4vw, 1.35rem);
+}

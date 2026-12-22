@@ -1,0 +1,9 @@
+---
+import { site, type Locale } from '../config/site';
+import { pick } from '../lib/i18n';
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const logos = import.meta.glob<string>('../assets/*.{svg,png,webp}', { eager: true, query: '?url', import: 'default' });
+const logo = site.logo && logos[`../assets/${site.logo}`];
+---
+{logo ? <img src={logo} alt={pick(site.name, locale)} class="h-9 w-auto" /> : pick(site.name, locale)}

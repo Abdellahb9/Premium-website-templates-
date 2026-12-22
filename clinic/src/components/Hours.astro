@@ -1,0 +1,11 @@
+---
+import type { Locale } from '../config/site';
+import { openingHours } from '../lib/dates';
+import { useTexts } from '../lib/i18n';
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+---
+<dl class="grid grid-cols-[auto_1fr] gap-x-6 gap-y-1">
+  {openingHours(locale).map((row) => <><dt>{row.label}</dt><dd class="tabular-nums"><span dir="ltr" class="whitespace-nowrap">{row.time}</span></dd></>)}
+</dl>
+<p class="mt-1">{useTexts(locale).info.closed}</p>

@@ -1,0 +1,77 @@
+{
+  "languageName": "English", "languageShort": "EN",
+  "skip": "Skip to content",
+  "meta": {
+    "home": { "title": "doctors and appointments in Casablanca", "description": "Eight specialties in Maârif. Tell us who you would like to see and when, and a secretary calls you back to set the appointment." },
+    "specialties": { "title": "Medical specialties", "description": "General medicine, cardiology, paediatrics, maternity, dermatology, orthopaedics, surgery and imaging: what each team offers." },
+    "doctors": { "title": "Doctors and consultation days", "description": "Who sees patients on which day: the weekly board of all our doctors, morning and afternoon, with the languages they speak." },
+    "info": { "title": "Practical information and questions", "description": "Opening hours, directions, what to bring, payment, insurance and answers to the questions our patients ask most often." },
+    "appointment": { "title": "Request an appointment", "description": "Choose the specialty, the doctor and the time that suits you, then send your request by WhatsApp or email." }
+  },
+  "nav": { "label": "Main menu", "language": "Language", "home": "Home", "specialties": "Specialties", "doctors": "Doctors", "info": "Info", "infoLong": "Practical information", "appointment": "Appointment" },
+  "emergency": { "title": "Life-threatening emergency", "clinic": "Our emergency room is open day and night.", "band": "In an emergency, don’t write: call.", "bandText": "Appointment requests are only read during reception hours." },
+  "week": { "am": "morning", "pm": "afternoon", "both": "morning and afternoon", "amShort": "Morning", "pmShort": "Afternoon", "legend": "Filled: the doctor sees patients. Morning above, afternoon below." },
+  "doctorCount": { "one": "{n} doctor", "two": "{n} doctors", "few": "{n} doctors", "other": "{n} doctors" },
+  "languages": { "ar": "Arabic", "fr": "French", "en": "English", "es": "Spanish", "zgh": "Amazigh" },
+  "sentence": {
+    "text": "I would like to see {who}, {when}, {moment}.",
+    "whoEmpty": "a doctor", "whenEmpty": "one day", "momentEmpty": "at some time",
+    "when": { "this": "this week", "next": "next week", "later": "in the coming weeks", "any": "as soon as possible" },
+    "moment": { "am": "in the morning", "pm": "in the afternoon", "any": "at any time" },
+    "labels": { "who": "Specialty", "when": "Week", "moment": "Time of day" },
+    "edit": "Change: {answer}"
+  },
+  "home": {
+    "title": "Who would you like to see?",
+    "submit": "Continue",
+    "note": "A secretary calls you back to set the time.",
+    "photoAlt": "A nurse holding a patient’s hand in both of hers",
+    "today": { "onDay": "on {day}", "title": "Who is in", "today": "today", "tomorrow": "tomorrow", "choose": "Choose a day", "all": "See the whole week" },
+    "specialties": { "title": "Eight specialties, one address", "text": "Common tests are done on site. Your doctor speaks to the specialist, so you don’t have to explain everything twice." },
+    "visit": { "title": "How your visit works", "steps": [
+      { "title": "You send your request", "text": "One sentence is enough. Leave your health out of it: that is for the consultation." },
+      { "title": "We call you back", "text": "The secretary sets the time with you and tells you what to bring." },
+      { "title": "You arrive ten minutes early", "text": "Reception prepares your file and shows you to the right room." }
+    ], "photoAlt": "A nurse pushing a wheelchair through a bright waiting room" }
+  },
+  "specialties": {
+    "title": "Find the right specialty", "intro": "Not sure which one? Start with a GP, who will point you the right way.",
+    "topics": "Reasons to consult", "visit": "How the consultation goes", "bring": "What to bring", "doctors": "Who sees patients, and when", "request": "Request an appointment", "others": "Other specialties", "back": "All specialties",
+    "metaTitle": "{name} in Casablanca"
+  },
+  "doctors": {
+    "title": "Who is in, and on which day", "intro": "The weekly board. Tap a name to request an appointment with that doctor.",
+    "specialty": "Specialty", "allSpecialties": "All", "day": "Day", "allDays": "Every day", "language": "Language spoken", "allLanguages": "All",
+    "none": "No doctor matches these three choices.", "reset": "Show everyone", "speaks": "Speaks", "request": "Request an appointment with {name}"
+  },
+  "info": {
+    "title": "Before you come", "intro": "What you need to prepare your visit.",
+    "hours": "Reception hours", "hoursNote": "Each doctor’s days are on the weekly board.", "closed": "Sunday: emergencies only",
+    "access": "Getting here", "directions": "Open directions", "showMap": "Show the map", "mapNote": "The map comes from OpenStreetMap. It loads only when you ask for it.", "mapTitle": "Map: where the clinic is",
+    "accessList": ["Car park under the clinic, entrance on the side street.", "Step-free entrance, lifts to every floor.", "Drop-off point in front of reception."],
+    "bring": "What to bring", "bringList": ["Your ID card or passport", "Your insurance card", "Your current prescriptions", "Your latest test results"],
+    "pay": "Paying and claiming back", "payText": "You pay at reception after the consultation, in cash or by bank card. We give you a receipt and your completed claim form.",
+    "stay": "Hospital stays and visits", "stayText": "Family is welcome from 2 pm to 8 pm. One person can stay overnight with a child.",
+    "faq": "Your questions", "contact": "Contact us", "photoAlt": "A clinician walking down a bright corridor, reading a file"
+  },
+  "request": {
+    "title": "Request an appointment",
+    "progress": "Step {step} of {total}",
+    "back": "Back", "next": "Continue",
+    "steps": { "specialty": "Which specialty?", "doctor": "With which doctor?", "time": "When are you free?", "contact": "Who should we call back?" },
+    "anyDoctor": "The first available doctor", "anyDoctorNote": "Often the quickest choice",
+    "period": "Week", "moment": "Time of day", "range": "{from} to {to}", "noConsultation": "no consultations left",
+    "consults": "{name} sees patients: {days}.",
+    "forWho": "The appointment is for", "patients": { "me": "me", "child": "my child", "relative": "a relative" },
+    "name": "Your name", "phone": "Your phone number", "phoneHint": "For example 06 00 00 00 00",
+    "privacyTitle": "Nothing about your health, please", "privacy": "Do not write symptoms or medical history, here or on WhatsApp. You will discuss them with the doctor. This site stores nothing: your request leaves from your own app.",
+    "submit": "Continue on WhatsApp", "byEmail": "Send by email",
+    "errors": { "specialty": "Choose a specialty.", "doctor": "Choose a doctor, or the first available.", "period": "Choose a week.", "moment": "Choose a time of day.", "name": "Enter your name.", "phone": "Enter a full phone number.", "impossible": "There are no consultations at that time that week. Change the week or the time of day." },
+    "after": { "title": "One step left", "whatsapp": "WhatsApp opened with your request. Press send in WhatsApp so that it reaches us.", "email": "Your mail app opened with your request. Send the email so that it reaches us.", "then": "The appointment is set once the secretary has called you back.", "blocked": "Nothing opened?", "open": "Open WhatsApp", "mail": "Open email", "copy": "Copy the request", "copied": "Request copied", "copyFailed": "Copying did not work. Select the text below." },
+    "message": { "hello": "Hello {name}, I would like to request an appointment.", "specialty": "Specialty", "doctor": "Doctor", "period": "Week", "moment": "Time", "patient": "For", "name": "Name", "phone": "Phone", "subject": "Appointment request: {specialty}" },
+    "noscript": "This form needs JavaScript. You can also write to us:"
+  },
+  "contact": { "whatsapp": "Write on WhatsApp", "whatsappHello": "Hello {name}, I have a practical question.", "phone": "Phone", "phonePlaceholder": "number to be added", "address": "Address" },
+  "footer": { "note": "The information on this site is general and does not replace a consultation.", "by": "Website by" },
+  "notFound": { "title": "This page does not exist", "text": "The link may be old. Everything starts from the home page.", "link": "Back to the home page" }
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "delai",
+    "question": { "fr": "Quand serai-je rappelé ?", "ar": "متى ستتصلون بي؟", "en": "When will you call me back?" },
+    "answer": { "fr": "Pendant les heures d’accueil, une secrétaire vous rappelle dans la demi-journée. Votre rendez-vous n’est fixé qu’après cet appel.", "ar": "خلال أوقات الاستقبال، تتصل بك الكاتبة في غضون نصف يوم. ولا يصبح موعدك مؤكدا إلا بعد هذا الاتصال.", "en": "During reception hours, a secretary calls you within half a day. Your appointment is only set after that call." }
+  },
+  {
+    "id": "annuler",
+    "question": { "fr": "Comment annuler ou déplacer un rendez-vous ?", "ar": "كيف ألغي موعدا أو أغيره؟", "en": "How do I cancel or move an appointment?" },
+    "answer": { "fr": "Écrivez-nous sur WhatsApp ou appelez l’accueil, si possible la veille. Une autre personne pourra prendre la place.", "ar": "راسلنا على واتساب أو اتصل بالاستقبال، ويستحسن في اليوم السابق، ليستفيد شخص آخر من الموعد.", "en": "Write on WhatsApp or call reception, the day before if you can. Someone else can then take the slot." }
+  },
+  {
+    "id": "assurance",
+    "question": { "fr": "Acceptez-vous l’AMO et les mutuelles ?", "ar": "هل تقبلون التأمين الإجباري والتعاضديات؟", "en": "Do you accept AMO and private insurance?" },
+    "answer": { "fr": "Nous remplissons votre feuille de soins après chaque consultation. Pour une opération ou une hospitalisation, apportez votre carte : nous préparons la demande de prise en charge avec vous.", "ar": "نملأ ورقة العلاج بعد كل استشارة. وفي حالة العملية أو الاستشفاء، أحضر بطاقتك لنُعد معك طلب التكفل.", "en": "We fill in your claim form after each consultation. For surgery or a hospital stay, bring your card and we prepare the coverage request with you." }
+  },
+  {
+    "id": "tarifs",
+    "question": { "fr": "Puis-je connaître le tarif à l’avance ?", "ar": "هل يمكنني معرفة التعريفة مسبقا؟", "en": "Can I know the price in advance?" },
+    "answer": { "fr": "Oui. La secrétaire vous l’indique au téléphone, et les tarifs sont affichés à l’accueil. Un devis écrit est remis avant toute opération.", "ar": "نعم. تخبرك بها الكاتبة عبر الهاتف، وهي معلقة في الاستقبال. وتتسلم بيانا مكتوبا بالتكلفة قبل أي عملية.", "en": "Yes. The secretary tells you on the phone, and prices are displayed at reception. You get a written quote before any operation." }
+  },
+  {
+    "id": "resultats",
+    "question": { "fr": "Comment récupérer mes résultats ?", "ar": "كيف أحصل على نتائجي؟", "en": "How do I get my results?" },
+    "answer": { "fr": "À l’accueil, avec votre pièce d’identité. Une autre personne peut venir à votre place avec une autorisation signée. Nous n’envoyons pas de résultats par WhatsApp.", "ar": "من الاستقبال، مع إحضار بطاقة هويتك. ويمكن أن ينوب عنك شخص آخر بترخيص موقع منك. لا نرسل النتائج عبر واتساب.", "en": "At reception, with your ID. Someone else can collect them with your signed permission. We do not send results by WhatsApp." }
+  },
+  {
+    "id": "accompagner",
+    "question": { "fr": "Puis-je venir accompagné ?", "ar": "هل يمكن أن يرافقني أحد؟", "en": "Can someone come with me?" },
+    "answer": { "fr": "Oui, une personne peut vous accompagner en consultation. Les mineurs viennent avec un parent ou un tuteur.", "ar": "نعم، يمكن لشخص واحد أن يرافقك أثناء الاستشارة. ويحضر القاصر مع أحد والديه أو وليه.", "en": "Yes, one person can join you in the consultation. Minors come with a parent or guardian." }
+  },
+  {
+    "id": "acces",
+    "question": { "fr": "La clinique est-elle accessible en fauteuil roulant ?", "ar": "هل يمكن دخول المصحة بكرسي متحرك؟", "en": "Is the clinic wheelchair accessible?" },
+    "answer": { "fr": "Oui. L’entrée est de plain-pied, les ascenseurs desservent tous les étages et des fauteuils sont disponibles à l’accueil.", "ar": "نعم. المدخل دون أدراج، والمصاعد تصل إلى كل الطوابق، وتتوفر كراس متحركة في الاستقبال.", "en": "Yes. The entrance is step-free, lifts reach every floor and wheelchairs are available at reception." }
+  },
+  {
+    "id": "langues",
+    "question": { "fr": "Dans quelles langues peut-on être reçu ?", "ar": "بأي لغات يمكن أن أُستقبل؟", "en": "Which languages do you speak?" },
+    "answer": { "fr": "En arabe et en français partout. Certains médecins parlent aussi amazighe, anglais ou espagnol : la page Médecins l’indique.", "ar": "بالعربية والفرنسية في كل الأقسام. ويتحدث بعض الأطباء الأمازيغية أو الإنجليزية أو الإسبانية، كما هو مبين في صفحة الأطباء.", "en": "Arabic and French everywhere. Some doctors also speak Amazigh, English or Spanish: see the Doctors page." }
+  }
+]

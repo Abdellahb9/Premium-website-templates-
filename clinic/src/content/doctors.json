@@ -1,0 +1,191 @@
+[
+  {
+    "id": "zineb-tahouri",
+    "sample": true,
+    "name": { "fr": "Dr Zineb Tahouri", "ar": "د. زينب الطاهوري", "en": "Dr Zineb Tahouri" },
+    "specialty": "medecine-generale",
+    "note": { "fr": "Médecine de famille, maladies chroniques", "ar": "طب الأسرة والأمراض المزمنة", "en": "Family medicine, long-term conditions" },
+    "languages": ["ar", "fr"],
+    "week": {
+      "mon": ["am", "pm"],
+      "tue": ["am", "pm"],
+      "thu": ["am", "pm"],
+      "fri": ["am"]
+    }
+  },
+  {
+    "id": "hamza-ouardighi",
+    "sample": true,
+    "name": { "fr": "Dr Hamza Ouardighi", "ar": "د. حمزة الورديغي", "en": "Dr Hamza Ouardighi" },
+    "specialty": "medecine-generale",
+    "note": { "fr": "Vaccins et médecine du voyage", "ar": "التلقيح وطب السفر", "en": "Vaccines and travel medicine" },
+    "languages": ["ar", "fr", "en"],
+    "week": {
+      "mon": ["pm"],
+      "wed": ["am", "pm"],
+      "fri": ["am", "pm"],
+      "sat": ["am"]
+    }
+  },
+  {
+    "id": "nora-ait-lahcen",
+    "sample": true,
+    "name": { "fr": "Dr Nora Aït Lahcen", "ar": "د. نورة أيت لحسن", "en": "Dr Nora Aït Lahcen" },
+    "specialty": "medecine-generale",
+    "note": { "fr": "Suivi des personnes âgées", "ar": "متابعة المسنين", "en": "Care for older people" },
+    "languages": ["zgh", "ar", "fr"],
+    "week": {
+      "tue": ["am"],
+      "wed": ["am"],
+      "thu": ["pm"],
+      "sat": ["am"]
+    }
+  },
+  {
+    "id": "salma-berkaoui",
+    "sample": true,
+    "name": { "fr": "Dr Salma Berkaoui", "ar": "د. سلمى البرقاوي", "en": "Dr Salma Berkaoui" },
+    "specialty": "cardiologie",
+    "note": { "fr": "Échographie cardiaque", "ar": "فحص القلب بالصدى", "en": "Heart ultrasound" },
+    "languages": ["ar", "fr", "en"],
+    "week": {
+      "mon": ["am", "pm"],
+      "wed": ["am"],
+      "thu": ["am", "pm"]
+    }
+  },
+  {
+    "id": "driss-lamghari",
+    "sample": true,
+    "name": { "fr": "Dr Driss Lamghari", "ar": "د. إدريس المغاري", "en": "Dr Driss Lamghari" },
+    "specialty": "cardiologie",
+    "note": { "fr": "Tension artérielle, épreuve d’effort", "ar": "ضغط الدم واختبار الجهد", "en": "Blood pressure, exercise tests" },
+    "languages": ["ar", "fr"],
+    "week": {
+      "tue": ["am", "pm"],
+      "fri": ["am", "pm"],
+      "sat": ["am"]
+    }
+  },
+  {
+    "id": "ghita-senhajioui",
+    "sample": true,
+    "name": { "fr": "Dr Ghita Senhajioui", "ar": "د. غيثة الصنهاجيوي", "en": "Dr Ghita Senhajioui" },
+    "specialty": "pediatrie",
+    "note": { "fr": "Nouveau-nés et nourrissons", "ar": "حديثو الولادة والرضع", "en": "Newborns and babies" },
+    "languages": ["ar", "fr"],
+    "week": {
+      "mon": ["am", "pm"],
+      "tue": ["am"],
+      "thu": ["am", "pm"],
+      "sat": ["am"]
+    }
+  },
+  {
+    "id": "younes-rifkaoui",
+    "sample": true,
+    "name": { "fr": "Dr Younes Rifkaoui", "ar": "د. يونس الرفقاوي", "en": "Dr Younes Rifkaoui" },
+    "specialty": "pediatrie",
+    "note": { "fr": "Enfants et adolescents", "ar": "الأطفال والمراهقون", "en": "Children and teenagers" },
+    "languages": ["ar", "fr", "es"],
+    "week": {
+      "tue": ["pm"],
+      "wed": ["am", "pm"],
+      "fri": ["am", "pm"]
+    }
+  },
+  {
+    "id": "hind-mesfaoui",
+    "sample": true,
+    "name": { "fr": "Dr Hind Mesfaoui", "ar": "د. هند المسفاوي", "en": "Dr Hind Mesfaoui" },
+    "specialty": "gynecologie",
+    "note": { "fr": "Suivi de grossesse, dépistage", "ar": "تتبع الحمل والكشف المبكر", "en": "Pregnancy care, screening" },
+    "languages": ["ar", "fr"],
+    "week": {
+      "mon": ["am"],
+      "tue": ["am", "pm"],
+      "thu": ["am", "pm"],
+      "sat": ["am"]
+    }
+  },
+  {
+    "id": "karim-belhouariti",
+    "sample": true,
+    "name": { "fr": "Dr Karim Belhouariti", "ar": "د. كريم بلهواريتي", "en": "Dr Karim Belhouariti" },
+    "specialty": "gynecologie",
+    "note": { "fr": "Obstétrique, échographie", "ar": "التوليد والفحص بالصدى", "en": "Obstetrics, ultrasound" },
+    "languages": ["ar", "fr", "en"],
+    "week": {
+      "mon": ["pm"],
+      "wed": ["am", "pm"],
+      "fri": ["am", "pm"]
+    }
+  },
+  {
+    "id": "lamia-chrayti",
+    "sample": true,
+    "name": { "fr": "Dr Lamia Chrayti", "ar": "د. لمياء الشرايطي", "en": "Dr Lamia Chrayti" },
+    "specialty": "dermatologie",
+    "note": { "fr": "Adultes et enfants, laser", "ar": "الكبار والأطفال، العلاج بالليزر", "en": "Adults and children, laser" },
+    "languages": ["ar", "fr", "en"],
+    "week": {
+      "mon": ["am", "pm"],
+      "wed": ["am", "pm"],
+      "thu": ["pm"]
+    }
+  },
+  {
+    "id": "omar-skaliti",
+    "sample": true,
+    "name": { "fr": "Dr Omar Skaliti", "ar": "د. عمر السقاليطي", "en": "Dr Omar Skaliti" },
+    "specialty": "orthopedie",
+    "note": { "fr": "Genou et hanche", "ar": "الركبة والورك", "en": "Knee and hip" },
+    "languages": ["ar", "fr"],
+    "week": {
+      "mon": ["am"],
+      "wed": ["am"],
+      "thu": ["am"]
+    }
+  },
+  {
+    "id": "meriem-azzouzati",
+    "sample": true,
+    "name": { "fr": "Dr Meriem Azzouzati", "ar": "د. مريم العزوزاتي", "en": "Dr Meriem Azzouzati" },
+    "specialty": "orthopedie",
+    "note": { "fr": "Main, poignet, blessures du sport", "ar": "اليد والمعصم وإصابات الرياضة", "en": "Hand, wrist, sports injuries" },
+    "languages": ["ar", "fr", "es"],
+    "week": {
+      "tue": ["am", "pm"],
+      "fri": ["am", "pm"]
+    }
+  },
+  {
+    "id": "anas-tijaoui",
+    "sample": true,
+    "name": { "fr": "Dr Anas Tijaoui", "ar": "د. أنس التيجاوي", "en": "Dr Anas Tijaoui" },
+    "specialty": "chirurgie",
+    "note": { "fr": "Opérations programmées et ambulatoires", "ar": "العمليات المبرمجة وجراحة اليوم الواحد", "en": "Planned and day surgery" },
+    "languages": ["ar", "fr"],
+    "week": {
+      "tue": ["am"],
+      "thu": ["am"],
+      "fri": ["pm"]
+    }
+  },
+  {
+    "id": "rim-kabbajoui",
+    "sample": true,
+    "name": { "fr": "Dr Rim Kabbajoui", "ar": "د. ريم القباجوي", "en": "Dr Rim Kabbajoui" },
+    "specialty": "radiologie",
+    "note": { "fr": "Échographie, scanner, IRM", "ar": "الصدى والسكانير والرنين المغناطيسي", "en": "Ultrasound, CT, MRI" },
+    "languages": ["ar", "fr", "en"],
+    "week": {
+      "mon": ["am", "pm"],
+      "tue": ["am", "pm"],
+      "wed": ["am", "pm"],
+      "thu": ["am", "pm"],
+      "fri": ["am", "pm"],
+      "sat": ["am"]
+    }
+  }
+]

@@ -1,0 +1,77 @@
+{
+  "languageName": "Français", "languageShort": "FR",
+  "skip": "Aller au contenu",
+  "meta": {
+    "home": { "title": "médecins et rendez-vous à Casablanca", "description": "Huit spécialités au Maârif. Dites-nous qui vous souhaitez voir et quand : une secrétaire vous rappelle pour fixer le rendez-vous." },
+    "specialties": { "title": "Spécialités", "description": "Médecine générale, cardiologie, pédiatrie, maternité, dermatologie, orthopédie, chirurgie et imagerie : ce que chaque équipe propose." },
+    "doctors": { "title": "Médecins et jours de consultation", "description": "Qui consulte et quel jour : le tableau de la semaine de tous nos médecins, matin et après-midi, avec les langues parlées." },
+    "info": { "title": "Infos pratiques et questions", "description": "Horaires, accès, documents à apporter, paiement, assurance et réponses aux questions les plus fréquentes de nos patients." },
+    "appointment": { "title": "Demander un rendez-vous", "description": "Choisissez la spécialité, le médecin et le moment qui vous convient, puis envoyez votre demande par WhatsApp ou par e-mail." }
+  },
+  "nav": { "label": "Menu principal", "language": "Langue", "home": "Accueil", "specialties": "Spécialités", "doctors": "Médecins", "info": "Infos", "infoLong": "Infos pratiques", "appointment": "Rendez-vous" },
+  "emergency": { "title": "Urgence vitale", "clinic": "Nos urgences sont ouvertes jour et nuit.", "band": "En cas d’urgence, n’écrivez pas : appelez.", "bandText": "Les demandes de rendez-vous ne sont lues que pendant les heures d’accueil." },
+  "week": { "am": "matin", "pm": "après-midi", "both": "matin et après-midi", "amShort": "Matin", "pmShort": "Après-midi", "legend": "Case pleine : le médecin consulte. En haut le matin, en bas l’après-midi." },
+  "doctorCount": { "one": "{n} médecin", "two": "{n} médecins", "few": "{n} médecins", "other": "{n} médecins" },
+  "languages": { "ar": "arabe", "fr": "français", "en": "anglais", "es": "espagnol", "zgh": "amazighe" },
+  "sentence": {
+    "text": "Je souhaite voir {who}, {when}, {moment}.",
+    "whoEmpty": "un médecin", "whenEmpty": "un jour", "momentEmpty": "une heure",
+    "when": { "this": "cette semaine", "next": "la semaine prochaine", "later": "dans les semaines à venir", "any": "dès que possible" },
+    "moment": { "am": "le matin", "pm": "l’après-midi", "any": "à toute heure" },
+    "labels": { "who": "Spécialité", "when": "Semaine", "moment": "Moment de la journée" },
+    "edit": "Modifier : {answer}"
+  },
+  "home": {
+    "title": "Qui souhaitez-vous voir ?",
+    "submit": "Continuer",
+    "note": "Une secrétaire vous rappelle pour fixer l’heure.",
+    "photoAlt": "Une soignante tient la main d’un patient entre les siennes",
+    "today": { "onDay": "{day}", "title": "Qui consulte", "today": "aujourd’hui", "tomorrow": "demain", "choose": "Choisir un jour", "all": "Voir toute la semaine" },
+    "specialties": { "title": "Huit spécialités, une seule adresse", "text": "Les examens courants se font sur place. Votre médecin parle au spécialiste, et vous n’avez pas à tout raconter deux fois." },
+    "visit": { "title": "Comment se passe votre venue", "steps": [
+      { "title": "Vous faites votre demande", "text": "Une phrase suffit. Ne parlez pas de votre santé : ce sera pour la consultation." },
+      { "title": "Nous vous rappelons", "text": "La secrétaire fixe l’heure avec vous et vous dit quoi apporter." },
+      { "title": "Vous arrivez dix minutes avant", "text": "L’accueil prépare votre dossier et vous accompagne jusqu’à la bonne salle." }
+    ], "photoAlt": "Un soignant pousse un fauteuil roulant dans une salle d’attente claire" }
+  },
+  "specialties": {
+    "title": "Trouver la bonne spécialité", "intro": "Vous ne savez pas laquelle choisir ? Commencez par un généraliste. Il vous orientera.",
+    "topics": "Pour quoi consulter", "visit": "Comment se passe la consultation", "bring": "À apporter", "doctors": "Qui consulte, et quand", "request": "Demander un rendez-vous", "others": "Les autres spécialités", "back": "Toutes les spécialités",
+    "metaTitle": "{name} à Casablanca"
+  },
+  "doctors": {
+    "title": "Qui consulte, et quel jour", "intro": "Le tableau de la semaine. Touchez un nom pour demander un rendez-vous avec ce médecin.",
+    "specialty": "Spécialité", "allSpecialties": "Toutes", "day": "Jour", "allDays": "Tous les jours", "language": "Langue parlée", "allLanguages": "Toutes",
+    "none": "Aucun médecin ne correspond à ces trois choix.", "reset": "Tout afficher", "speaks": "Parle", "request": "Demander un rendez-vous avec {name}"
+  },
+  "info": {
+    "title": "Avant de venir", "intro": "L’essentiel pour préparer votre visite.",
+    "hours": "Horaires d’accueil", "hoursNote": "Les jours de chaque médecin sont dans le tableau de la semaine.", "closed": "Dimanche : urgences uniquement",
+    "access": "Venir à la clinique", "directions": "Ouvrir l’itinéraire", "showMap": "Afficher la carte", "mapNote": "La carte est fournie par OpenStreetMap. Elle se charge quand vous la demandez.", "mapTitle": "Carte : emplacement de la clinique",
+    "accessList": ["Parking sous la clinique, entrée par la rue latérale.", "Entrée sans marche, ascenseurs à tous les étages.", "Dépose-minute devant l’accueil."],
+    "bring": "À apporter", "bringList": ["Votre carte nationale ou votre passeport", "Votre carte d’assurance ou de mutuelle", "Vos ordonnances en cours", "Vos derniers examens"],
+    "pay": "Payer et se faire rembourser", "payText": "Vous réglez à l’accueil après la consultation, en espèces ou par carte bancaire. Nous vous remettons un reçu et votre feuille de soins remplie.",
+    "stay": "Hospitalisation et visites", "stayText": "Les proches sont les bienvenus de 14 h à 20 h. Un accompagnant peut dormir auprès d’un enfant.",
+    "faq": "Vos questions", "contact": "Nous joindre", "photoAlt": "Un soignant marche dans un couloir clair en lisant un dossier"
+  },
+  "request": {
+    "title": "Demander un rendez-vous",
+    "progress": "Étape {step} sur {total}",
+    "back": "Retour", "next": "Continuer",
+    "steps": { "specialty": "Quelle spécialité ?", "doctor": "Avec quel médecin ?", "time": "Quand êtes-vous disponible ?", "contact": "Qui devons-nous rappeler ?" },
+    "anyDoctor": "Le premier médecin disponible", "anyDoctorNote": "Souvent le choix le plus rapide",
+    "period": "Semaine", "moment": "Moment de la journée", "range": "du {from} au {to}", "noConsultation": "plus de consultation",
+    "consults": "{name} consulte : {days}.",
+    "forWho": "Le rendez-vous est pour", "patients": { "me": "moi", "child": "mon enfant", "relative": "un proche" },
+    "name": "Votre nom", "phone": "Votre téléphone", "phoneHint": "Par exemple 06 00 00 00 00",
+    "privacyTitle": "Rien sur votre santé, s’il vous plaît", "privacy": "N’écrivez ni symptômes ni antécédents, ici ou sur WhatsApp. Vous en parlerez au médecin. Ce site n’enregistre rien : votre demande part de votre propre application.",
+    "submit": "Continuer sur WhatsApp", "byEmail": "Envoyer par e-mail",
+    "errors": { "specialty": "Choisissez une spécialité.", "doctor": "Choisissez un médecin, ou le premier disponible.", "period": "Choisissez une semaine.", "moment": "Choisissez un moment de la journée.", "name": "Indiquez votre nom.", "phone": "Indiquez un numéro de téléphone complet.", "impossible": "Il n’y a pas de consultation à ce moment-là cette semaine-là. Changez la semaine ou le moment." },
+    "after": { "title": "Il reste une étape", "whatsapp": "WhatsApp s’est ouvert avec votre demande. Appuyez sur envoyer dans WhatsApp pour qu’elle nous parvienne.", "email": "Votre messagerie s’est ouverte avec votre demande. Envoyez l’e-mail pour qu’elle nous parvienne.", "then": "Le rendez-vous sera fixé quand la secrétaire vous aura rappelé.", "blocked": "Rien ne s’est ouvert ?", "open": "Ouvrir WhatsApp", "mail": "Ouvrir l’e-mail", "copy": "Copier la demande", "copied": "Demande copiée", "copyFailed": "La copie n’a pas fonctionné. Sélectionnez le texte ci-dessous." },
+    "message": { "hello": "Bonjour {name}, je souhaite demander un rendez-vous.", "specialty": "Spécialité", "doctor": "Médecin", "period": "Semaine", "moment": "Moment", "patient": "Pour", "name": "Nom", "phone": "Téléphone", "subject": "Demande de rendez-vous : {specialty}" },
+    "noscript": "Le formulaire a besoin de JavaScript. Vous pouvez aussi nous écrire :"
+  },
+  "contact": { "whatsapp": "Écrire sur WhatsApp", "whatsappHello": "Bonjour {name}, j’ai une question pratique.", "phone": "Téléphone", "phonePlaceholder": "numéro à compléter", "address": "Adresse" },
+  "footer": { "note": "Les informations de ce site sont générales et ne remplacent pas une consultation.", "by": "Site réalisé par" },
+  "notFound": { "title": "Cette page n’existe pas", "text": "Le lien est peut-être ancien. Tout part de l’accueil.", "link": "Revenir à l’accueil" }
+}

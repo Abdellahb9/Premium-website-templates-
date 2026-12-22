@@ -1,0 +1,58 @@
+---
+import { Picture } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import DoctorRow from '../../../components/DoctorRow.astro';
+import type { Locale } from '../../../config/site';
+import { getList } from '../../../lib/content';
+import { fill, pick, useTexts } from '../../../lib/i18n';
+import { href, localePaths, requestHref } from '../../../lib/routes';
+export async function getStaticPaths() {
+  const specialties = await getList('specialties');
+  return localePaths().flatMap(({ params, props }) => specialties.map((specialty) => ({ params: { ...params, slug: specialty.id }, props: { ...props, specialty } })));
+}
+interface Props { locale: Locale; specialty: CollectionEntry<'specialties'>; }
+const { locale, specialty } = Astro.props;
+const t = useTexts(locale);
+const s = specialty.data;
+const name = pick(s.name, locale);
+const doctors = (await getList('doctors')).filter((d) => d.data.specialty.id === specialty.id);
+const others = (await getList('specialties')).filter((o) => o.id !== specialty.id);
+---
+<Base locale={locale} page="specialties" slug={specialty.id} image={s.photo} title={fill(t.specialties.metaTitle, { name })} description={`${pick(s.summary, locale)} ${t.home.note}`}>
+  <Picture src={s.photo} alt={pick(s.photoAlt, locale)} formats={['avif', 'webp']} widths={[420, 780, 1200, 1700, 2000]} sizes="(min-width: 64rem) calc(100vw - 20rem), 100vw" loading="eager" fetchpriority="high" pictureAttributes={{ class: 'block h-60 sm:h-80 lg:h-[46vh] lg:min-h-80' }} class="h-full w-full rounded-es-photo object-cover" style={`object-position: ${s.focus}`} />
+  <div class="max-w-[88rem] px-gutter pt-8 pb-section lg:pt-12">
+    <p><a class="link inline-flex min-h-11 items-center" href={href('specialties', locale)}>{t.specialties.back}</a></p>
+    <div class="mt-2 grid gap-x-12 gap-y-7 xl:grid-cols-[1.2fr_1fr]">
+      <h1 class="text-title">{name}</h1>
+      <div><p class="max-w-[52ch] text-lead">{pick(s.intro, locale)}</p><a class="btn mt-7" href={requestHref(locale, { specialite: specialty.id })}>{t.specialties.request}</a></div>
+    </div>
+
+    <section class="mt-section">
+      <h2 class="text-heading">{t.specialties.doctors}</h2>
+      <ul class="mt-5 border-t-3 border-petrol">{doctors.map((doctor) => <li class="border-b border-mist-dark"><DoctorRow doctor={doctor} locale={locale} level={3} /></li>)}</ul>
+      <p class="mt-3 text-[0.92rem] text-slate">{t.week.legend}</p>
+    </section>
+
+    <div class="mt-section grid gap-x-12 gap-y-14 lg:grid-cols-2">
+      <section>
+        <h2 class="text-heading">{t.specialties.visit}</h2>
+        <ol class="mt-6 grid gap-6">{s.visit.map((step, i) => <li class="grid grid-cols-[2.8rem_1fr]"><span aria-hidden="true" class="text-[2.1rem] leading-none font-light text-petrol">{i + 1}</span><span class="max-w-[44ch]">{pick(step, locale)}</span></li>)}</ol>
+      </section>
+      <section>
+        <h2 class="text-heading">{t.specialties.topics}</h2>
+        <ul class="mt-6 grid">{s.topics.map((topic) => <li class="border-b border-mist-dark py-2.5 text-lead">{pick(topic, locale)}</li>)}</ul>
+      </section>
+    </div>
+
+    <section class="mt-section rounded-ee-photo bg-apricot-light p-7 pe-16 sm:p-10 lg:p-14">
+      <h2 class="text-heading">{t.specialties.bring}</h2>
+      <ul class="mt-5 grid gap-x-12 gap-y-4 text-lead md:grid-cols-3">{s.bring.map((item) => <li>{pick(item, locale)}</li>)}</ul>
+    </section>
+
+    <nav aria-labelledby="others" class="mt-section">
+      <h2 id="others" class="text-heading">{t.specialties.others}</h2>
+      <ul class="mt-4 flex flex-wrap gap-x-7">{others.map((o) => <li><a class="link inline-flex min-h-11 items-center" href={href('specialties', locale, o.id)}>{pick(o.data.name, locale)}</a></li>)}</ul>
+    </nav>
+  </div>
+</Base>

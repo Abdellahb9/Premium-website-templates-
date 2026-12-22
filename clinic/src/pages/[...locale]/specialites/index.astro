@@ -1,0 +1,53 @@
+---
+import { Image, Picture } from 'astro:assets';
+import Base from '../../../layouts/Base.astro';
+import cover from '../../../assets/photos/consultation.jpg';
+import type { Locale } from '../../../config/site';
+import { getList } from '../../../lib/content';
+import { countDoctors } from '../../../lib/dates';
+import { pick, useTexts } from '../../../lib/i18n';
+import { href, localePaths } from '../../../lib/routes';
+export const getStaticPaths = localePaths;
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const t = useTexts(locale);
+const specialties = await getList('specialties');
+const doctors = await getList('doctors');
+---
+<Base locale={locale} page="specialties" image={cover}>
+  <div class="grid xl:grid-cols-[minmax(0,1fr)_36%]">
+    <div class="px-gutter pt-10 pb-section lg:pt-16">
+      <h1 class="max-w-[14ch] text-title">{t.specialties.title}</h1>
+      <p class="mt-5 max-w-[46ch] text-lead">{t.specialties.intro}</p>
+      <ul id="list" class="mt-10 border-t-3 border-petrol lg:mt-14">
+        {specialties.map((s, i) => (
+          <li class="border-b border-mist-dark">
+            <a href={href('specialties', locale, s.id)} data-row={i} class="group grid grid-cols-[1fr_auto] items-center gap-x-5 py-5">
+              <div>
+                <h2 class="text-[clamp(1.45rem,2.7vw,2.5rem)] decoration-apricot decoration-3 underline-offset-[0.2em] group-hover:underline">{pick(s.data.name, locale)}</h2>
+                <p class="mt-1.5 max-w-[52ch]">{pick(s.data.summary, locale)}</p>
+                <p class="text-[0.92rem] text-slate">{countDoctors(doctors.filter((d) => d.data.specialty.id === s.id).length, locale)}</p>
+              </div>
+              <Image src={s.data.photo} alt="" width={176} height={208} fit="cover" class="h-26 w-22 rounded-ee-[2.2rem] object-cover xl:hidden" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="relative hidden xl:block">
+      <div class="sticky top-0 h-dvh overflow-hidden rounded-es-photo bg-mist">
+        {specialties.map((s, i) => <Picture src={s.data.photo} alt={i === 0 ? pick(s.data.photoAlt, locale) : ''} formats={['avif', 'webp']} widths={[600, 1000, 1500]} sizes="34vw" loading={i === 0 ? 'eager' : 'lazy'} pictureAttributes={{ 'data-photo': i, class: 'invisible absolute inset-0 data-[on]:visible', ...(i === 0 && { 'data-on': '' }) }} class="h-full w-full object-cover" style={`object-position: ${s.data.focus}`} />)}
+      </div>
+    </div>
+  </div>
+</Base>
+<script>
+  // On desktop, the photo follows the specialty being pointed at.
+  const show = (event: Event) => {
+    const row = (event.target as HTMLElement).closest<HTMLElement>('[data-row]')?.dataset.row;
+    if (row) for (const photo of document.querySelectorAll<HTMLElement>('[data-photo]')) photo.toggleAttribute('data-on', photo.dataset.photo === row);
+  };
+  const list = document.querySelector('#list')!;
+  list.addEventListener('pointerover', show);
+  list.addEventListener('focusin', show);
+</script>

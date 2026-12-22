@@ -1,0 +1,225 @@
+[
+  {
+    "id": "medecine-generale",
+    "name": { "fr": "Médecine générale", "ar": "الطب العام", "en": "General medicine" },
+    "asked": { "fr": "un généraliste", "ar": "طبيبا عاما", "en": "a GP" },
+    "summary": { "fr": "Le premier interlocuteur, pour vous et votre famille.", "ar": "أول من تقصده، لك ولعائلتك.", "en": "The first person to see, for you and your family." },
+    "intro": { "fr": "Le généraliste vous écoute, vous examine et vous suit dans la durée. S’il faut un autre avis, il vous oriente vers le bon spécialiste et lui transmet l’essentiel.", "ar": "يستمع إليك الطبيب العام ويفحصك ويتابعك على المدى الطويل. وإذا احتجت رأيا آخر، وجّهك إلى الاختصاصي المناسب وأطلعه على ما يلزم.", "en": "Your GP listens, examines you and follows you over time. If you need another opinion, they point you to the right specialist and pass on what matters." },
+    "topics": [
+      { "fr": "Consultation courante", "ar": "استشارة عادية", "en": "Everyday consultation" },
+      { "fr": "Suivi d’un traitement au long cours", "ar": "تتبع علاج طويل الأمد", "en": "Follow-up of long-term treatment" },
+      { "fr": "Vaccination de l’adulte et du voyageur", "ar": "تلقيح الكبار والمسافرين", "en": "Adult and travel vaccination" },
+      { "fr": "Certificats médicaux", "ar": "الشواهد الطبية", "en": "Medical certificates" },
+      { "fr": "Bilan de santé", "ar": "فحص صحي شامل", "en": "Health check" }
+    ],
+    "visit": [
+      { "fr": "Vous échangez avec le médecin sur ce qui vous amène.", "ar": "تتحدث مع الطبيب عن سبب زيارتك.", "en": "You talk with the doctor about what brings you." },
+      { "fr": "Il vous examine et répond à vos questions.", "ar": "يفحصك ويجيب عن أسئلتك.", "en": "They examine you and answer your questions." },
+      { "fr": "Vous repartez avec une ordonnance ou une orientation, si nécessaire.", "ar": "تغادر ومعك وصفة أو توجيه إلى اختصاصي عند الحاجة.", "en": "You leave with a prescription or a referral, if needed." }
+    ],
+    "bring": [
+      { "fr": "Votre carte nationale et votre carte d’assurance", "ar": "البطاقة الوطنية وبطاقة التأمين", "en": "Your ID card and insurance card" },
+      { "fr": "La liste de vos médicaments, ou leurs boîtes", "ar": "لائحة أدويتك أو علبها", "en": "A list of your medicines, or their boxes" },
+      { "fr": "Vos derniers résultats d’analyses", "ar": "آخر نتائج تحاليلك", "en": "Your latest test results" }
+    ],
+    "photo": "../assets/photos/generale.jpg",
+    "photoAlt": { "fr": "Une main règle une balance médicale à curseur", "ar": "يد تضبط ميزانا طبيا", "en": "A hand adjusting a medical beam scale" },
+    "focus": "60% 50%",
+    "schema": "PrimaryCare"
+  },
+  {
+    "id": "cardiologie",
+    "name": { "fr": "Cardiologie", "ar": "أمراض القلب والشرايين", "en": "Cardiology" },
+    "asked": { "fr": "un cardiologue", "ar": "طبيب القلب", "en": "a cardiologist" },
+    "summary": { "fr": "Consultation, électrocardiogramme et échographie du cœur au même étage.", "ar": "الاستشارة وتخطيط القلب والفحص بالصدى في طابق واحد.", "en": "Consultation, ECG and heart ultrasound on the same floor." },
+    "intro": { "fr": "On consulte un cardiologue sur le conseil de son médecin, pour un contrôle ou pour un suivi régulier. Les examens courants se font sur place, le plus souvent pendant la même visite.", "ar": "يُستشار طبيب القلب بتوجيه من طبيبك، أو للمراقبة، أو للمتابعة المنتظمة. وتُجرى الفحوص المعتادة في عين المكان، وغالبا خلال الزيارة نفسها.", "en": "People see a cardiologist on their doctor’s advice, for a check or for regular follow-up. Common tests are done on site, usually during the same visit." },
+    "topics": [
+      { "fr": "Suivi de la tension artérielle", "ar": "تتبع ضغط الدم", "en": "Blood pressure follow-up" },
+      { "fr": "Électrocardiogramme", "ar": "تخطيط القلب الكهربائي", "en": "Electrocardiogram (ECG)" },
+      { "fr": "Échographie cardiaque", "ar": "فحص القلب بالصدى", "en": "Heart ultrasound" },
+      { "fr": "Épreuve d’effort", "ar": "اختبار الجهد", "en": "Exercise test" },
+      { "fr": "Avis avant une opération", "ar": "رأي طبي قبل العملية", "en": "Opinion before an operation" }
+    ],
+    "visit": [
+      { "fr": "Une infirmière mesure votre tension et réalise l’électrocardiogramme.", "ar": "تقيس الممرضة ضغطك وتجري تخطيط القلب.", "en": "A nurse takes your blood pressure and records your ECG." },
+      { "fr": "Le cardiologue vous examine et complète par une échographie si besoin.", "ar": "يفحصك الطبيب ويضيف فحصا بالصدى إذا لزم الأمر.", "en": "The cardiologist examines you, with an ultrasound if needed." },
+      { "fr": "Il vous explique les résultats et la suite proposée.", "ar": "يشرح لك النتائج والخطوات المقترحة.", "en": "They explain the results and what they suggest next." }
+    ],
+    "bring": [
+      { "fr": "Votre carte nationale et votre carte d’assurance", "ar": "البطاقة الوطنية وبطاقة التأمين", "en": "Your ID card and insurance card" },
+      { "fr": "La liste de vos médicaments, ou leurs boîtes", "ar": "لائحة أدويتك أو علبها", "en": "A list of your medicines, or their boxes" },
+      { "fr": "Vos anciens électrocardiogrammes", "ar": "تخطيطات القلب السابقة", "en": "Your previous ECGs" }
+    ],
+    "photo": "../assets/photos/cardiologie.jpg",
+    "photoAlt": { "fr": "Prise de tension vue du dessus, brassard et stéthoscope sur une table bleue", "ar": "قياس ضغط الدم من الأعلى، مع سماعة طبية على طاولة زرقاء", "en": "Blood pressure being taken, seen from above on a blue table" },
+    "focus": "55% 50%",
+    "schema": "Cardiovascular"
+  },
+  {
+    "id": "pediatrie",
+    "name": { "fr": "Pédiatrie", "ar": "طب الأطفال", "en": "Paediatrics" },
+    "asked": { "fr": "un pédiatre", "ar": "طبيب الأطفال", "en": "a paediatrician" },
+    "summary": { "fr": "De la naissance à 16 ans, avec une salle d’attente à part.", "ar": "من الولادة إلى 16 سنة، مع قاعة انتظار خاصة.", "en": "From birth to 16, with a separate waiting room." },
+    "intro": { "fr": "Les enfants ont leur entrée, leur salle d’attente et des consultations un peu plus longues. Un parent reste présent du début à la fin.", "ar": "للأطفال مدخل وقاعة انتظار خاصان بهم، ووقت أطول قليلا للاستشارة. ويبقى أحد الوالدين حاضرا من البداية إلى النهاية.", "en": "Children have their own entrance, their own waiting room and slightly longer appointments. A parent stays from start to finish." },
+    "topics": [
+      { "fr": "Visites du nourrisson", "ar": "زيارات الرضيع", "en": "Baby check-ups" },
+      { "fr": "Vaccinations", "ar": "التلقيحات", "en": "Vaccinations" },
+      { "fr": "Suivi de la croissance", "ar": "تتبع النمو", "en": "Growth follow-up" },
+      { "fr": "Certificat scolaire et sportif", "ar": "شهادة المدرسة والرياضة", "en": "School and sports certificates" },
+      { "fr": "Alimentation et sommeil", "ar": "التغذية والنوم", "en": "Food and sleep" }
+    ],
+    "visit": [
+      { "fr": "Votre enfant est pesé et mesuré.", "ar": "يوزن طفلك ويقاس طوله.", "en": "Your child is weighed and measured." },
+      { "fr": "Le pédiatre l’examine, à son rythme.", "ar": "يفحصه الطبيب على مهل.", "en": "The paediatrician examines them, at their pace." },
+      { "fr": "Vous avez le temps de poser vos questions.", "ar": "لديك الوقت الكافي لطرح أسئلتك.", "en": "You have time to ask your questions." }
+    ],
+    "bring": [
+      { "fr": "Le carnet de santé et de vaccination", "ar": "الدفتر الصحي ودفتر التلقيح", "en": "The health and vaccination booklet" },
+      { "fr": "La carte d’assurance du parent", "ar": "بطاقة تأمين أحد الوالدين", "en": "The parent’s insurance card" },
+      { "fr": "Un jouet ou un doudou", "ar": "لعبته المفضلة", "en": "A favourite toy" }
+    ],
+    "photo": "../assets/photos/pediatrie.jpg",
+    "photoAlt": { "fr": "Lapin en bois à empiler et mouton blanc sur une étagère", "ar": "أرنب خشبي وخروف أبيض على رف", "en": "Wooden stacking rabbit and a white sheep on a shelf" },
+    "focus": "25% 50%",
+    "schema": "Pediatric"
+  },
+  {
+    "id": "gynecologie",
+    "name": { "fr": "Gynécologie et maternité", "ar": "أمراض النساء والتوليد", "en": "Gynaecology and maternity" },
+    "asked": { "fr": "un gynécologue", "ar": "طبيب النساء", "en": "a gynaecologist" },
+    "summary": { "fr": "Suivi à tous les âges, grossesse et maternité.", "ar": "متابعة في كل الأعمار، والحمل والولادة.", "en": "Care at every age, pregnancy and maternity." },
+    "intro": { "fr": "Du premier rendez-vous au suivi de grossesse, vous pouvez garder le même médecin. Vous pouvez aussi demander à être reçue par une femme : précisez-le à la secrétaire lorsqu’elle vous rappelle.", "ar": "من أول موعد إلى تتبع الحمل، يمكنك الاحتفاظ بالطبيب نفسه. ويمكنك أيضا طلب طبيبة: أخبري الكاتبة بذلك عندما تتصل بك.", "en": "From your first appointment to pregnancy care, you can keep the same doctor. You can also ask to see a woman: tell the secretary when she calls you back." },
+    "topics": [
+      { "fr": "Consultation de suivi", "ar": "استشارة متابعة", "en": "Routine consultation" },
+      { "fr": "Suivi de grossesse", "ar": "تتبع الحمل", "en": "Pregnancy care" },
+      { "fr": "Échographie", "ar": "الفحص بالصدى", "en": "Ultrasound" },
+      { "fr": "Dépistage", "ar": "الكشف المبكر", "en": "Screening" },
+      { "fr": "Contraception", "ar": "وسائل منع الحمل", "en": "Contraception" }
+    ],
+    "visit": [
+      { "fr": "Un entretien confidentiel, seule ou accompagnée, comme vous préférez.", "ar": "حديث يحفظ خصوصيتك، بمفردك أو برفقة من تختارين.", "en": "A confidential talk, alone or accompanied, as you prefer." },
+      { "fr": "Un examen, seulement avec votre accord et après explication.", "ar": "فحص لا يتم إلا بموافقتك وبعد شرحه لك.", "en": "An examination, only with your agreement and once explained." },
+      { "fr": "Le point sur la suite et la date de la prochaine visite.", "ar": "الاتفاق على الخطوات المقبلة وموعد الزيارة القادمة.", "en": "What comes next, and the date of the following visit." }
+    ],
+    "bring": [
+      { "fr": "Votre carte nationale et votre carte d’assurance", "ar": "البطاقة الوطنية وبطاقة التأمين", "en": "Your ID card and insurance card" },
+      { "fr": "Vos dernières échographies ou analyses", "ar": "آخر فحوص الصدى أو التحاليل", "en": "Your latest scans or test results" },
+      { "fr": "Le carnet de grossesse, si vous en avez un", "ar": "دفتر الحمل إن وجد", "en": "Your pregnancy booklet, if you have one" }
+    ],
+    "photo": "../assets/photos/gynecologie.jpg",
+    "photoAlt": { "fr": "Une mère tient son nouveau-né enveloppé dans une couverture blanche", "ar": "أم تحمل مولودها ملفوفا في غطاء أبيض", "en": "A mother holding her newborn in a white blanket" },
+    "focus": "50% 45%",
+    "schema": "Gynecologic"
+  },
+  {
+    "id": "dermatologie",
+    "name": { "fr": "Dermatologie", "ar": "الأمراض الجلدية", "en": "Dermatology" },
+    "asked": { "fr": "un dermatologue", "ar": "طبيب الجلد", "en": "a dermatologist" },
+    "summary": { "fr": "Peau, cheveux et ongles, chez l’adulte et l’enfant.", "ar": "الجلد والشعر والأظافر، للكبار والأطفال.", "en": "Skin, hair and nails, for adults and children." },
+    "intro": { "fr": "Le dermatologue examine la peau à l’œil nu puis à la loupe. Si un geste ou un traitement au laser est envisagé, il fait l’objet d’un autre rendez-vous, après explication et devis.", "ar": "يفحص الطبيب الجلد بالعين ثم بالعدسة. وإذا اقتُرح تدخل أو علاج بالليزر، خُصص له موعد آخر بعد الشرح وتقديم بيان بالتكلفة.", "en": "The dermatologist looks at the skin by eye, then with a magnifier. Any procedure or laser treatment is booked separately, once explained and quoted." },
+    "topics": [
+      { "fr": "Consultation de la peau", "ar": "استشارة جلدية", "en": "Skin consultation" },
+      { "fr": "Contrôle des grains de beauté", "ar": "مراقبة الشامات", "en": "Mole check" },
+      { "fr": "Cheveux et ongles", "ar": "الشعر والأظافر", "en": "Hair and nails" },
+      { "fr": "Dermatologie de l’enfant", "ar": "الأمراض الجلدية عند الأطفال", "en": "Children’s dermatology" },
+      { "fr": "Traitements au laser", "ar": "العلاج بالليزر", "en": "Laser treatments" }
+    ],
+    "visit": [
+      { "fr": "Vous montrez au médecin ce qui vous préoccupe.", "ar": "تُري الطبيب ما يشغلك.", "en": "You show the doctor what concerns you." },
+      { "fr": "Il examine la peau, parfois avec un appareil grossissant.", "ar": "يفحص الجلد، وأحيانا بجهاز مكبر.", "en": "They examine the skin, sometimes with a magnifying device." },
+      { "fr": "Il vous explique les options et leur coût.", "ar": "يشرح لك الخيارات وتكلفتها.", "en": "They explain the options and what they cost." }
+    ],
+    "bring": [
+      { "fr": "Votre carte nationale et votre carte d’assurance", "ar": "البطاقة الوطنية وبطاقة التأمين", "en": "Your ID card and insurance card" },
+      { "fr": "Les crèmes et produits que vous utilisez", "ar": "الكريمات والمواد التي تستعملها", "en": "The creams and products you use" },
+      { "fr": "Venez sans maquillage ni vernis", "ar": "تعال بدون مكياج ولا طلاء أظافر", "en": "Come without make-up or nail polish" }
+    ],
+    "photo": "../assets/photos/dermatologie.jpg",
+    "photoAlt": { "fr": "Mains gantées dirigeant un appareil laser vers un avant-bras", "ar": "يدان بقفازين توجهان جهاز ليزر نحو الذراع", "en": "Gloved hands guiding a laser device over a forearm" },
+    "focus": "45% 50%",
+    "schema": "Dermatologic"
+  },
+  {
+    "id": "orthopedie",
+    "name": { "fr": "Orthopédie et traumatologie", "ar": "جراحة العظام والمفاصل", "en": "Orthopaedics" },
+    "asked": { "fr": "un orthopédiste", "ar": "طبيب العظام", "en": "an orthopaedist" },
+    "summary": { "fr": "Os, articulations et reprise de la marche.", "ar": "العظام والمفاصل واستعادة المشي.", "en": "Bones, joints and getting back on your feet." },
+    "intro": { "fr": "Radiologie, consultation et rééducation sont au même niveau, accessibles sans marche. Le chirurgien et le kinésithérapeute décident ensemble du programme.", "ar": "توجد الأشعة والاستشارة والترويض في مستوى واحد يمكن بلوغه دون أدراج. ويضع الجراح والمروض البرنامج معا.", "en": "Imaging, consultation and physiotherapy are on one step-free level. The surgeon and the physiotherapist plan the programme together." },
+    "topics": [
+      { "fr": "Consultation des articulations", "ar": "استشارة خاصة بالمفاصل", "en": "Joint consultation" },
+      { "fr": "Suivi de fracture", "ar": "تتبع الكسور", "en": "Fracture follow-up" },
+      { "fr": "Chirurgie orthopédique", "ar": "جراحة العظام", "en": "Orthopaedic surgery" },
+      { "fr": "Traumatologie du sport", "ar": "إصابات الرياضة", "en": "Sports injuries" },
+      { "fr": "Rééducation", "ar": "الترويض الطبي", "en": "Physiotherapy" }
+    ],
+    "visit": [
+      { "fr": "Une radiographie est faite sur place si elle est nécessaire.", "ar": "تُجرى صورة بالأشعة في عين المكان إذا لزم الأمر.", "en": "An X-ray is taken on site if needed." },
+      { "fr": "Le médecin examine vos mouvements et vos appuis.", "ar": "يفحص الطبيب حركتك وطريقة وقوفك.", "en": "The doctor looks at how you move and stand." },
+      { "fr": "Il vous présente les possibilités, avec ou sans opération.", "ar": "يعرض عليك الإمكانيات، بعملية أو بدونها.", "en": "They present the options, with or without surgery." }
+    ],
+    "bring": [
+      { "fr": "Votre carte nationale et votre carte d’assurance", "ar": "البطاقة الوطنية وبطاقة التأمين", "en": "Your ID card and insurance card" },
+      { "fr": "Vos radios et comptes rendus", "ar": "صور الأشعة والتقارير", "en": "Your X-rays and reports" },
+      { "fr": "Des vêtements faciles à retirer", "ar": "ملابس يسهل خلعها", "en": "Clothes that are easy to take off" }
+    ],
+    "photo": "../assets/photos/orthopedie.jpg",
+    "photoAlt": { "fr": "Une personne avance avec un déambulateur dans une chambre ensoleillée", "ar": "شخص يمشي بمساعدة إطار داخل غرفة مشمسة", "en": "Someone walking with a frame in a sunlit room" },
+    "focus": "60% 50%",
+    "schema": "Musculoskeletal"
+  },
+  {
+    "id": "chirurgie",
+    "name": { "fr": "Chirurgie générale", "ar": "الجراحة العامة", "en": "General surgery" },
+    "asked": { "fr": "un chirurgien", "ar": "جراحا", "en": "a surgeon" },
+    "summary": { "fr": "Avis chirurgical et opérations programmées.", "ar": "رأي جراحي وعمليات مبرمجة.", "en": "Surgical opinions and planned operations." },
+    "intro": { "fr": "Une consultation chirurgicale n’engage pas à se faire opérer. Le chirurgien vous explique l’intervention, ses risques et ses alternatives. Vous décidez ensuite, à tête reposée.", "ar": "لا تلزمك الاستشارة الجراحية بإجراء العملية. يشرح لك الجراح التدخل ومخاطره وبدائله، ثم تقرر بعد تفكير هادئ.", "en": "Seeing a surgeon does not commit you to an operation. They explain the procedure, its risks and the alternatives. Then you decide, in your own time." },
+    "topics": [
+      { "fr": "Avis chirurgical", "ar": "رأي جراحي", "en": "Surgical opinion" },
+      { "fr": "Opérations programmées", "ar": "عمليات مبرمجة", "en": "Planned operations" },
+      { "fr": "Chirurgie ambulatoire", "ar": "جراحة اليوم الواحد", "en": "Day surgery" },
+      { "fr": "Pansements et suivi", "ar": "الضمادات والمتابعة", "en": "Dressings and follow-up" }
+    ],
+    "visit": [
+      { "fr": "Le chirurgien étudie votre dossier et vous examine.", "ar": "يدرس الجراح ملفك ويفحصك.", "en": "The surgeon reads your file and examines you." },
+      { "fr": "Il vous explique l’intervention, ses risques et ses alternatives.", "ar": "يشرح لك العملية ومخاطرها وبدائلها.", "en": "They explain the procedure, its risks and the alternatives." },
+      { "fr": "Si vous le souhaitez, un rendez-vous d’anesthésie est fixé et un devis vous est remis.", "ar": "إذا رغبت، يُحدد موعد مع طبيب التخدير وتتسلم بيانا بالتكلفة.", "en": "If you wish, an anaesthetist appointment is set and you receive a quote." }
+    ],
+    "bring": [
+      { "fr": "Votre carte nationale et votre carte d’assurance", "ar": "البطاقة الوطنية وبطاقة التأمين", "en": "Your ID card and insurance card" },
+      { "fr": "La liste de vos médicaments, ou leurs boîtes", "ar": "لائحة أدويتك أو علبها", "en": "A list of your medicines, or their boxes" },
+      { "fr": "La lettre de votre médecin et vos examens", "ar": "رسالة طبيبك وفحوصك", "en": "Your doctor’s letter and test results" }
+    ],
+    "photo": "../assets/photos/chirurgie.jpg",
+    "photoAlt": { "fr": "Un soignant en tenue bleue pose un pansement sur une main", "ar": "ممرض بزي أزرق يضع ضمادة على يد", "en": "A nurse in blue scrubs dressing a hand" },
+    "focus": "70% 50%",
+    "schema": "Surgical"
+  },
+  {
+    "id": "radiologie",
+    "name": { "fr": "Radiologie et imagerie", "ar": "الأشعة والتصوير الطبي", "en": "Radiology and imaging" },
+    "asked": { "fr": "un radiologue", "ar": "طبيب الأشعة", "en": "a radiologist" },
+    "summary": { "fr": "Radio, échographie, scanner et IRM, sur ordonnance.", "ar": "الأشعة والصدى والسكانير والرنين المغناطيسي، بوصفة طبية.", "en": "X-ray, ultrasound, CT and MRI, on prescription." },
+    "intro": { "fr": "Les examens se font sur ordonnance. Certains demandent une préparation, que la secrétaire vous détaille en confirmant le rendez-vous.", "ar": "تُجرى الفحوص بوصفة طبية. ويحتاج بعضها إلى تحضير تشرحه لك الكاتبة عند تأكيد الموعد.", "en": "Scans are done on prescription. Some need preparation, which the secretary explains when confirming your appointment." },
+    "topics": [
+      { "fr": "Radiographie numérique", "ar": "التصوير الرقمي بالأشعة", "en": "Digital X-ray" },
+      { "fr": "Échographie", "ar": "الفحص بالصدى", "en": "Ultrasound" },
+      { "fr": "Scanner", "ar": "السكانير", "en": "CT scan" },
+      { "fr": "IRM", "ar": "التصوير بالرنين المغناطيسي", "en": "MRI" },
+      { "fr": "Mammographie", "ar": "تصوير الثدي", "en": "Mammography" }
+    ],
+    "visit": [
+      { "fr": "Le manipulateur vous installe et vous explique l’examen.", "ar": "يساعدك التقني على أخذ وضعيتك ويشرح لك الفحص.", "en": "The radiographer settles you in and explains the scan." },
+      { "fr": "Les images sont prises. Vous pouvez parler à l’équipe à tout moment.", "ar": "تُلتقط الصور، ويمكنك التحدث إلى الفريق في أي لحظة.", "en": "The images are taken. You can talk to the team at any time." },
+      { "fr": "Le radiologue les interprète et rédige le compte rendu.", "ar": "يقرأ طبيب الأشعة الصور ويحرر التقرير.", "en": "The radiologist reads them and writes the report." }
+    ],
+    "bring": [
+      { "fr": "L’ordonnance de votre médecin", "ar": "وصفة طبيبك", "en": "Your doctor’s prescription" },
+      { "fr": "Votre carte nationale et votre carte d’assurance", "ar": "البطاقة الوطنية وبطاقة التأمين", "en": "Your ID card and insurance card" },
+      { "fr": "Vos examens précédents", "ar": "فحوصك السابقة", "en": "Your previous scans" }
+    ],
+    "photo": "../assets/photos/radiologie.jpg",
+    "photoAlt": { "fr": "Deux soignantes examinent des clichés sur un panneau lumineux", "ar": "عاملتان صحيتان تفحصان صور الأشعة على لوح مضيء", "en": "Two clinicians looking at scans on a light panel" },
+    "focus": "45% 50%",
+    "schema": "Radiography"
+  }
+]

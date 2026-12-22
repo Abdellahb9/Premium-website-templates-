@@ -1,0 +1,25 @@
+---
+import '../styles/global.css';
+import { site } from '../config/site';
+import { direction, useTexts } from '../lib/i18n';
+import { href } from '../lib/routes';
+---
+<!doctype html>
+<html lang={site.locales[0]} dir={direction(site.locales[0]!)}>
+  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="robots" content="noindex" /><title>404</title><link rel="icon" href={`${site.base.replace(/\/$/, '')}/favicon.svg`} type="image/svg+xml" /></head>
+  <body class="on-dark grid min-h-dvh content-center gap-14 bg-petrol px-gutter py-16 text-ground">
+    <main class="grid gap-14">
+      {site.locales.map((l, i) => {
+        const t = useTexts(l);
+        const Title = i === 0 ? 'h1' : 'h2';
+        return (
+          <section lang={l} dir={direction(l)}>
+            <Title class:list={['font-light', i === 0 ? 'max-w-[14ch] text-title' : 'text-heading']}>{t.notFound.title}</Title>
+            <p class="mt-3">{t.notFound.text}</p>
+            <a href={href('home', l)} class:list={['mt-4', i === 0 ? 'btn btn-warm' : 'link inline-flex min-h-11 items-center']}>{t.notFound.link}</a>
+          </section>
+        );
+      })}
+    </main>
+  </body>
+</html>

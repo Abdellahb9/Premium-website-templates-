@@ -1,0 +1,15 @@
+---
+import { site, type Locale } from '../config/site';
+import { fill, pick, useTexts } from '../lib/i18n';
+import { whatsappLink } from '../lib/message';
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const t = useTexts(locale);
+const { phone, whatsapp, email } = site.contact;
+const hello = fill(t.contact.whatsappHello, { name: pick(site.name, locale) });
+---
+<ul class="grid content-start justify-items-start">
+  <li><a class="link inline-flex min-h-11 items-center" href={whatsappLink(hello, whatsapp)} target="_blank" rel="noopener">{t.contact.whatsapp}</a></li>
+  <li class="flex min-h-11 items-center">{phone ? <a class="link" href={`tel:${phone.replace(/[^\d+]/g, '')}`}><bdi dir="ltr">{phone}</bdi></a> : <span>{t.contact.phone}{locale === 'fr' ? ' : ' : ': '}{t.contact.phonePlaceholder}</span>}</li>
+  {email && <li><a class="link inline-flex min-h-11 items-center break-all" href={`mailto:${email}`}>{email}</a></li>}
+</ul>

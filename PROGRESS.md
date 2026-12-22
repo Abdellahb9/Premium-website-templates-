@@ -4,26 +4,28 @@
 | Step | State |
 |---|---|
 | 1. Plan | Approved 2026-12-22 |
-| 2. Restaurant pilot (`restaurant/`) | Built and tested, **waiting for feedback** |
-| 3. Clinic, bookshop, auto parts, construction | Not started. One at a time, in this order |
+| 2. Restaurant pilot (`restaurant/`) | Done. No changes requested |
+| 3a. Clinic (`clinic/`) | Built and tested, **waiting for feedback** |
+| 3b. Bookshop, auto parts, construction | Not started. One at a time, in this order |
 | 4. Showcase | Not started. Needs agency name, WhatsApp, email, website |
 
 ## Decisions
-- Stack: Astro 7.5, Tailwind 4.3, TypeScript 6.0 (`@astrojs/check` does not accept TypeScript 7 yet). Preact and MiniSearch only where planned. Restaurant uses neither.
+- Stack: Astro 7.5, Tailwind 4.3, TypeScript 6.0 (`@astrojs/check` does not accept TypeScript 7 yet). Preact and MiniSearch only where planned. Restaurant and clinic use neither.
 - Fonts are declared in `theme.css` instead of Astro's font feature, so one file holds the whole look.
 - Page names are shared by all languages (`/carte/`, `/ar/carte/`, `/en/carte/`).
-- **Photos: Foodiesfeed (CC0), not Unsplash.** Unsplash puts a bot check in front of its search and Pexels refuses automated access. Pages labelled AI-generated are excluded. Foodiesfeed only covers food: the clinic and construction sites need another source. Openverse allows 10 anonymous searches a day.
+- **Photos: Foodiesfeed (CC0), not Unsplash.** Unsplash puts a bot check in front of its search and Pexels refuses automated access. Pages labelled AI-generated are excluded. Foodiesfeed only covers food: the clinic and construction sites need another source. Openverse's robots.txt closes its image search to scripts.
+- **Clinic photos: Burst by Shopify and Nappy (CC0).** Burst photos may not be sold as photo files; its robots.txt closes the search pages, so browse by category only. StockSnap and Kaboompics refuse scripts.
+- Clinic: no reviews or statistics, no free-text field (no health details), emergency numbers are real links. The client must verify the numbers, the medical advertising rules and the CNDP duties (see `clinic/README.md`).
 - Demo contacts: no phone number, WhatsApp opens without a recipient, until the agency number is known.
 - Morocco returned to GMT permanently on 20 September 2026: use `timeZone: 'UTC'`.
 - Demos ship with `noindex: true`. Lighthouse SEO is measured with it off.
 
 ## Design directions for the remaining sites
-- **Clinic "Clinique Rihab", Casablanca**: petrol blue, warm white, apricot; large humanist sans; side navigation, bottom bar on mobile; emergency number always visible. Signature: booking as a sentence with blanks.
 - **Bookshop "La Marge", Rabat**: ruled school notebook, violet-blue lines, red margin; oversized type, uneven shelves, tabs. Signature: booksellers' notes in the margin.
 - **Auto parts "Rotule", Casablanca**: white, graphite, one sharp green; condensed sans, compact rows, search first. Signature: chosen vehicle pinned on every page, exploded car drawing.
 - **Construction "Jbel Matériel", Tangier**: concrete, black, vermilion; huge numerals, visible grid. Signature: machines drawn to scale beside a person.
 - **Showcase**: neutral; each row takes the palette of the site it presents.
-- Check each name for an existing business first. Never reuse the restaurant's layout.
+- Check each name for an existing business first. Never reuse the layout of a finished site (restaurant: magazine, clinic: side rail).
 
 ## How to check a site
 From `tools/` (after `npm install`, uses the installed Chrome): build the site, then
@@ -33,5 +35,11 @@ Site-specific tests are in `tools/flows/<site>.mjs`.
 ## Restaurant: results on 2026-12-22
 - Type check and build clean. All static, accessibility (axe) and flow tests pass in Chrome.
 - Lighthouse mobile, `noindex` off, 6 pages: performance 99-100, accessibility, best practices and SEO 100.
+- Installs and builds alone in another folder. Rebrand simulated through config and theme only.
+- Not tested: real phones, Safari, Firefox, sending a WhatsApp message, a screen reader. Arabic needs a native proofread.
+
+## Clinic: results on 2026-12-22
+- Type check and build clean, 40 pages. All static, accessibility (axe) and flow tests pass in Chrome.
+- Lighthouse mobile, `noindex` off, 7 pages: performance 99-100, accessibility, best practices and SEO 100.
 - Installs and builds alone in another folder. Rebrand simulated through config and theme only.
 - Not tested: real phones, Safari, Firefox, sending a WhatsApp message, a screen reader. Arabic needs a native proofread.
