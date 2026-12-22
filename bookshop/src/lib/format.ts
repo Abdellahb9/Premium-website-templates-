@@ -6,8 +6,11 @@ export const count = (n: number, forms: Forms, intl: string) =>
   (forms[new Intl.PluralRules(intl).select(n)] ?? forms.other!).replace('{n}', String(n));
 
 /** 120 → "120 MAD", 2.5 → "2,50 MAD" */
-export const price = (n: number, label: string, intl: string) =>
-  `${new Intl.NumberFormat(intl, { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 }).format(n)}\u00a0${label}`;
+export const price = (n: number, label: string, intl: string) => {
+  // "fr-MA" and "ar-MA" would write 1.250, easily read as 1,25: use a space instead.
+  const number = new Intl.NumberFormat(intl.startsWith('en') ? intl : 'fr-FR', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 }).format(n);
+  return `${number.replace(/\s/g, '\u00a0')}\u00a0${label}`;
+};
 
 export const dateText = (date: string, intl: string, options: Intl.DateTimeFormatOptions) =>
   new Intl.DateTimeFormat(intl, { timeZone: 'UTC', ...options }).format(new Date(`${date}T12:00:00Z`));
