@@ -1,0 +1,10 @@
+{
+  "name": "premium-website-templates",
+  "private": true,
+  "engines": { "node": "24.x" },
+  "scripts": {
+    "setup": "node tools/setup.mjs",
+    "build": "node tools/collection.mjs",
+    "start": "node tools/collection.mjs --serve-only"
+  }
+}
