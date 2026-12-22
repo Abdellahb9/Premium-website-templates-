@@ -1,0 +1,125 @@
+---
+import { site, type Locale } from '../../../config/site';
+import Base from '../../../layouts/Base.astro';
+import Lineup from '../../../components/Lineup.astro';
+import MachineCard from '../../../components/MachineCard.astro';
+import Symbols from '../../../components/Symbols.astro';
+import Tray from '../../../components/Tray.astro';
+import { getFleet } from '../../../lib/fleet';
+import { count, number, put } from '../../../lib/format';
+import { intlLocale, pick, useTexts } from '../../../lib/i18n';
+import { whatsappLink } from '../../../lib/message';
+import { localePaths } from '../../../lib/routes';
+export const getStaticPaths = localePaths;
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const t = useTexts(locale), f = t.fleet, intl = intlLocale(locale);
+const { machines, families, spec } = await getFleet(locale);
+const line = machines.filter((m) => m.data.line);
+const small = line.filter((m) => m.data.line === 'all').map((m) => m.id);
+const bandNames = (limits: number[], measure: Parameters<typeof spec>[0]) => [
+  put(f.below, { b: spec(measure, limits[0]!) }),
+  ...limits.slice(1).map((b, i) => put(f.between, { a: number(limits[i]!, intl), b: spec(measure, b) })),
+  put(f.above, { a: spec(measure, limits.at(-1)!) }),
+];
+---
+<Base locale={locale} page="fleet">
+  <Symbols machines={machines} />
+  <div class="stage">
+    <Lineup locale={locale} id="scene" machines={machines} shown={line.map((m) => m.id)} small={small} class="[--stage:11rem] md:[--stage:clamp(14rem,34svh,22rem)]">
+      <h1 class="px-gutter pt-7 pb-4 text-title">{f.title}</h1>
+    </Lineup>
+  </div>
+  <form id="filters" aria-label={f.filters} class="needs-js grid gap-[2px] border-y-2 border-noir bg-noir" data-line={JSON.stringify({ ids: line.map((m) => m.id), small })} data-count={JSON.stringify(f.count)} data-intl={intl}>
+    <fieldset><legend class="sr-only">{f.family}</legend>
+      <div class="grid grid-cols-4 gap-[2px] lg:grid-cols-8">
+        <label class="choice verb"><input type="radio" name="travail" value="" checked />{t.line.all}</label>
+        {families.map((x) => <label class="choice verb"><input type="radio" name="travail" value={x.id} data-bands={JSON.stringify(x.data.bands)} />{pick(x.data.verb, locale)}</label>)}
+      </div>
+    </fieldset>
+    <div class="grid gap-[2px] lg:grid-cols-[3fr_5fr]">
+      <fieldset><legend class="sr-only">{f.mode}</legend>
+        <div class="grid h-full grid-cols-3 gap-[2px]">{([['', 'any'], ['louer', 'rent'], ['acheter', 'buy']] as const).map(([v, k], i) => <label class="choice"><input type="radio" name="mode" value={v} checked={i === 0} />{f[k]}</label>)}</div>
+      </fieldset>
+      <fieldset class="grid bg-blanc"><legend class="sr-only">{f.capacity}</legend>
+        <p id="capacity-first" class="flex min-h-12 items-center px-gutter py-2 text-[0.95rem] lg:px-5">{f.capacityFirst}</p>
+        {families.map((x) => (
+          <div data-bands-of={x.id} hidden class:list={["grid gap-[2px] bg-noir", x.data.bands.length === 2 ? "grid-cols-3" : "grid-cols-2", "sm:auto-cols-fr sm:grid-flow-col sm:grid-cols-none"]}>
+            {bandNames(x.data.bands, x.data.measure).map((name, i) => <label class="choice"><input type="checkbox" name="capacite" value={i} />{name}</label>)}
+          </div>
+        ))}
+      </fieldset>
+    </div>
+  </form>
+  <div class="needs-js wrap flex min-h-16 flex-wrap items-center gap-x-6 bg-beton py-2"><p id="count" role="status" class="figure text-[1.35rem]">{count(machines.length, f.count, intl)}</p><p class="text-[0.95rem]">{site.sections.prices && t.card.noTax}</p><button type="button" id="reset" hidden class="link ms-auto min-h-11">{f.reset}</button></div>
+  <ul id="cards" class="grid gap-[3px] bg-joint grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
+    {machines.map((m) => <MachineCard locale={locale} machine={m} />)}
+  </ul>
+  <div id="none" hidden class="wall px-gutter py-slab">
+    <h2 class="max-w-[18ch] text-heading">{f.none}</h2>
+    <p class="mt-3 max-w-[44ch] text-lead">{f.noneText}</p>
+    <a class="btn mt-6" href={whatsappLink(t.contact.hello, site.contact.whatsapp)} target="_blank" rel="noopener">{f.ask}</a>
+  </div>
+  {site.sections.compare && <Tray locale={locale} />}
+</Base>
+<script>
+  import { wireButtons } from '../../../lib/buttons';
+  import { bandOf, count } from '../../../lib/format';
+  import { spread } from '../../../lib/scale';
+  import { setScene } from '../../../lib/setScene';
+  const $ = <T extends HTMLElement = HTMLElement>(s: string) => document.querySelector<T>(s)!;
+  const form = $<HTMLFormElement>('#filters');
+  const cards = [...document.querySelectorAll<HTMLElement>('#cards > li')];
+  const start = JSON.parse(form.dataset.line!) as { ids: string[]; small: string[] };
+  const radio = (name: string, value: string) => [...form.querySelectorAll<HTMLInputElement>(`[name="${name}"]`)].find((i) => i.value === value);
+  const boxes = () => [...form.querySelectorAll<HTMLInputElement>('[data-bands-of]:not([hidden]) [name="capacite"]')];
+
+  function apply(keepAddress = false) {
+    const family = form.querySelector<HTMLInputElement>('[name="travail"]:checked')!;
+    const mode = form.querySelector<HTMLInputElement>('[name="mode"]:checked')!.value;
+    for (const group of form.querySelectorAll<HTMLElement>('[data-bands-of]')) {
+      group.hidden = group.dataset.bandsOf !== family.value;
+      if (group.hidden) for (const box of group.querySelectorAll('input')) box.checked = false;
+    }
+    $('#capacity-first').hidden = !!family.value;
+    const bands = boxes().filter((b) => b.checked).map((b) => Number(b.value));
+    const limits = family.value ? (JSON.parse(family.dataset.bands!) as number[]) : [];
+    const shown = cards.filter((card) => {
+      const d = card.dataset;
+      const ok = (!family.value || d.family === family.value) && (!mode || (mode === 'louer' ? 'rent' : 'buy') in d) && (!bands.length || bands.includes(bandOf(Number(d.capacity), limits)));
+      card.hidden = !ok;
+      const add = card.querySelector<HTMLElement>('[data-add]')!;
+      add.dataset.mode = mode === 'acheter' || !('rent' in d) ? 'buy' : 'rent';
+      return ok;
+    }).map((card) => card.dataset.id!);
+    const filtered = !!(family.value || mode);
+    // The line-up follows the filters. Without a job, there are too many machines: it keeps those of the home page that remain.
+    const kept = start.ids.filter((id) => shown.includes(id));
+    if (family.value) setScene($('#scene'), spread(shown, 5)); else setScene($('#scene'), kept, start.small.filter((id) => shown.includes(id)));
+    $('#count').textContent = count(shown.length, JSON.parse(form.dataset.count!), form.dataset.intl!);
+    $('#reset').hidden = !filtered;
+    $('#none').hidden = shown.length > 0;
+    const params = new URLSearchParams();
+    if (family.value) params.set('travail', family.value);
+    if (mode) params.set('mode', mode);
+    if (bands.length) params.set('capacite', bands.join('-'));
+    const query = params.size ? `?${params}` : '';
+    if (!keepAddress) history.replaceState(null, '', location.pathname + query);
+    for (const a of document.querySelectorAll<HTMLAnchorElement>('header a[hreflang], footer a[hreflang]')) a.search = query;
+  }
+  function read() {
+    const params = new URLSearchParams(location.search);
+    (radio('travail', params.get('travail') ?? '') ?? radio('travail', '')!).checked = true;
+    (radio('mode', params.get('mode') ?? '') ?? radio('mode', '')!).checked = true;
+    apply(true);
+    const bands = (params.get('capacite') ?? '').split('-');
+    for (const box of boxes()) box.checked = bands.includes(box.value);
+    apply();
+  }
+  form.addEventListener('change', () => apply());
+  form.addEventListener('submit', (e) => e.preventDefault());
+  $('#reset').addEventListener('click', () => { radio('travail', '')!.checked = true; radio('mode', '')!.checked = true; apply(); radio('travail', '')!.focus(); });
+  read();
+  window.addEventListener('pageshow', (e) => e.persisted && read());
+  wireButtons();
+</script>

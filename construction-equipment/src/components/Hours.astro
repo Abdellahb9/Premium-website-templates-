@@ -1,0 +1,20 @@
+---
+import { site, type Locale } from '../config/site';
+import { intlLocale, useTexts } from '../lib/i18n';
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+// 2024-01-07 was a Sunday, so day n of the week is 2024-01-07 + n.
+const dayName = (d: number) => new Intl.DateTimeFormat(intlLocale(locale), { weekday: 'long', timeZone: 'UTC' }).format(new Date(Date.UTC(2024, 0, 7 + d)));
+const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const key = (d: number) => site.hours.filter((h) => h.days.includes(d)).map((h) => `${h.open} – ${h.close}`);
+// Monday first; neighbours with the same hours share a line.
+const rows: { days: number[]; times: string[] }[] = [];
+for (const d of [1, 2, 3, 4, 5, 6, 0]) {
+  const times = key(d), last = rows.at(-1);
+  if (last && last.times.join() === times.join()) last.days.push(d);
+  else rows.push({ days: [d], times });
+}
+---
+<dl class="grid grid-cols-[auto_1fr] gap-x-6 gap-y-1">
+  {rows.map(({ days, times }) => <><dt class="whitespace-nowrap">{capital(dayName(days[0]!))}{days.length > 1 && ` – ${dayName(days.at(-1)!)}`}</dt><dd class="tabular-nums">{times.length ? times.map((x) => <span dir="ltr" class="block whitespace-nowrap rtl:text-end">{x}</span>) : useTexts(locale).contact.closed}</dd></>)}
+</dl>

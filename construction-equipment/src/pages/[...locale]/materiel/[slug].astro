@@ -1,0 +1,99 @@
+---
+import { site, type Locale } from '../../../config/site';
+import Base from '../../../layouts/Base.astro';
+import Lineup from '../../../components/Lineup.astro';
+import MachineDrawing from '../../../components/MachineDrawing.astro';
+import Symbols from '../../../components/Symbols.astro';
+import Tray from '../../../components/Tray.astro';
+import { getList } from '../../../lib/content';
+import { getFleet } from '../../../lib/fleet';
+import { number, put } from '../../../lib/format';
+import { intlLocale, pick, useTexts } from '../../../lib/i18n';
+import { whatsappLink } from '../../../lib/message';
+import { filterHref, href, localePaths } from '../../../lib/routes';
+export async function getStaticPaths() {
+  const machines = await getList('machines');
+  return localePaths().flatMap(({ params, props }) => machines.map((m) => ({ params: { ...params, slug: m.id }, props: { ...props, id: m.id } })));
+}
+interface Props { locale: Locale; id: string; }
+const { locale, id } = Astro.props;
+const t = useTexts(locale), x = t.machine, prices = site.sections.prices;
+const { machines } = await getFleet(locale);
+const m = machines.find((y) => y.id === id)!, d = m.data;
+const family = machines.filter((y) => y.family.id === m.family.id), at = family.indexOf(m);
+const neighbours = [['smaller', family[at - 1]], ['larger', family[at + 1]]] as const;
+const raised = 'heightUp' in d.specs;
+const text = pick(d.text, locale);
+const absolute = (path: string) => new URL(path, site.url).href;
+const product = {
+  '@context': 'https://schema.org', '@type': 'Product', name: m.name, description: text, model: d.model, brand: { '@type': 'Brand', name: d.brand }, category: m.kind, url: absolute(m.url),
+  additionalProperty: m.specs.map((s) => ({ '@type': 'PropertyValue', name: s.label, value: s.text })),
+  ...(d.sale && prices ? { offers: { '@type': 'Offer', price: d.sale.price, priceCurrency: site.currency.code, itemCondition: `https://schema.org/${d.sale.condition === 'new' ? 'New' : 'Used'}Condition`, availability: 'https://schema.org/InStock', url: absolute(m.url) } } : {}),
+};
+// Both neighbours are drawn at one scale.
+const largest = { length: Math.max(...neighbours.map(([, n]) => n?.data.length ?? 0)), height: Math.max(...neighbours.map(([, n]) => n?.data.height ?? 0)) };
+const scenery = [m, ...neighbours.flatMap(([, n]) => (n ? [n] : []))];
+---
+<Base locale={locale} page="fleet" slug={id} title={`${m.name}, ${m.capacityText}`} description={put(x.description, { name: m.name, capacity: m.capacityText, text })}>
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(product).replace(/</g, '\\u003c')} />
+  <Symbols machines={scenery} />
+  <div class="stage">
+    <Lineup locale={locale} machines={[m]} shown={[id]} small={[id]} links={false} class="[--stage:15rem] md:[--stage:clamp(18rem,46svh,30rem)]">
+      <div class="px-gutter pt-4 pb-6">
+        <p><a class="link inline-flex min-h-11 items-center" href={href('fleet', locale)}>{t.nav.fleet}</a><span aria-hidden="true" class="px-2">/</span><a class="link inline-flex min-h-11 items-center" href={filterHref(locale, { travail: m.family.id })}>{pick(m.family.data.name, locale)}</a></p>
+        <h1 class="mt-2 max-w-[18ch] text-title">{m.kind} <bdi dir="ltr" class="whitespace-nowrap">{m.code}</bdi></h1>
+        <p class="mt-4 max-w-[48ch] text-lead font-medium">{text}</p>
+      </div>
+    </Lineup>
+  </div>
+  <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+    <section class="px-gutter py-slab lg:order-1">
+      <h2 class="text-heading">{x.specs}</h2>
+      {raised && <p class="mt-2 text-ciment">{x.drawnUp}</p>}
+      <table class="mt-6 w-full max-w-[52rem] border-collapse">
+        <thead class="sr-only"><tr><th scope="col">{x.feature}</th><th scope="col">{x.value}</th></tr></thead>
+        <tbody>{m.specs.map((s) => <tr class="border-t-2 border-joint first:border-t-[3px] first:border-noir"><th scope="row" class="py-3 pe-4 text-start font-medium">{s.label}</th><td class:list={['figure py-3 text-end whitespace-nowrap', s.key === m.measure ? 'text-[1.9rem]' : 'text-[1.25rem]']}>{s.text}</td></tr>)}</tbody>
+      </table>
+      {site.sections.compare && <label class="needs-js btn btn-line mt-7 has-checked:bg-noir has-checked:text-blanc"><input type="checkbox" data-compare={id} class="size-5 accent-noir" />{t.card.compare}<span class="sr-only">{locale === 'fr' ? ' : ' : ': '}{m.name}</span></label>}
+    </section>
+    <div class="grid grid-cols-1 lg:order-2 lg:grid-rows-2">
+      {([['rent', d.rent, 'slab', x.notRent], ['buy', d.sale, 'bg-blanc', x.notBuy]] as const).map(([k, offer, look, no]) => (
+        <section class:list={['flex flex-col items-start px-gutter py-10 lg:px-12', look]}>
+          <h2 class="text-heading">{x[k]}</h2>
+          {offer ? (
+            <>
+              {prices ? (k === 'rent' ? (
+                <dl class="mt-5 grid gap-1">{m.day && <div class="flex flex-wrap items-baseline gap-x-2"><dt class="order-2">{t.card.day}</dt><dd class="figure text-price">{m.day}</dd></div>}<div class="flex flex-wrap items-baseline gap-x-2"><dt class="order-2">{t.card.month}</dt><dd class:list={['figure', m.day ? 'text-[1.5rem]' : 'text-price']}>{m.month}</dd></div></dl>
+              ) : <p class="figure mt-5 text-price">{m.price}</p>) : <p class="figure mt-5 text-[1.7rem]">{t.card.onRequest}</p>}
+              <p class="mt-4 max-w-[38ch]">{k === 'rent' ? x.operator[d.operator] : d.sale!.condition === 'new' ? x.new : put(x.used, { year: d.sale!.year ?? '', hours: number(d.sale!.hours ?? 0, intlLocale(locale)) })}{prices && <span class="block">{t.card.noTax}</span>}</p>
+              <button type="button" data-add={id} data-mode={k} data-exact data-label={k === 'rent' ? x.addRent : x.addBuy} data-added={x.inQuote} class:list={['needs-js btn mt-6 data-on:border-noir', k === 'rent' ? 'btn-go data-on:border-blanc data-on:bg-blanc data-on:text-noir' : 'data-on:bg-blanc data-on:text-noir']}><svg viewBox="0 0 20 20" class="on-only size-5" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="m3 10.500 5 5L17.500 5" /></svg><span data-text>{k === 'rent' ? x.addRent : x.addBuy}</span></button>
+            </>
+          ) : <p class="mt-4 max-w-[34ch]">{no}</p>}
+          {k === 'buy' && <p class="mt-auto pt-5"><a class="link inline-flex min-h-11 items-center" href={whatsappLink(put(x.message, { company: pick(site.name, locale), name: m.name }), site.contact.whatsapp)} target="_blank" rel="noopener">{x.question}</a></p>}
+        </section>
+      ))}
+    </div>
+  </div>
+  {neighbours.some(([, n]) => n) && (
+    <section class="wall">
+      <h2 class="px-gutter pt-slab text-heading">{x.size}</h2>
+      <ul class="mt-6 grid sm:grid-cols-2">
+        {neighbours.map(([k, n]) => n && (
+          <li class="relative border-b-[4.5rem] border-noir [container-type:inline-size] only:col-span-full"><a href={n.url} class="group flex h-64 items-end justify-center" style={`--u:min(82cqw / ${largest.length}, 14rem / ${largest.height})`}>
+            <MachineDrawing id={n.id} length={n.data.length} height={n.data.height} style={`width:calc(var(--u) * ${n.data.length});height:calc(var(--u) * ${n.data.height})`} />
+            <span class="absolute inset-x-0 mb-[-4.5rem] flex h-[4.5rem] flex-wrap content-center items-baseline justify-center gap-x-3 px-4 text-center text-blanc group-hover:underline"><span>{x[k]}</span><span class="figure text-[1.35rem]">{n.capacityText}</span><bdi dir="ltr">{n.data.model}</bdi></span>
+          </a></li>
+        ))}
+      </ul>
+    </section>
+  )}
+  {site.sections.compare && <Tray locale={locale} />}
+</Base>
+<style>
+  .on-only { display: none; }
+  [data-on] .on-only { display: block; }
+</style>
+<script>
+  import { wireButtons } from '../../../lib/buttons';
+  wireButtons();
+</script>

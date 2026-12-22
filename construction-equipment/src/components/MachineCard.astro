@@ -1,0 +1,39 @@
+---
+/** One machine in the fleet: its capacity first, then the drawing beside a person at the same scale. */
+import { site, type Locale } from '../config/site';
+import type { View } from '../lib/fleet';
+import { useTexts } from '../lib/i18n';
+import { PERSON } from '../lib/scale';
+import MachineDrawing from './MachineDrawing.astro';
+interface Props { locale: Locale; machine: View; }
+const { locale, machine: m } = Astro.props;
+const t = useTexts(locale).card;
+const total = PERSON.length + m.data.length * 1.06 + 0.4;
+const style = (l: number, h: number) => `width:calc(var(--u) * ${l});height:calc(var(--u) * ${h})`;
+---
+<li class="card grid grid-rows-[auto_1fr_auto] bg-beton-clair" data-id={m.id} data-family={m.family.id} data-capacity={m.capacity} data-rent={m.data.rent ? '' : undefined} data-buy={m.data.sale ? '' : undefined}>
+  <div class="relative p-5 pb-0 sm:p-6 sm:pb-0">
+    <p class="figure text-figure">{m.capacityText}</p>
+    <h2 class="mt-2 font-text! text-[1.12rem] leading-tight! font-bold! tracking-normal!"><a href={m.url} class="decoration-2 underline-offset-4 after:absolute after:inset-0 after:content-[''] hover:underline">{m.kind} <bdi dir="ltr" class="whitespace-nowrap">{m.code}</bdi></a></h2>
+    <div class="mt-5 [container-type:inline-size]"><div class="flex h-48 items-end justify-between" style={`--u:min(100cqw / ${total.toFixed(2)}, 12rem / ${m.data.height * 1.02})`}>
+      <MachineDrawing id="person" {...PERSON} style={style(PERSON.length, PERSON.height)} />
+      <MachineDrawing id={m.id} length={m.data.length} height={m.data.height} style={style(m.data.length, m.data.height)} />
+    </div></div>
+  </div>
+  <dl class="grid grid-cols-2 border-t-[3px] border-noir">
+    <div class="p-5 py-4 sm:px-6"><dt class="text-ciment">{t.rent}</dt><dd class="font-bold">{!m.data.rent ? '–' : !site.sections.prices ? t.onRequest : m.day ? <>{m.day} <span class="font-normal">{t.day}</span></> : <>{m.month} <span class="font-normal">{t.month}</span></>}</dd></div>
+    <div class="border-s-2 border-joint p-5 py-4 sm:px-6"><dt class="text-ciment">{t.sale}</dt><dd class="font-bold">{!m.data.sale ? '–' : !site.sections.prices ? t.onRequest : <>{m.price} <span class="block font-normal">{m.age}</span></>}</dd></div>
+  </dl>
+  <div class="needs-js grid grid-cols-[auto_1fr] border-t-2 border-joint">
+    {site.sections.compare && <label class="flex min-h-13 items-center gap-2.5 px-5 font-semibold hover:bg-beton sm:px-6"><input type="checkbox" data-compare={m.id} class="size-5 accent-noir" /><span>{t.compare}<span class="sr-only">{locale === 'fr' ? ' : ' : ': '}{m.name}</span></span></label>}
+    <button type="button" data-add={m.id} data-mode={m.data.rent ? 'rent' : 'buy'} data-label={t.add} data-added={t.added} class="add min-h-13 px-4 font-bold first:col-span-2"><span data-text>{t.add}</span><span class="sr-only">{locale === 'fr' ? ' : ' : ': '}{m.name}</span></button>
+  </div>
+</li>
+<style>
+  .card { content-visibility: auto; contain-intrinsic-size: auto 29rem; }
+  .add { background: var(--color-noir); color: var(--color-blanc); }
+  .add:hover { background: var(--color-ciment); }
+  .add[data-on] { background: var(--color-vermillon); }
+  .card :focus-visible { outline-offset: -4px; }
+  .add:focus-visible { --focus: var(--color-blanc); }
+</style>

@@ -1,0 +1,241 @@
+---
+import { site, type Locale } from '../../config/site';
+import Base from '../../layouts/Base.astro';
+import Symbols from '../../components/Symbols.astro';
+import { getFleet } from '../../lib/fleet';
+import { intlLocale, useTexts } from '../../lib/i18n';
+import { whatsappLink } from '../../lib/message';
+import { href, localePaths } from '../../lib/routes';
+export const getStaticPaths = localePaths;
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const t = useTexts(locale), q = t.quote;
+const { machines } = await getFleet(locale);
+const items = Object.fromEntries(machines.map((m) => [m.id, { name: m.name, capacity: m.capacityText, url: m.url, rent: m.data.rent && (site.sections.prices ? (m.day ? `${m.day} ${t.card.day}` : `${m.month} ${t.card.month}`) : t.card.onRequest), buy: m.data.sale && (site.sections.prices ? `${m.price}, ${m.age}` : t.card.onRequest), always: m.data.operator === 'always' }]));
+const data = { items, texts: q, intl: intlLocale(locale), whatsapp: site.contact.whatsapp, email: site.contact.email };
+const steps = ['machines', 'site', 'you', 'check'] as const;
+---
+<Base locale={locale} page="quote">
+  <Symbols machines={machines} />
+  <div class="wall px-gutter pt-8 pb-6"><h1 class="text-title">{q.title}</h1></div>
+  <noscript><p class="px-gutter py-slab text-lead">{q.noScript} <a class="link" href={whatsappLink(t.contact.hello, site.contact.whatsapp)}>{t.contact.whatsapp}</a></p></noscript>
+  <div class="needs-js">
+    <ol id="steps" class="grid grid-cols-4 gap-[2px] border-y-2 border-noir bg-noir">
+      {steps.map((s, i) => <li class="step grid content-center gap-x-3 bg-blanc px-2 py-2.5 text-center sm:flex sm:items-center sm:px-6 sm:text-start"><span class="figure text-[1.5rem] sm:text-[2rem]">{i + 1}</span><span class="text-[0.86rem] font-semibold sm:text-[1rem]">{q.steps[s]}</span></li>)}
+    </ol>
+    <form id="form" novalidate class="min-h-[50vh]">
+      <section data-step class="px-gutter py-9 lg:py-12" aria-labelledby="s1">
+        <h2 id="s1" tabindex="-1" class="text-heading outline-none">{q.steps.machines}</h2>
+        <ul id="lines" class="mt-6 grid gap-[3px]"></ul>
+        <p id="no-lines" class="mt-4 max-w-[48ch] text-lead">{q.empty}</p>
+        <p class="mt-3"><a class="link inline-flex min-h-11 items-center" href={href('fleet', locale)}>{q.browse}</a></p>
+        <div class="mt-5 max-w-[46rem]"><label class="font-bold" for="need" id="need-label" data-needed={q.need} data-optional={q.needOptional}>{q.need}</label><p id="need-hint" class="text-ciment">{q.needHint}</p><textarea id="need" name="need" rows="3" maxlength="400" class="field mt-2" aria-describedby="need-hint need-error"></textarea><p id="need-error" class="error"></p></div>
+      </section>
+      <section data-step hidden class="px-gutter py-9 lg:py-12" aria-labelledby="s2">
+        <h2 id="s2" tabindex="-1" class="text-heading outline-none">{q.steps.site}</h2>
+        <div class="mt-6 grid max-w-[46rem] gap-7">
+          <div><label class="font-bold" for="city">{q.city}</label><input id="city" name="city" required maxlength="60" autocomplete="address-level2" class="field mt-2" aria-describedby="city-error" /><p id="city-error" class="error"></p></div>
+          <div id="rental" class="grid gap-7">
+            <div class="grid gap-7 sm:grid-cols-2">
+              <div><label class="font-bold" for="start">{q.start}</label><input id="start" name="start" type="date" class="field mt-2" aria-describedby="start-error" /><p id="start-error" class="error"></p></div>
+              <div><label class="font-bold" for="duration">{q.duration}</label><div class="mt-2 grid grid-cols-[5.5rem_1fr]"><input id="duration" name="duration" type="number" inputmode="numeric" min="1" max="99" class="field border-e-0" aria-describedby="duration-error" /><select id="unit" name="unit" aria-label={q.unit} class="field">{(['day', 'week', 'month'] as const).map((u) => <option value={u}>{q.units[u]}</option>)}</select></div><p id="duration-error" class="error"></p></div>
+            </div>
+            <fieldset><legend class="font-bold">{q.operator}</legend><div class="mt-2 grid gap-[2px] border-2 border-noir bg-noir sm:grid-cols-3">{(['with', 'without', 'advise'] as const).map((v) => <label class="choice"><input type="radio" name="operator" value={v} checked={v === 'advise'} />{q.operators[v]}</label>)}</div><p id="always" hidden class="mt-2">{q.operatorAlways}</p></fieldset>
+          </div>
+          <fieldset><legend class="font-bold">{q.transport}</legend><div class="mt-2 grid gap-[2px] border-2 border-noir bg-noir sm:grid-cols-2">{(['deliver', 'collect'] as const).map((v, i) => <label class="choice"><input type="radio" name="transport" value={v} checked={i === 0} />{q.transports[v]}</label>)}</div></fieldset>
+        </div>
+      </section>
+      <section data-step hidden class="px-gutter py-9 lg:py-12" aria-labelledby="s3">
+        <h2 id="s3" tabindex="-1" class="text-heading outline-none">{q.steps.you}</h2>
+        <div class="mt-6 grid max-w-[46rem] gap-7">
+          <div><label class="font-bold" for="name">{q.name}</label><input id="name" name="name" required maxlength="80" autocomplete="name" class="field mt-2" aria-describedby="name-error" /><p id="name-error" class="error"></p></div>
+          <div><label class="font-bold" for="company">{q.company}</label><input id="company" name="company" maxlength="80" autocomplete="organization" class="field mt-2" /></div>
+          <div><label class="font-bold" for="phone">{q.phone}</label><p id="phone-hint" class="text-ciment">{q.phoneHint}</p><input id="phone" name="phone" type="tel" dir="ltr" maxlength="24" autocomplete="tel" class="field mt-2 rtl:text-right" aria-describedby="phone-hint phone-error" /><p id="phone-error" class="error"></p></div>
+        </div>
+      </section>
+      <section data-step hidden class="px-gutter py-9 lg:py-12" aria-labelledby="s4">
+        <h2 id="s4" tabindex="-1" class="text-heading outline-none">{q.steps.check}</h2>
+        <p class="mt-2 text-lead">{q.checkText}</p>
+        <div class="mt-6 grid max-w-[62rem] gap-[3px]">
+          {steps.slice(0, 3).map((s, i) => <div class="grid gap-x-8 gap-y-2 bg-blanc p-5 sm:grid-cols-[11rem_1fr_auto] sm:p-6"><h3 class="text-[1.25rem]">{q.steps[s]}</h3><p data-review={i} class="break-words whitespace-pre-line"></p><button type="button" data-edit={i} class="link min-h-11 justify-self-start sm:self-start" aria-label={q.editName.replace('{name}', q.steps[s])}>{q.edit}</button></div>)}
+        </div>
+      </section>
+      <div class="flex flex-wrap gap-3 px-gutter pb-slab"><button type="button" id="back" hidden class="btn btn-line">{q.back}</button><button id="next" class="btn min-w-48" data-next={q.next} data-send={q.send}>{q.next}</button></div>
+    </form>
+    <section id="after" hidden tabindex="-1" class="slab px-gutter py-slab outline-none" aria-labelledby="after-title">
+      <h2 id="after-title" class="max-w-[16ch] text-heading">{q.after}</h2>
+      <p class="mt-3 max-w-[56ch] text-lead">{q.afterText}</p>
+      <p class="mt-6 font-bold">{q.nothing}</p>
+      <p class="flex flex-wrap gap-x-7"><a id="after-whatsapp" class="link inline-flex min-h-11 items-center" target="_blank" rel="noopener">{q.openWhatsapp}</a>{site.contact.email && <a id="after-email" class="link inline-flex min-h-11 items-center">{q.openEmail}</a>}<button type="button" id="after-copy" class="link min-h-11">{q.copy}</button></p>
+      <pre id="after-text" class="mt-4 max-w-[62rem] bg-blanc p-5 font-[inherit] break-words whitespace-pre-wrap text-noir"></pre>
+      <p id="copy-status" role="status" class="mt-3 font-bold"></p>
+    </section>
+  </div>
+  <template id="line">
+    <li class="grid items-center gap-x-6 gap-y-4 bg-blanc p-4 sm:p-5 lg:grid-cols-[9rem_minmax(0,1fr)_15rem_auto_auto]">
+      <svg class="machine hidden h-16 w-full lg:block" aria-hidden="true"><use /></svg>
+      <div class="min-w-0"><p class="font-bold"><a data-name class="decoration-2 underline-offset-4 hover:underline"></a></p><p data-offer class="text-ciment"></p></div>
+      <div role="group" data-modes class="grid grid-cols-2 gap-[2px] border-2 border-noir bg-noir"><label class="choice min-h-11"><input type="radio" value="rent" />{q.rent}</label><label class="choice min-h-11"><input type="radio" value="buy" />{q.buy}</label></div>
+      <div class="flex items-center justify-between gap-4 lg:contents">
+        <div class="flex items-center" role="group" data-group><button type="button" data-less class="count">−</button><span data-quantity class="figure w-11 text-center text-[1.2rem]"></span><button type="button" data-more class="count">+</button></div>
+        <button type="button" data-remove class="grid size-11 place-items-center hover:bg-beton"><svg viewBox="0 0 20 20" class="size-5" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16" /></svg></button>
+      </div>
+    </li>
+  </template>
+  <script is:inline type="application/json" id="data" set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />
+</Base>
+<style is:global>
+  .count { width: 2.9rem; height: 2.9rem; border: 2px solid var(--color-noir); font-size: 1.4rem; font-weight: 700; line-height: 1; }
+  .count:hover { background: var(--color-beton); }
+  .count:disabled { opacity: 0.35; cursor: default; }
+  .error { margin-top: 0.4rem; font-weight: 700; color: var(--color-alerte); }
+  .error:empty { display: none; }
+  .step[aria-current] { background: var(--color-noir); color: var(--color-blanc); }
+  .step[data-done] { background: var(--color-beton); }
+</style>
+<script>
+  import { count, put, type Forms } from '../../lib/format';
+  import { mailLink, whatsappLink } from '../../lib/message';
+  import { changeMode, getQuote, MAX, onStore, setLine, type Line, type Mode } from '../../lib/store';
+  const $ = <T extends HTMLElement = HTMLElement>(s: string) => document.querySelector<T>(s)!;
+  type Item = { name: string; capacity: string; url: string; rent: string | null; buy: string | null; always: boolean };
+  type Texts = { [key: string]: string } & { message: Record<string, string>; steps: Record<string, string>; durations: Record<string, Forms>; operators: Record<string, string>; transports: Record<string, string> };
+  const data = JSON.parse($('#data').textContent!) as { items: Record<string, Item>; texts: Texts; intl: string; whatsapp: string | null; email: string };
+  const t = data.texts, m = t.message;
+  const form = $<HTMLFormElement>('#form');
+  const sections = [...document.querySelectorAll<HTMLElement>('[data-step]')];
+  const input = (id: string) => $<HTMLInputElement>(`#${id}`);
+  const value = (id: string) => input(id).value.trim();
+  const radio = (name: string) => (form.elements.namedItem(name) as RadioNodeList).value;
+  // Machines that left the fleet, or are no longer for rent or for sale, are ignored.
+  const lines = () => getQuote().filter((l) => data.items[l.id]?.[l.mode]);
+  const today = () => new Date().toISOString().slice(0, 10); // Morocco is on GMT all year
+  const renting = () => { const l = lines(); return !l.length || l.some((x) => x.mode === 'rent'); };
+  let step = 0;
+
+  function drawLines() {
+    const all = lines();
+    const focused = (document.activeElement as HTMLElement | null)?.dataset.key;
+    $('#no-lines').hidden = all.length > 0;
+    const label = $('#need-label');
+    label.textContent = (all.length ? label.dataset.optional : label.dataset.needed)!;
+    $('#lines').replaceChildren(...all.map((line) => {
+      const { id, mode, n } = line, item = data.items[id]!;
+      const row = ($<HTMLTemplateElement>('#line').content.cloneNode(true) as DocumentFragment).firstElementChild as HTMLElement;
+      const part = <T extends HTMLElement = HTMLElement>(name: string) => row.querySelector<T>(`[data-${name}]`)!;
+      const symbol = document.querySelector(`#m-${id}`)!;
+      const svg = row.querySelector('svg')!;
+      svg.setAttribute('viewBox', symbol.getAttribute('viewBox')!);
+      svg.querySelector('use')!.setAttribute('href', `#m-${id}`);
+      const link = part<HTMLAnchorElement>('name');
+      link.textContent = `${item.name}, ${item.capacity}`; link.href = item.url;
+      part('offer').textContent = item[mode];
+      const name = { name: item.name };
+      part('modes').setAttribute('aria-label', put(t.mode!, name));
+      for (const r of part('modes').querySelectorAll('input')) {
+        r.name = `mode ${id} ${mode}`; r.checked = r.value === mode; r.dataset.key = `mode ${id} ${r.value}`;
+        r.closest('label')!.hidden = !item[r.value as Mode];
+        r.addEventListener('change', () => changeMode(id, mode, r.value as Mode));
+      }
+      if (!item.rent || !item.buy) part('modes').classList.replace('grid-cols-2', 'grid-cols-1');
+      part('group').setAttribute('aria-label', put(t.quantity!, name));
+      part('quantity').textContent = String(n);
+      const wire = (key: string, text: string, to: number, off = false) => {
+        const b = part<HTMLButtonElement>(key);
+        b.setAttribute('aria-label', put(text, name)); b.dataset.key = `${key} ${id} ${mode}`; b.disabled = off;
+        b.addEventListener('click', () => setLine(id, mode, to));
+      };
+      wire('less', t.less!, n - 1, n === 1); wire('more', t.more!, n + 1, n >= MAX); wire('remove', t.removeOne!, 0);
+      return row;
+    }));
+    if (focused && !document.activeElement?.closest('#lines')) {
+      const same = document.querySelector<HTMLElement>(`[data-key="${CSS.escape(focused)}"]:not(:disabled)`);
+      if (same || /^(less|more|remove|mode) /.test(focused)) (same ?? $('#lines').querySelector<HTMLElement>('button:not(:disabled)') ?? $('#s1')).focus();
+    }
+    $('#rental').hidden = !renting();
+    $('#always').hidden = !all.some((l) => l.mode === 'rent' && data.items[l.id]!.always);
+    $('#after').hidden = true;
+    if (step === 3) review();
+  }
+
+  const fail = (id: string, message: string) => { input(id).setAttribute('aria-invalid', String(!!message)); $(`#${id}-error`).textContent = message; return message ? id : ''; };
+  const checks: (() => string[])[] = [
+    () => [fail('need', lines().length || value('need') ? '' : t.needMissing!)],
+    () => {
+      const must = lines().some((l) => l.mode === 'rent'), on = renting(), start = value('start'), raw = value('duration'), n = Number(raw);
+      return [
+        fail('city', value('city') ? '' : t.cityMissing!),
+        fail('start', !on ? '' : start ? (start < today() ? t.startPast! : '') : must || input('start').validity.badInput ? t.startMissing! : ''),
+        fail('duration', !on ? '' : raw || input('duration').validity.badInput ? (Number.isInteger(n) && n >= 1 && n <= 99 ? '' : t.durationMissing!) : must ? t.durationMissing! : ''),
+      ];
+    },
+    () => [fail('name', value('name') ? '' : t.nameMissing!), fail('phone', !value('phone') || (value('phone').match(/\d/g) ?? []).length >= 9 ? '' : t.phoneWrong!)],
+  ];
+
+  /** The request in three groups: machines, site, person. */
+  function groups(): string[][] {
+    const all = lines();
+    const list = (mode: Mode) => { const some = all.filter((l: Line) => l.mode === mode); return some.length ? [m[mode]!, ...some.map((l) => put(m.line!, { n: l.n, name: data.items[l.id]!.name, capacity: data.items[l.id]!.capacity }))] : []; };
+    const say = (key: string, x: string) => (x ? [put(m[key]!, { x })] : []);
+    const on = renting(), start = value('start');
+    return [
+      [...list('rent'), ...list('buy'), ...say('need', value('need'))],
+      [...say('city', value('city')),
+        ...(on && start ? say('start', new Intl.DateTimeFormat(data.intl, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${start}T12:00:00Z`))) : []),
+        ...(on && value('duration') ? say('duration', count(Number(value('duration')), t.durations[input('unit').value]!, data.intl)) : []),
+        ...(on ? say('operator', t.operators[radio('operator')]!) : []),
+        ...say('transport', t.transports[radio('transport')]!)],
+      [...say('name', value('name')), ...say('company', value('company')), ...say('phone', value('phone'))],
+    ];
+  }
+  const review = () => groups().forEach((g, i) => { $(`[data-review="${i}"]`).textContent = g.join('\n'); });
+
+  function show(to: number, focus = true) {
+    step = to;
+    sections.forEach((s, i) => { s.hidden = i !== to; });
+    document.querySelectorAll<HTMLElement>('#steps li').forEach((li, i) => { li.toggleAttribute('data-done', i < to); if (i === to) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); });
+    $('#back').hidden = to === 0;
+    const next = $('#next');
+    next.textContent = (to === 3 ? next.dataset.send : next.dataset.next)!;
+    next.classList.toggle('btn-go', to === 3);
+    $('#after').hidden = true;
+    if (to === 3) review();
+    if (focus) { const title = $(`#s${to + 1}`); title.setAttribute('aria-label', put(t.stepOf!, { n: to + 1, name: title.textContent! })); $('#steps').scrollIntoView({ block: 'nearest' }); title.focus(); }
+  }
+  /** The first step up to "to" that is not complete, or -1. Shows its errors. */
+  const incomplete = (to: number) => checks.slice(0, to).findIndex((check) => check().some(Boolean));
+  const go = (to: number) => { history.pushState({ step: to }, ''); show(to); };
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const wrong = incomplete(Math.min(step + 1, 3));
+    if (wrong >= 0) {
+      if (wrong !== step) go(wrong);
+      sections[wrong]!.querySelector<HTMLElement>('[aria-invalid="true"]')!.focus();
+      return;
+    }
+    if (step < 3) return go(step + 1);
+    const message = [put(m.hello!, {}), ...groups().map((g) => g.join('\n'))].join('\n\n');
+    const whatsapp = whatsappLink(message, data.whatsapp);
+    window.open(whatsapp, '_blank', 'noopener');
+    $<HTMLAnchorElement>('#after-whatsapp').href = whatsapp;
+    const mail = document.querySelector<HTMLAnchorElement>('#after-email');
+    if (mail) mail.href = mailLink(data.email, put(t.subject!, { name: value('name') }), message);
+    $('#after-text').textContent = message;
+    $('#copy-status').textContent = '';
+    $('#after').hidden = false;
+    $('#after').focus();
+  });
+  $('#back').addEventListener('click', () => go(step - 1));
+  for (const b of document.querySelectorAll<HTMLElement>('[data-edit]')) b.addEventListener('click', () => go(Number(b.dataset.edit)));
+  form.addEventListener('input', (e) => { const el = e.target as HTMLInputElement; if (el.getAttribute('aria-invalid') === 'true') fail(el.id, ''); $('#after').hidden = true; });
+  // The browser's own Back button returns to the previous step.
+  window.addEventListener('popstate', (e) => show(Number((e.state as { step?: number } | null)?.step ?? 0)));
+  history.replaceState({ step: 0 }, '');
+  $('#after-copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText($('#after-text').textContent!); $('#copy-status').textContent = t.copied!; } catch { $('#copy-status').textContent = t.copyFailed!; }
+  });
+  input('start').min = today();
+  show(0, false);
+  onStore(drawLines);
+</script>

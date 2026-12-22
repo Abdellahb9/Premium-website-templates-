@@ -1,0 +1,5 @@
+---
+interface Props { id: string; length: number; height: number; class?: string; style?: string; }
+const { id, length, height, class: extra, style } = Astro.props;
+---
+<svg class:list={['machine', extra]} style={style} viewBox={`0 0 ${length} ${height}`} aria-hidden="true"><use href={`#m-${id}`} /></svg>

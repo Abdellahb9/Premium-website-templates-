@@ -1,0 +1,31 @@
+---
+/** The scale line-up. Every machine given is in the page; "shown" are visible first, "small" of them on phones. Scripts call setScene() to change it. */
+import type { Locale } from '../config/site';
+import type { View } from '../lib/fleet';
+import { useTexts } from '../lib/i18n';
+import { PERSON, sceneStyle } from '../lib/scale';
+import MachineDrawing from './MachineDrawing.astro';
+interface Props { locale: Locale; machines: View[]; shown: string[]; small: string[]; id?: string; links?: boolean; stage?: string; class?: string; }
+const { locale, machines, shown, small, id, links = true, stage, class: extra } = Astro.props;
+const t = useTexts(locale);
+const size = (ids: string[]) => machines.filter((m) => ids.includes(m.id)).map((m) => m.data);
+const sorted = [...machines].sort((a, b) => a.data.height - b.data.height);
+---
+<div class:list={['scene', extra]} id={id} style={`${sceneStyle(size(shown), size(small))}${stage ? `;--stage:${stage}` : ''}`}>
+  <slot />
+  <ul aria-label={t.line.label}>
+    <li style={`--l:${PERSON.length};--h:${PERSON.height}`}><MachineDrawing id="person" {...PERSON} /><span class="tag person">{t.line.person}</span></li>
+    {sorted.map((m) => {
+      const Tag = links ? 'a' : 'div';
+      return (
+        <li data-machine={m.id} data-l={m.data.length} data-h={m.data.height} hidden={!shown.includes(m.id)} class:list={[!small.includes(m.id) && 'wide-only']} style={`--l:${m.data.length};--h:${m.data.height}`}>
+          <Tag {...(links ? { href: m.url } : {})}>
+            <MachineDrawing id={m.id} length={m.data.length} height={m.data.height} />
+            <span class="tag"><span class="sr-only">{m.kind} </span><span class="figure text-[1.35em]">{m.capacityText}</span> <bdi dir="ltr">{m.data.model}</bdi></span>
+          </Tag>
+        </li>
+      );
+    })}
+  </ul>
+  <div class="ruler" aria-hidden="true">{[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => <span style={`--n:${n}`} data-unit={t.line.metre}></span>)}</div>
+</div>

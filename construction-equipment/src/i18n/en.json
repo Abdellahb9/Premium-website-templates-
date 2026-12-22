@@ -1,0 +1,476 @@
+{
+  "languageName": "English",
+  "languageShort": "EN",
+  "skip": "Skip to content",
+  "nav": {
+    "label": "Main navigation",
+    "menu": "Menu",
+    "fleet": "Equipment",
+    "terms": "Rental and sales",
+    "projects": "Projects",
+    "quote": "Quote"
+  },
+  "meta": {
+    "home": {
+      "title": "construction equipment in Tangier",
+      "description": "Excavators, cranes, platforms, rollers and generators to rent or buy in Tangier. Compare machines to scale and ask for a quote by WhatsApp."
+    },
+    "fleet": {
+      "title": "Machines to rent or buy",
+      "description": "The whole fleet drawn to scale: filter by job, capacity, rent or buy, then compare up to three machines."
+    },
+    "compare": {
+      "title": "Compare machines",
+      "description": "Up to three machines side by side, drawn at the same scale, with sizes, capacities and prices."
+    },
+    "terms": {
+      "title": "Rent or buy a machine",
+      "description": "What rental includes, with or without an operator, how we deliver, and how buying a new or used machine works."
+    },
+    "projects": {
+      "title": "Projects in our region",
+      "description": "A quay, a quarry, a network, a platform, a building: what our machines did there, for how long and with which equipment."
+    },
+    "quote": {
+      "title": "Ask for a quote",
+      "description": "Four short steps: machines, site, your details, a check. Your request then opens in WhatsApp."
+    }
+  },
+  "kinds": {
+    "mini-pelle": "Mini excavator",
+    "pelle": "Crawler excavator",
+    "tractopelle": "Backhoe loader",
+    "chargeuse": "Wheel loader",
+    "bulldozer": "Bulldozer",
+    "telescopique": "Telehandler",
+    "grue-mobile": "Mobile crane",
+    "grue-tour": "Self-erecting crane",
+    "ciseaux": "Scissor lift",
+    "nacelle": "Articulated boom lift",
+    "tandem": "Tandem roller",
+    "monobille": "Single drum roller",
+    "dumper": "Site dumper",
+    "tombereau": "Articulated hauler",
+    "groupe": "Generator",
+    "eclairage": "Light tower"
+  },
+  "measures": {
+    "weight": {
+      "label": "Operating weight",
+      "unit": "t"
+    },
+    "power": {
+      "label": "Power",
+      "unit": "kW"
+    },
+    "digDepth": {
+      "label": "Digging depth",
+      "unit": "m"
+    },
+    "digReach": {
+      "label": "Reach at ground level",
+      "unit": "m"
+    },
+    "bucket": {
+      "label": "Bucket or blade volume",
+      "unit": "m³"
+    },
+    "breakout": {
+      "label": "Breakout force",
+      "unit": "kN"
+    },
+    "blade": {
+      "label": "Blade width",
+      "unit": "m"
+    },
+    "load": {
+      "label": "Maximum load",
+      "unit": "t"
+    },
+    "liftHeight": {
+      "label": "Lifting height",
+      "unit": "m"
+    },
+    "forwardReach": {
+      "label": "Forward reach",
+      "unit": "m"
+    },
+    "boom": {
+      "label": "Boom length",
+      "unit": "m"
+    },
+    "workHeight": {
+      "label": "Working height",
+      "unit": "m"
+    },
+    "platformLoad": {
+      "label": "Platform load",
+      "unit": "kg"
+    },
+    "sideReach": {
+      "label": "Outreach",
+      "unit": "m"
+    },
+    "drum": {
+      "label": "Drum width",
+      "unit": "m"
+    },
+    "payload": {
+      "label": "Payload",
+      "unit": "t"
+    },
+    "skip": {
+      "label": "Skip volume",
+      "unit": "m³"
+    },
+    "kva": {
+      "label": "Electrical output",
+      "unit": "kVA"
+    },
+    "tank": {
+      "label": "Fuel tank",
+      "unit": "L"
+    },
+    "autonomy": {
+      "label": "Run time",
+      "unit": "h"
+    },
+    "noise": {
+      "label": "Noise at 7 m",
+      "unit": "dB(A)"
+    },
+    "lamps": {
+      "label": "Lamps",
+      "unit": ""
+    },
+    "width": {
+      "label": "Width",
+      "unit": "m"
+    },
+    "length": {
+      "label": "Length",
+      "unit": "m"
+    },
+    "height": {
+      "label": "Height",
+      "unit": "m"
+    },
+    "heightUp": {
+      "label": "Raised height",
+      "unit": "m"
+    }
+  },
+  "line": {
+    "label": "Machines drawn to scale beside a 1.75 m person",
+    "person": "1.75 m",
+    "metre": "m",
+    "pick": "What needs doing?",
+    "all": "All",
+    "see": "See these machines",
+    "seeAll": "See all equipment"
+  },
+  "home": {
+    "title": "The machine that fits the site.",
+    "lead": "{count} to rent or buy, ready to leave Tangier.",
+    "jobs": "You know the job, not the machine",
+    "jobsText": "The machines we most often send out together.",
+    "rent": "Rent",
+    "rentText": "By the day or month, with or without an operator. Servicing and breakdowns are on us.",
+    "rentLink": "See rentals",
+    "buy": "Buy",
+    "buyText": "New, or from our own fleet with its service book. You try it before signing.",
+    "buyLink": "See machines for sale",
+    "project": "See our projects"
+  },
+  "fleet": {
+    "title": "The fleet",
+    "filters": "Filter the equipment",
+    "family": "Job",
+    "mode": "Rent or buy",
+    "any": "Both",
+    "rent": "Rent",
+    "buy": "Buy",
+    "capacity": "Capacity",
+    "capacityFirst": "Choose a job first: capacity is counted in tonnes, metres or kVA depending on the machine.",
+    "below": "Under {b}",
+    "between": "{a} to {b}",
+    "above": "{a} and over",
+    "count": {
+      "zero": "No machines",
+      "one": "{n} machine",
+      "two": "{n} machines",
+      "few": "{n} machines",
+      "many": "{n} machines",
+      "other": "{n} machines"
+    },
+    "none": "No machine matches.",
+    "noneText": "We can often find one through a partner. Tell us about the job.",
+    "reset": "Clear filters",
+    "ask": "Write to us"
+  },
+  "card": {
+    "day": "/ day",
+    "month": "/ month",
+    "sale": "For sale",
+    "rent": "Rental",
+    "new": "new",
+    "used": "{year}, {hours} h",
+    "onRequest": "On request",
+    "rentOnly": "Rental only",
+    "noTax": "Prices exclude tax and transport.",
+    "add": "Add to quote",
+    "added": "In your quote",
+    "addName": "Add to quote: {name}",
+    "removeName": "Remove from quote: {name}",
+    "compare": "Compare",
+    "compareName": "Compare: {name}"
+  },
+  "tray": {
+    "label": "Comparison",
+    "count": {
+      "zero": "",
+      "one": "{n} machine chosen",
+      "two": "{n} machines chosen",
+      "few": "{n} machines chosen",
+      "many": "{n} machines chosen",
+      "other": "{n} machines chosen"
+    },
+    "more": "Add another one to compare",
+    "full": "Three at most. Remove one first.",
+    "go": "Compare",
+    "clear": "Clear"
+  },
+  "compare": {
+    "title": "Side by side",
+    "empty": "Nothing to compare yet.",
+    "emptyText": "Tick “Compare” on two or three machines in the fleet.",
+    "one": "Add a second machine to see the differences.",
+    "table": "Compared specifications",
+    "remove": "Remove",
+    "removeName": "Remove from comparison: {name}",
+    "add": "Add a machine",
+    "differences": "Differences only",
+    "feature": "Feature",
+    "day": "Rental, per day",
+    "month": "Rental, per month",
+    "sale": "Sale price",
+    "noScript": "Turn on JavaScript to compare, or write to us with the models you like."
+  },
+  "machine": {
+    "specs": "Specifications",
+    "feature": "Feature",
+    "value": "Value",
+    "drawnUp": "Drawn in the raised position.",
+    "rent": "Rent it",
+    "buy": "Buy it",
+    "addRent": "Add as rental",
+    "addBuy": "Add as purchase",
+    "inQuote": "In your quote",
+    "notRent": "This machine is not for rent.",
+    "notBuy": "This machine is not for sale.",
+    "operator": {
+      "always": "Always with an operator, included in the price.",
+      "option": "With or without an operator.",
+      "none": "Start-up included, no operator needed."
+    },
+    "new": "New machine",
+    "used": "Used, {year}, {hours} hours",
+    "size": "Same job, another size",
+    "smaller": "Smaller",
+    "larger": "Larger",
+    "question": "Ask a question",
+    "message": "Hello {company}, I have a question about this machine: {name}",
+    "description": "{name} to rent or buy in Tangier: {capacity}. {text}"
+  },
+  "terms": {
+    "title": "Rent or buy",
+    "rent": "When you rent",
+    "buy": "When you buy",
+    "rows": [
+      {
+        "name": "Commitment",
+        "rent": "One day minimum. The monthly price applies from the twentieth day.",
+        "buy": "30% deposit with the order, balance on delivery."
+      },
+      {
+        "name": "Operator",
+        "rent": "Optional on most machines, required on mobile cranes and machines over 20 tonnes.",
+        "buy": "Half a day of handover with your operator."
+      },
+      {
+        "name": "Servicing",
+        "rent": "On us. You refuel and grease each morning.",
+        "buy": "First service free, then a contract if you want one."
+      },
+      {
+        "name": "Breakdown",
+        "rent": "A mechanic on site the same day, or a replacement machine.",
+        "buy": "New: 12-month warranty. Used: 3 months on engine and hydraulics."
+      },
+      {
+        "name": "Deposit and papers",
+        "rent": "Deposit cheque, trade register or national ID, site insurance certificate.",
+        "buy": "Invoice, certificate of conformity and service book."
+      }
+    ],
+    "transport": "Transport",
+    "transportText": "Our low-loaders leave the depot at six. We check access with you the day before: width, slope, cables.",
+    "zones": [
+      {
+        "place": "Tangier and Gzenaya",
+        "text": "Same day"
+      },
+      {
+        "place": "Tétouan, Ksar Sghir, Assilah",
+        "text": "Next day"
+      },
+      {
+        "place": "Larache, Chefchaouen, Al Hoceima",
+        "text": "Within 48 hours"
+      },
+      {
+        "place": "Rest of Morocco",
+        "text": "On request"
+      }
+    ],
+    "depot": "The depot",
+    "depotText": "Come and see the machine before you decide. Call an hour ahead and we will bring it out."
+  },
+  "projects": {
+    "title": "What they have done",
+    "lead": "Five projects between Larache and Tétouan.",
+    "duration": "Duration",
+    "machines": "Machines",
+    "ask": "A similar project?"
+  },
+  "quote": {
+    "title": "Your quote",
+    "steps": {
+      "machines": "Machines",
+      "site": "Site",
+      "you": "You",
+      "check": "Check"
+    },
+    "stepOf": "Step {n} of 4: {name}",
+    "empty": "No machine chosen. Describe the job and we will suggest equipment.",
+    "browse": "Browse the fleet",
+    "rent": "Rent",
+    "buy": "Buy",
+    "mode": "Rent or buy: {name}",
+    "quantity": "Quantity: {name}",
+    "less": "One less: {name}",
+    "more": "One more: {name}",
+    "removeOne": "Remove {name}",
+    "need": "The job to do",
+    "needOptional": "More about the job (optional)",
+    "needHint": "For example: 80 m trench, 1.20 m deep, rocky ground.",
+    "needMissing": "Choose a machine or describe the job.",
+    "city": "Town or district of the site",
+    "cityMissing": "Enter the town of the site.",
+    "start": "Start date",
+    "startMissing": "Choose a start date.",
+    "startPast": "Choose today or a later date.",
+    "duration": "Rental length",
+    "durationMissing": "Enter a length, from 1 to 99.",
+    "unit": "Length unit",
+    "units": {
+      "day": "Days",
+      "week": "Weeks",
+      "month": "Months"
+    },
+    "durations": {
+      "day": {
+        "one": "{n} day",
+        "two": "{n} days",
+        "few": "{n} days",
+        "many": "{n} days",
+        "other": "{n} days"
+      },
+      "week": {
+        "one": "{n} week",
+        "two": "{n} weeks",
+        "few": "{n} weeks",
+        "many": "{n} weeks",
+        "other": "{n} weeks"
+      },
+      "month": {
+        "one": "{n} month",
+        "two": "{n} months",
+        "few": "{n} months",
+        "many": "{n} months",
+        "other": "{n} months"
+      }
+    },
+    "operator": "Operator",
+    "operators": {
+      "with": "With an operator",
+      "without": "Without an operator",
+      "advise": "Let’s discuss it"
+    },
+    "operatorAlways": "Some of the chosen machines always come with their operator.",
+    "transport": "Transport",
+    "transports": {
+      "deliver": "Deliver to the site",
+      "collect": "I will come to the depot"
+    },
+    "name": "Your name",
+    "nameMissing": "Enter your name.",
+    "company": "Company (optional)",
+    "phone": "Phone (optional)",
+    "phoneHint": "Useful if someone else runs the site.",
+    "phoneWrong": "This number looks incomplete.",
+    "next": "Continue",
+    "back": "Back",
+    "edit": "Edit",
+    "editName": "Edit: {name}",
+    "checkText": "Read it through, then open the request in WhatsApp.",
+    "send": "Open in WhatsApp",
+    "after": "One tap left: press Send",
+    "afterText": "WhatsApp has opened with your request. Send it from WhatsApp so that we receive it.",
+    "nothing": "Nothing opened?",
+    "openWhatsapp": "Open WhatsApp",
+    "openEmail": "Open email",
+    "copy": "Copy the text",
+    "copied": "Text copied",
+    "copyFailed": "Copy failed. Select the text above.",
+    "noScript": "This form needs JavaScript. You can also write to us directly:",
+    "subject": "Quote request, {name}",
+    "message": {
+      "hello": "Hello {company}, I would like a quote.",
+      "rent": "To rent:",
+      "buy": "To buy:",
+      "line": "{n} × {name} ({capacity})",
+      "need": "Job: {x}",
+      "city": "Site: {x}",
+      "start": "Start: {x}",
+      "duration": "Length: {x}",
+      "operator": "Operator: {x}",
+      "transport": "Transport: {x}",
+      "name": "Name: {x}",
+      "company": "Company: {x}",
+      "phone": "Phone: {x}"
+    }
+  },
+  "contact": {
+    "hours": "Opening hours",
+    "reach": "Contact",
+    "address": "Depot",
+    "closed": "Closed",
+    "hello": "Hello {company}, I am looking for a machine.",
+    "whatsapp": "Write on WhatsApp",
+    "phone": "Phone",
+    "phonePlaceholder": "number to be added",
+    "directions": "Directions",
+    "showMap": "Show the map",
+    "mapNote": "The map comes from OpenStreetMap and only loads if you ask for it.",
+    "mapTitle": "Map of the depot"
+  },
+  "footer": {
+    "by": "Website by"
+  },
+  "notFound": {
+    "title": "This page is not in the depot.",
+    "text": "The address has changed or the machine has been sold.",
+    "link": "See the equipment"
+  }
+}

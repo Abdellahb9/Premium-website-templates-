@@ -1,0 +1,31 @@
+---
+/** Bar at the bottom of the screen while machines are chosen for comparison. */
+import type { Locale } from '../config/site';
+import { intlLocale, useTexts } from '../lib/i18n';
+import { href } from '../lib/routes';
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const t = useTexts(locale).tray;
+---
+<section id="tray" hidden aria-label={t.label} class="slab sticky bottom-0 z-20 border-t-2 border-ciment" data-count={JSON.stringify(t.count)} data-intl={intlLocale(locale)} data-full={t.full} data-more={t.more}>
+  <div class="wrap flex flex-wrap items-center gap-x-4 gap-y-1 py-2.5 sm:gap-x-6">
+    <p class="me-auto min-w-0" role="status"><span id="tray-count" class="font-bold"></span> <span id="tray-note" class="block sm:inline"></span></p>
+    <button type="button" id="tray-clear" class="link min-h-11">{t.clear}</button>
+    <a id="tray-go" href={href('compare', locale)} class="inline-flex min-h-12 items-center bg-blanc px-4 font-bold sm:px-6 text-noir hover:bg-beton">{t.go}</a>
+  </div>
+</section>
+<script>
+  import { count } from '../lib/format';
+  import { getCompared, onStore, setCompared } from '../lib/store';
+  const tray = document.querySelector<HTMLElement>('#tray')!;
+  const note = document.querySelector<HTMLElement>('#tray-note')!;
+  onStore(() => {
+    const n = getCompared().length;
+    tray.hidden = n === 0;
+    document.querySelector('#tray-count')!.textContent = n ? count(n, JSON.parse(tray.dataset.count!), tray.dataset.intl!) : '';
+    document.querySelector<HTMLElement>('#tray-go')!.hidden = n < 2;
+    note.textContent = n === 1 ? tray.dataset.more! : '';
+  });
+  window.addEventListener('compare-full', () => { note.textContent = tray.dataset.full!; });
+  document.querySelector('#tray-clear')!.addEventListener('click', () => { setCompared([]); document.querySelector<HTMLElement>('#main')!.focus({ preventScroll: true }); });
+</script>

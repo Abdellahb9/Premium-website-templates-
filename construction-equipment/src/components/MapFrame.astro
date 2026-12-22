@@ -1,0 +1,28 @@
+---
+/** The map is loaded only when asked for: faster page, and no visitor data sent to a third party before that. */
+import { site, type Locale } from '../config/site';
+import { useTexts } from '../lib/i18n';
+interface Props { locale: Locale; }
+const t = useTexts(Astro.props.locale).contact;
+const { lat, lng } = site.map;
+const box = [lng - 0.006, lat - 0.0035, lng + 0.006, lat + 0.0035].map((n) => n.toFixed(5)).join(',');
+const embed = `https://www.openstreetmap.org/export/embed.html?bbox=${encodeURIComponent(box)}&layer=mapnik&marker=${lat}%2C${lng}`;
+---
+<p class="flex flex-wrap gap-3">
+  <a class="btn" href={`https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`} target="_blank" rel="noopener">{t.directions}</a>
+  {site.sections.map && <button type="button" id="map-show" class="btn btn-line">{t.showMap}</button>}
+</p>
+{site.sections.map && <><p class="mt-3 text-[0.95rem] text-ciment">{t.mapNote}</p><div id="map" hidden data-src={embed} data-title={t.mapTitle} class="mt-5 h-96 overflow-hidden border-2 border-noir"></div></>}
+<script>
+  const map = document.querySelector<HTMLElement>('#map');
+  document.querySelector('#map-show')?.addEventListener('click', (event) => {
+    const frame = document.createElement('iframe');
+    frame.src = map!.dataset.src!;
+    frame.title = map!.dataset.title!;
+    frame.className = 'h-full w-full border-0';
+    map!.hidden = false;
+    map!.replaceChildren(frame);
+    (event.currentTarget as HTMLElement).hidden = true;
+    frame.focus();
+  });
+</script>

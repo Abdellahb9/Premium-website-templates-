@@ -1,0 +1,12 @@
+---
+/** Draws each machine once in the page. MachineDrawing then shows it as often as needed. */
+import { drawMachine, drawPerson } from '../lib/drawings';
+import type { View } from '../lib/fleet';
+import { PERSON } from '../lib/scale';
+interface Props { machines: View[]; }
+const flip = (height: number, svg: string) => `<g transform="translate(0 ${height}) scale(1 -1)">${svg}</g>`; // drawings count y from the ground up
+---
+<svg style="display:none">
+  <symbol id="m-person" viewBox={`0 0 ${PERSON.length} ${PERSON.height}`} overflow="visible" set:html={flip(PERSON.height, drawPerson())} />
+  {Astro.props.machines.map(({ id, data: d }) => <symbol id={`m-${id}`} viewBox={`0 0 ${d.length} ${d.height}`} overflow="visible" set:html={flip(d.height, drawMachine(d.kind, d.length, d.height))} />)}
+</svg>

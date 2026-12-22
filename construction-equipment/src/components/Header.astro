@@ -1,0 +1,43 @@
+---
+/** A black bar cut into cells. On a phone it opens into full-width slabs. */
+import { site, type Locale } from '../config/site';
+import { useTexts } from '../lib/i18n';
+import { href, menu, type PageKey } from '../lib/routes';
+import Languages from './Languages.astro';
+import SiteName from './SiteName.astro';
+interface Props { locale: Locale; page: PageKey; slug?: string; }
+const { locale, page, slug } = Astro.props;
+const t = useTexts(locale).nav;
+const phone = site.contact.phone;
+---
+<header class="slab sticky top-0 z-30">
+  <div class="flex min-h-bar items-stretch">
+    <a href={href('home', locale)} aria-current={page === 'home' ? 'page' : undefined} class="figure flex items-center ps-gutter pe-4 text-[1.18rem] leading-none! tracking-[-0.03em]! sm:text-[1.4rem] lg:pe-10"><SiteName locale={locale} /></a>
+    <nav aria-label={t.label} class="ms-auto hidden items-stretch lg:flex">
+      {menu.map((p) => <a href={href(p, locale)} aria-current={p === page ? 'page' : undefined} class="cell px-7">{t[p]}</a>)}
+    </nav>
+    <div class="hidden items-center border-s-2 border-ciment px-4 lg:flex"><Languages locale={locale} page={page} slug={slug} short /></div>
+    <a href={href('quote', locale)} aria-current={page === 'quote' ? 'page' : undefined} class="ms-auto flex items-center gap-2.5 bg-vermillon px-4 font-bold hover:bg-blanc hover:text-noir sm:px-7 lg:ms-0 lg:pe-gutter">{t.quote}<span class="needs-js grid h-7 min-w-7 place-items-center bg-blanc px-1 text-[0.95rem] text-noir tabular-nums" data-quote-count>0</span></a>
+    <details id="menu" class="group lg:hidden">
+      <summary class="flex h-full list-none items-center gap-2.5 ps-4 pe-gutter font-bold [&::-webkit-details-marker]:hidden"><svg viewBox="0 0 20 16" class="w-5" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path class="group-open:hidden" d="M0 2h20M0 8h20M0 14h20" /><path class="hidden group-open:block" d="m3 1 14 14M17 1 3 15" /></svg><span class="sr-only sm:not-sr-only">{t.menu}</span></summary>
+      <div class="slab absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-auto pb-4">
+        <nav aria-label={t.label}>{menu.map((p) => <a href={href(p, locale)} aria-current={p === page ? 'page' : undefined} class="figure block border-t-2 border-ciment px-gutter py-5 text-[1.9rem] aria-[current]:bg-blanc aria-[current]:text-noir">{t[p]}</a>)}</nav>
+        <div class="flex flex-wrap items-center justify-between gap-x-6 border-t-2 border-ciment px-gutter pt-3"><Languages locale={locale} page={page} slug={slug} />{phone && <a class="link inline-flex min-h-11 items-center" href={`tel:${phone.replace(/[^\d+]/g, '')}`}><bdi dir="ltr">{phone}</bdi></a>}</div>
+      </div>
+    </details>
+  </div>
+</header>
+<style>
+  .cell { display: flex; align-items: center; border-inline-start: 2px solid var(--color-ciment); font-weight: 650; }
+  .cell:hover { background: var(--color-ciment); }
+  .cell[aria-current] { background: var(--color-blanc); color: var(--color-noir); }
+  header :focus-visible { outline-offset: -5px; }
+</style>
+<script>
+  import { getQuote, onStore } from '../lib/store';
+  const badge = document.querySelector('[data-quote-count]')!;
+  onStore(() => { badge.textContent = String(getQuote().reduce((sum, l) => sum + l.n, 0)); });
+  const menu = document.querySelector<HTMLDetailsElement>('#menu')!;
+  menu.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary')!.focus(); } });
+  document.addEventListener('click', (e) => { if (!menu.contains(e.target as Node)) menu.open = false; });
+</script>

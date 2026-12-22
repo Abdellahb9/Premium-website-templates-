@@ -1,0 +1,110 @@
+---
+import { site, type Locale } from '../../config/site';
+import Base from '../../layouts/Base.astro';
+import Lineup from '../../components/Lineup.astro';
+import Symbols from '../../components/Symbols.astro';
+import { measures } from '../../content.config';
+import { getFleet } from '../../lib/fleet';
+import { useTexts } from '../../lib/i18n';
+import { href, localePaths } from '../../lib/routes';
+export const getStaticPaths = () => (site.sections.compare ? localePaths() : []);
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const t = useTexts(locale), c = t.compare;
+const { machines } = await getFleet(locale);
+const data = {
+  machines: machines.map((m) => ({ id: m.id, name: m.name, kind: m.kind, code: m.code, url: m.url, mode: m.data.rent ? 'rent' : 'buy', specs: Object.fromEntries(m.specs.map((s) => [s.key, [s.value, s.text]])), day: m.day, month: m.month, sale: m.price && `${m.price}, ${m.age}` })),
+  // Length and height are compared on one line, raised or not.
+  measures: measures.map((key) => ({ key, label: t.measures[key].label })),
+  prices: site.sections.prices, texts: { ...c, addQuote: t.card.add, inQuote: t.card.added },
+};
+---
+<Base locale={locale} page="compare">
+  <Symbols machines={machines} />
+  <div class="wall px-gutter pt-8 pb-5"><h1 class="text-title">{c.title}</h1></div>
+  <noscript><p class="px-gutter py-slab text-lead">{c.noScript}</p></noscript>
+  <div class="needs-js min-h-[45vh]">
+    <div id="empty" class="px-gutter py-slab"><h2 class="text-heading">{c.empty}</h2><p class="mt-3 text-lead">{c.emptyText}</p><a class="btn mt-6" href={href('fleet', locale)}>{t.line.seeAll}</a></div>
+    <div id="full" hidden>
+      <div class="stage"><Lineup locale={locale} id="scene" machines={machines} shown={[]} small={[]} class="[--stage:15rem] md:[--stage:clamp(17rem,42svh,28rem)]" /></div>
+      <div class="px-gutter py-8">
+        <div class="flex flex-wrap items-center gap-x-8 gap-y-2">
+          <p id="one" class="text-lead font-medium">{c.one}</p>
+          <label id="only-label" class="flex min-h-11 items-center gap-2.5 font-semibold"><input type="checkbox" id="only" class="size-5 accent-noir" />{c.differences}</label>
+          <a id="add" class="link inline-flex min-h-11 items-center" href={href('fleet', locale)}>{c.add}</a>
+        </div>
+        <div id="scroll" class="relative mt-4 overflow-x-auto" tabindex="0" role="region" aria-label={c.table}><table id="table" class="w-full table-fixed border-collapse"></table></div>
+      </div>
+    </div>
+  </div>
+  <script is:inline type="application/json" id="data" set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />
+</Base>
+<style is:global>
+  #table { min-width: calc(8.5rem + var(--n, 2) * 9rem); }
+  #table :is(th, td) { padding: 0.85rem 0.9rem 0.85rem 0; padding-inline: 0 0.9rem; text-align: start; vertical-align: top; }
+  #table tr > :first-child { width: 8.5rem; }
+  @media (width >= 64rem) { #table tr > :first-child { width: 19rem; } }
+  #table tbody tr { border-top: 2px solid var(--color-joint); }
+  #table tbody tr:first-child { border-top: 3px solid var(--color-noir); }
+  #table .value { font-family: var(--font-display); font-weight: 800; font-size: clamp(1rem, 1.5vw, 1.3rem); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  [dir='rtl'] #table .value { letter-spacing: 0; font-weight: 700; }
+  #table .bar { display: block; height: 0.5rem; margin-top: 0.35rem; background: var(--color-noir); }
+</style>
+<script>
+  import { put } from '../../lib/format';
+  import { setScene } from '../../lib/setScene';
+  import { getCompared, inQuote, MAX_COMPARED, onStore, removeMachine, setCompared, setLine, type Mode } from '../../lib/store';
+  type Item = { id: string; name: string; kind: string; code: string; url: string; mode: Mode; specs: Record<string, [number, string]>; day: string | null; month: string | null; sale: string | null };
+  const $ = <T extends HTMLElement = HTMLElement>(s: string) => document.querySelector<T>(s)!;
+  const data = JSON.parse($('#data').textContent!) as { machines: Item[]; measures: { key: string; label: string }[]; prices: boolean; texts: Record<string, string> };
+  const t = data.texts;
+  const known = (ids: string[]) => ids.flatMap((id) => data.machines.find((m) => m.id === id) ?? []);
+  const make = <K extends keyof HTMLElementTagNameMap>(tag: K, props: Record<string, string> = {}, ...children: (Node | string)[]) => {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(props)) e.setAttribute(k, v);
+    e.append(...children);
+    return e;
+  };
+
+  function draw() {
+    const chosen = known(getCompared()), n = chosen.length;
+    $('#empty').hidden = n > 0;
+    $('#full').hidden = n === 0;
+    $('#one').hidden = n !== 1;
+    $('#only-label').hidden = n < 2;
+    $('#add').hidden = n >= MAX_COMPARED;
+    history.replaceState(null, '', location.pathname + (n ? `?m=${chosen.map((m) => m.id).join(',')}` : ''));
+    if (!n) return;
+    const focused = (document.activeElement as HTMLElement | null)?.dataset.key;
+    setScene($('#scene'), chosen.map((m) => m.id), chosen.map((m) => m.id));
+    const head = make('tr', {}, make('td', {}, make('span', { class: 'sr-only' }, t.feature!)), ...chosen.map((m) => {
+      const remove = make('button', { type: 'button', class: 'link min-h-11 text-start', 'data-key': `remove ${m.id}`, 'aria-label': put(t.removeName!, { name: m.name }) }, t.remove!);
+      remove.addEventListener('click', () => { setCompared(getCompared().filter((id) => id !== m.id)); if (!document.activeElement?.isConnected || document.activeElement === document.body) $('#main').focus(); });
+      const added = inQuote(m.id);
+      const add = make('button', { type: 'button', 'data-key': `add ${m.id}`, class: `btn mt-3 w-full px-2! text-[0.95rem] ${added ? 'btn-line' : 'btn-go'}` }, added ? t.inQuote! : t.addQuote!, make('span', { class: 'sr-only' }, `, ${m.name}`));
+      add.addEventListener('click', () => (inQuote(m.id) ? removeMachine(m.id) : setLine(m.id, m.mode, 1)));
+      return make('th', { scope: 'col' }, make('a', { href: m.url, class: 'block leading-snug decoration-2 underline-offset-4 hover:underline' }, m.kind, make('bdi', { dir: 'ltr', class: 'block' }, m.code)), add, remove);
+    }));
+    const row = (label: string, texts: (string | null)[], values?: (number | null)[]) => {
+      if (!texts.some(Boolean)) return [];
+      if ($<HTMLInputElement>('#only').checked && n > 1 && new Set(texts).size === 1) return [];
+      const top = Math.max(0, ...(values ?? []).map((v) => v ?? 0));
+      return [make('tr', {}, make('th', { scope: 'row', class: 'font-medium' }, label), ...texts.map((text, i) => {
+        const cell = make('td', {}, make('span', { class: 'value' }, text ?? '–'));
+        if (values?.[i] && n > 1) cell.append(make('span', { class: 'bar', style: `width:${((values[i]! / top) * 100).toFixed(1)}%` }));
+        return cell;
+      }))];
+    };
+    const body = make('tbody', {},
+      ...data.measures.flatMap(({ key, label }) => row(label, chosen.map((m) => m.specs[key]?.[1] ?? null), chosen.map((m) => m.specs[key]?.[0] ?? null))),
+      ...(data.prices ? [...row(t.day!, chosen.map((m) => m.day)), ...row(t.month!, chosen.map((m) => m.month)), ...row(t.sale!, chosen.map((m) => m.sale))] : []));
+    $('#table').style.setProperty('--n', String(n));
+    $('#table').replaceChildren(make('thead', {}, head), body);
+    if (focused) (document.querySelector<HTMLElement>(`[data-key="${CSS.escape(focused)}"]`) ?? $('#main')).focus();
+  }
+  // A shared address (?m=ke-220,ke-140) replaces the comparison in progress.
+  const asked = known((new URLSearchParams(location.search).get('m') ?? '').split(',')).map((m) => m.id);
+  if (asked.length) setCompared([...new Set(asked)]);
+  $('#only').addEventListener('change', draw);
+  onStore(draw);
+</script>

@@ -1,0 +1,45 @@
+---
+import type { Locale } from '../../config/site';
+import Base from '../../layouts/Base.astro';
+import Address from '../../components/Address.astro';
+import Hours from '../../components/Hours.astro';
+import MapFrame from '../../components/MapFrame.astro';
+import { useTexts } from '../../lib/i18n';
+import { filterHref, localePaths } from '../../lib/routes';
+export const getStaticPaths = localePaths;
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const t = useTexts(locale), x = t.terms;
+---
+<Base locale={locale} page="terms">
+  <div class="wall px-gutter pt-10 pb-slab"><h1 class="max-w-[12ch] text-title">{x.title}</h1></div>
+  <div role="table" aria-label={x.title} class="grid">
+    <div role="row" class="hidden md:grid md:grid-cols-[minmax(0,3fr)_minmax(0,5fr)_minmax(0,5fr)]">
+      <div role="columnheader" class="bg-beton-clair"><span class="sr-only">{t.machine.feature}</span></div>
+      <div role="columnheader" class="slab figure px-gutter pt-8 pb-3 text-heading lg:px-10">{x.rent}</div>
+      <div role="columnheader" class="figure bg-blanc px-gutter pt-8 pb-3 text-heading lg:px-10">{x.buy}</div>
+    </div>
+    {x.rows.map((r) => (
+      <div role="row" class="grid md:grid-cols-[minmax(0,3fr)_minmax(0,5fr)_minmax(0,5fr)]">
+        <div role="rowheader" class="figure flex items-start border-joint bg-beton-clair px-gutter py-6 text-[1.35rem] leading-tight! md:border-t-2">{r.name}</div>
+        <div role="cell" class="slab border-ciment px-gutter py-6 md:border-t-2 lg:px-10"><span class="mb-1 block font-bold md:hidden" aria-hidden="true">{x.rent}</span><span class="block max-w-[44ch]">{r.rent}</span></div>
+        <div role="cell" class="border-joint bg-blanc px-gutter py-6 md:border-t-2 lg:px-10"><span class="mb-1 block font-bold md:hidden" aria-hidden="true">{x.buy}</span><span class="block max-w-[44ch]">{r.buy}</span></div>
+      </div>
+    ))}
+  </div>
+  <div class="grid md:grid-cols-[minmax(0,3fr)_minmax(0,5fr)_minmax(0,5fr)]">
+      <div class="hidden bg-beton-clair md:block"></div>
+      <div class="slab px-gutter pt-3 pb-10 lg:px-10"><a class="btn border-blanc bg-blanc text-noir hover:bg-noir hover:text-blanc" href={filterHref(locale, { mode: 'louer' })}>{t.home.rentLink}</a></div>
+      <div class="bg-blanc px-gutter pt-3 pb-10 lg:px-10"><a class="btn" href={filterHref(locale, { mode: 'acheter' })}>{t.home.buyLink}</a></div>
+    </div>
+  <section class="grid gap-x-12 gap-y-8 px-gutter py-slab lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+    <div><h2 class="text-heading">{x.transport}</h2><p class="mt-4 max-w-[42ch] text-lead">{x.transportText}</p></div>
+    <dl class="border-t-[3px] border-noir">{x.zones.map((z) => <div class="flex flex-wrap items-baseline justify-between gap-x-8 border-b-2 border-joint py-4"><dt class="text-lead">{z.place}</dt><dd class="figure text-[1.35rem]">{z.text}</dd></div>)}</dl>
+  </section>
+  <section class="wall px-gutter py-slab">
+    <h2 class="text-heading">{x.depot}</h2>
+    <p class="mt-3 max-w-[46ch] text-lead">{x.depotText}</p>
+    <div class="mt-7 grid max-w-[52rem] gap-[3px] sm:grid-cols-2"><div class="bg-beton-clair p-6"><Address locale={locale} /></div><div class="bg-beton-clair p-6"><Hours locale={locale} /></div></div>
+    <div class="mt-6"><MapFrame locale={locale} /></div>
+  </section>
+</Base>

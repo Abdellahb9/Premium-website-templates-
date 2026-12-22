@@ -1,0 +1,40 @@
+/*
+ * THE LOOK OF THE SITE LIVES HERE: colours, fonts, corners, spacing.
+ * Components only use these names. Changing a value here changes it everywhere, machines included.
+ */
+
+/* Files are in src/assets/fonts. */
+@font-face { font-family: 'Archivo Large'; src: url('../assets/fonts/archivo-expanded.woff2') format('woff2-variations'); font-weight: 600 900; font-display: swap; }
+@font-face { font-family: 'Archivo Texte'; src: url('../assets/fonts/archivo.woff2') format('woff2-variations'); font-weight: 400 800; font-display: swap; }
+@font-face { font-family: 'Alexandria'; src: url('../assets/fonts/alexandria-arabic.woff2') format('woff2-variations'); font-weight: 100 900; font-display: swap; unicode-range: U+0600-06FF, U+200C-200F; }
+/* System fonts resized to match, so the page does not move while the real fonts load. */
+@font-face { font-family: 'Large Fallback'; src: local('Arial Black'), local('Arial Bold'), local('Arial'); size-adjust: 108%; }
+@font-face { font-family: 'Texte Fallback'; src: local('Arial'); size-adjust: 101%; }
+
+@theme {
+  --color-*: initial;
+  --color-beton: #d4d6d5;       /* the wall */
+  --color-beton-clair: #eceded; /* reading areas */
+  --color-joint: #b9bcbb;       /* panel joints, separators */
+  --color-acier: #8d9290;       /* steel parts of the machines */
+  --color-ciment: #4d5250;      /* secondary text */
+  --color-noir: #1a1a1a;        /* text, black slabs, tyres */
+  --color-blanc: #ffffff;
+  --color-vermillon: #d8330f;   /* paint of the machines, quote action, with white text on it */
+  --color-alerte: #9c1c00;      /* error text on light areas */
+
+  --font-display: 'Archivo Large', 'Alexandria', 'Large Fallback', sans-serif;  /* headings, figures */
+  --font-text: 'Archivo Texte', 'Alexandria', 'Texte Fallback', sans-serif;     /* everything else */
+
+  --radius-control: 0;          /* buttons, fields */
+
+  --spacing-gutter: clamp(1rem, 3.2vw, 3.5rem);  /* side of the page */
+  --spacing-slab: clamp(2.5rem, 5.5vw, 5.5rem);  /* inner height of the slabs */
+  --spacing-bar: 4rem;                           /* height of the top bar */
+
+  --text-title: clamp(2.15rem, 5.6vw, 5.6rem);
+  --text-heading: clamp(1.7rem, 3.4vw, 3.3rem);
+  --text-figure: clamp(2.6rem, 4.4vw, 4.2rem);
+  --text-price: clamp(1.8rem, 2.9vw, 3rem);
+  --text-lead: clamp(1.1rem, 1.35vw, 1.3rem);
+}

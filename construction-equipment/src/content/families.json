@@ -1,0 +1,9 @@
+[
+  {"id":"creuser","verb":{"fr":"Creuser","ar":"الحفر","en":"Dig"},"name":{"fr":"Pelles et tractopelles","ar":"الحفارات","en":"Excavators and backhoes"},"measure":"weight","bands":[5,15,30]},
+  {"id":"charger","verb":{"fr":"Pousser","ar":"الدفع والتحميل","en":"Push and load"},"name":{"fr":"Chargeuses et bulldozers","ar":"المحمّلات والجرافات","en":"Loaders and bulldozers"},"measure":"bucket","bands":[2,5]},
+  {"id":"lever","verb":{"fr":"Lever","ar":"الرفع","en":"Lift"},"name":{"fr":"Chariots et grues","ar":"الرافعات","en":"Telehandlers and cranes"},"measure":"load","bands":[3,10,50]},
+  {"id":"monter","verb":{"fr":"Monter","ar":"العمل في الأعالي","en":"Reach"},"name":{"fr":"Nacelles","ar":"منصات العمل","en":"Aerial platforms"},"measure":"workHeight","bands":[10,15]},
+  {"id":"compacter","verb":{"fr":"Compacter","ar":"الدك","en":"Compact"},"name":{"fr":"Rouleaux","ar":"المداحل","en":"Rollers"},"measure":"weight","bands":[3,10]},
+  {"id":"transporter","verb":{"fr":"Transporter","ar":"النقل","en":"Haul"},"name":{"fr":"Dumpers et tombereaux","ar":"القلابات","en":"Dumpers and haulers"},"measure":"payload","bands":[5,20]},
+  {"id":"alimenter","verb":{"fr":"Alimenter","ar":"الطاقة والإنارة","en":"Power"},"name":{"fr":"Groupes et éclairage","ar":"المولدات والإنارة","en":"Generators and lighting"},"measure":"kva","bands":[20,200]}
+]

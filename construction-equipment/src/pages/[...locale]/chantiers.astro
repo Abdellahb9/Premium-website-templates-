@@ -1,0 +1,41 @@
+---
+import { Image } from 'astro:assets';
+import { site, type Locale } from '../../config/site';
+import Base from '../../layouts/Base.astro';
+import MachineDrawing from '../../components/MachineDrawing.astro';
+import Symbols from '../../components/Symbols.astro';
+import { getList } from '../../lib/content';
+import { getFleet } from '../../lib/fleet';
+import { pick, useTexts } from '../../lib/i18n';
+import { href, localePaths } from '../../lib/routes';
+export const getStaticPaths = () => (site.sections.projects ? localePaths() : []);
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const t = useTexts(locale), x = t.projects;
+const projects = await getList('projects');
+const { machines } = await getFleet(locale);
+const find = (id: string) => machines.find((m) => m.id === id)!;
+---
+<Base locale={locale} page="projects" image={projects[0]?.data.photo}>
+  <Symbols machines={machines.filter((m) => projects.some((p) => p.data.machines.some((r) => r.id === m.id)))} />
+  <div class="wall px-gutter pt-10 pb-slab"><h1 class="max-w-[14ch] text-title">{x.title}</h1><p class="mt-4 text-lead font-medium">{x.lead}</p></div>
+  {projects.map(({ data: p }, i) => (
+    <article class="grid lg:grid-cols-12">
+      <Image src={p.photo} alt={pick(p.alt, locale)} widths={[480, 800, 1200, 1800]} sizes={i % 3 === 0 ? '100vw' : '(width >= 64rem) 58vw, 100vw'} quality={62} loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined}
+        class:list={['w-full object-cover', i % 3 === 0 ? 'h-[clamp(17rem,48vw,44rem)] lg:col-span-12' : 'h-[clamp(17rem,60vw,30rem)] lg:h-full lg:min-h-[38rem] lg:col-span-7', i % 3 === 2 && 'lg:order-2']} />
+      <div class:list={['grid content-between gap-8 px-gutter py-10', i % 3 === 0 ? 'slab lg:col-span-12 lg:grid-cols-12 lg:gap-x-12' : 'bg-beton-clair lg:col-span-5 lg:px-12']}>
+        <div class:list={[i % 3 === 0 && 'lg:col-span-7']}>
+          <h2 class="text-heading">{pick(p.name, locale)}</h2>
+          <p class="mt-3 font-medium">{pick(p.place, locale)}, {p.year}</p>
+          <p class="mt-4 max-w-[54ch] text-lead">{pick(p.text, locale)}</p>
+        </div>
+        <div class:list={[i % 3 === 0 && 'lg:col-span-5']}>
+          <dl><dt>{x.duration}</dt><dd class="figure text-figure">{pick(p.duration, locale)}</dd></dl>
+          <h3 class="sr-only">{x.machines}</h3>
+          <ul class="mt-5 bg-beton text-noir">{p.machines.map((r) => find(r.id)).map((m) => <li class="border-b-2 border-joint last:border-0"><a href={m.url} class="flex min-h-18 items-center justify-between gap-4 px-4 py-2 hover:underline"><span class="leading-snug">{m.kind} <bdi dir="ltr" class="font-bold whitespace-nowrap">{m.data.model}</bdi></span><MachineDrawing id={m.id} length={m.data.length} height={m.data.height} style={`height:3.4rem;width:min(${((3.4 * m.data.length) / m.data.height).toFixed(2)}rem,9rem)`} /></a></li>)}</ul>
+        </div>
+      </div>
+    </article>
+  ))}
+  <div class="slab flex flex-wrap items-center gap-x-10 gap-y-5 border-t-2 border-ciment px-gutter py-slab"><p class="figure text-heading">{x.ask}</p><a class="btn btn-go" href={href('quote', locale)}>{t.meta.quote.title}</a></div>
+</Base>

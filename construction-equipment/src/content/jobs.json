@@ -1,0 +1,7 @@
+[
+  {"id":"tranchee","name":{"fr":"Tranchée de réseaux","ar":"خندق الشبكات","en":"Utility trench"},"text":{"fr":"Ouvrir, poser, refermer, compacter.","ar":"الحفر ثم المد ثم الردم والدك.","en":"Open, lay, close, compact."},"machines":["km-35","md-30","mr-26"]},
+  {"id":"villa","name":{"fr":"Terrassement de villa","ar":"حفر أساسات فيلا","en":"House foundations"},"text":{"fr":"Deux à quatre jours pour une fouille de 300 m³.","ar":"من يومين إلى أربعة أيام لحفر 300 متر مكعب.","en":"Two to four days for a 300 m³ dig."},"machines":["ke-140","kl-10","md-60"]},
+  {"id":"piste","name":{"fr":"Piste et plateforme","ar":"مسلك ومنصة","en":"Track and platform"},"text":{"fr":"Pousser, transporter, compacter par couches.","ar":"الدفع والنقل والدك طبقة بعد طبقة.","en":"Push, haul, compact in layers."},"machines":["kd-130","ma-280","mv-120"]},
+  {"id":"charpente","name":{"fr":"Pose de charpente","ar":"تركيب الهيكل المعدني","en":"Steel erection"},"text":{"fr":"La grue lève, la nacelle boulonne.","ar":"الرافعة ترفع والمنصة للتثبيت.","en":"The crane lifts, the platform bolts."},"machines":["ht-1440","hn-16","hg-40"]},
+  {"id":"nuit","name":{"fr":"Travail de nuit","ar":"العمل ليلا","en":"Night work"},"text":{"fr":"La lumière et le courant, là où il n’y a pas de réseau.","ar":"الإنارة والكهرباء حيث لا توجد شبكة.","en":"Light and power where there is no grid."},"machines":["vg-45","vl-9"]}
+]

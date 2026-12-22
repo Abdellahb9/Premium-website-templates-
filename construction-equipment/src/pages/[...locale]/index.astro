@@ -1,0 +1,109 @@
+---
+import { Image } from 'astro:assets';
+import { site, type Locale } from '../../config/site';
+import Base from '../../layouts/Base.astro';
+import Lineup from '../../components/Lineup.astro';
+import MachineDrawing from '../../components/MachineDrawing.astro';
+import Symbols from '../../components/Symbols.astro';
+import { getList } from '../../lib/content';
+import { getFleet } from '../../lib/fleet';
+import { count, put } from '../../lib/format';
+import { intlLocale, pick, useTexts } from '../../lib/i18n';
+import { filterHref, href, localePaths } from '../../lib/routes';
+import { spread } from '../../lib/scale';
+export const getStaticPaths = localePaths;
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const t = useTexts(locale), h = t.home;
+const { machines, families } = await getFleet(locale);
+const jobs = site.sections.jobs ? await getList('jobs') : [];
+const project = site.sections.projects ? (await getList('projects'))[0] : undefined;
+// "All" shows the machines marked "line" in machines.json; a job shows up to five of its family.
+const sets = {
+  all: { ids: machines.filter((m) => m.data.line).map((m) => m.id), small: machines.filter((m) => m.data.line === 'all').map((m) => m.id) },
+  ...Object.fromEntries(families.map((f) => { const ids = spread(machines.filter((m) => m.family.id === f.id).map((m) => m.id), 5); return [f.id, { ids, small: spread(ids, 3) }]; })),
+};
+const used = machines.filter((m) => Object.values(sets).some((s) => s.ids.includes(m.id)));
+const inJobs = machines.filter((m) => jobs.some((j) => j.data.machines.some((r) => r.id === m.id)));
+const find = (id: string) => machines.find((m) => m.id === id)!;
+---
+<Base locale={locale} page="home">
+  <Symbols machines={[...new Set([...used, ...inJobs])]} />
+  <div class="stage">
+    <Lineup locale={locale} id="scene" machines={used} shown={sets.all.ids} small={sets.all.small} class="[--stage:16rem] md:[--stage:clamp(20rem,50svh,34rem)]">
+      <div class="px-gutter pt-8 pb-3 md:pt-10">
+        <h1 class="max-w-[13ch] text-title rtl:max-w-[16ch]">{h.title}</h1>
+        <p class="mt-4 max-w-[36ch] text-lead font-medium">{put(h.lead, { count: count(machines.length, t.fleet.count, intlLocale(locale)) })}</p>
+        <a id="see" href={href('fleet', locale)} class="btn mt-5">{t.line.seeAll}</a>
+      </div>
+    </Lineup>
+  </div>
+  <fieldset class="needs-js border-b-2 border-noir bg-noir" id="pick" data-sets={JSON.stringify(sets)} data-all={t.line.seeAll} data-see={t.line.see}>
+    <legend class="sr-only">{t.line.pick}</legend>
+    <div class="grid grid-cols-4 gap-[2px] pt-[2px] lg:grid-cols-8">
+      <label class="choice verb min-h-14"><input type="radio" name="job" value="all" checked data-href={href('fleet', locale)} />{t.line.all}</label>
+      {families.map((f) => <label class="choice verb min-h-14"><input type="radio" name="job" value={f.id} data-href={filterHref(locale, { travail: f.id })} />{pick(f.data.verb, locale)}</label>)}
+    </div>
+  </fieldset>
+
+  {site.sections.rentalOrSale && (
+    <div class="grid md:grid-cols-2">
+      {([['rent', 'louer', 'slab'], ['buy', 'acheter', 'bg-beton-clair']] as const).map(([k, value, look]) => (
+        <section class:list={['flex flex-col items-start px-gutter py-slab lg:pe-[8vw]', look]}>
+          <h2 class="text-title">{h[k]}</h2>
+          <p class="mt-5 mb-8 max-w-[38ch] text-lead">{h[`${k}Text`]}</p>
+          <a class:list={['btn mt-auto', k === 'rent' && 'border-blanc bg-blanc text-noir hover:bg-noir hover:text-blanc']} href={filterHref(locale, { mode: value })}>{h[`${k}Link`]}</a>
+        </section>
+      ))}
+    </div>
+  )}
+
+  {jobs.length > 0 && (
+    <section class="wall py-slab [contain-intrinsic-size:auto_80rem] [content-visibility:auto]">
+      <div class="wrap">
+        <h2 class="max-w-[17ch] text-heading">{h.jobs}</h2>
+        <p class="mt-3 max-w-[46ch] text-lead">{h.jobsText}</p>
+        <ul class="mt-10 grid gap-[3px]">
+          {jobs.map((j) => {
+            const crew = j.data.machines.map((r) => find(r.id)), low = crew.filter((m) => m.data.height < 12);
+            const sum = low.reduce((s, m) => s + m.data.length, 0) + 1.5;
+            return (
+              <li class="grid gap-x-10 gap-y-6 bg-beton-clair p-5 sm:p-7 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:items-end">
+                <div class="self-start"><h3 class="text-[clamp(1.3rem,2vw,1.9rem)]">{pick(j.data.name, locale)}</h3><p class="mt-2 max-w-[40ch]">{pick(j.data.text, locale)}</p></div>
+                <div class="[container-type:inline-size]"><ul class="grid auto-cols-fr grid-flow-col items-start gap-4" style={`--u:min(100cqw / ${(Math.max(...crew.map((m) => m.data.length)) * crew.length * 1.12).toFixed(1)}, 9rem / ${Math.max(...crew.map((m) => m.data.height)).toFixed(1)}, ${(100 / sum).toFixed(2)}cqw)`}>
+                  {crew.map((m) => <li><a href={m.url} class="block hover:underline"><span class="flex items-end" style={`height:calc(var(--u) * ${Math.max(...crew.map((c) => c.data.height))})`}><MachineDrawing id={m.id} length={m.data.length} height={m.data.height} style={`width:calc(var(--u) * ${m.data.length});height:calc(var(--u) * ${m.data.height})`} /></span><span class="mt-3 block border-t-[3px] border-noir pt-2 leading-snug"><span class="font-bold">{m.capacityText}</span><span class="block text-[0.95rem]">{m.kind} <bdi dir="ltr" class="whitespace-nowrap">{m.data.model}</bdi></span></span></a></li>)}
+                </ul></div>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  {project && (
+    <section class="relative grid bg-noir">
+      <Image src={project.data.photo} alt={pick(project.data.alt, locale)} widths={[480, 800, 1200, 1800]} sizes="100vw" quality={62} class="h-[clamp(22rem,56vw,46rem)] w-full object-cover" />
+      <div class="slab p-6 sm:absolute sm:right-gutter sm:bottom-0 sm:max-w-[34rem] sm:p-8">
+        <h2 class="text-heading">{pick(project.data.name, locale)}</h2>
+        <p class="mt-2">{pick(project.data.place, locale)}, {project.data.year}</p>
+        <a href={href('projects', locale)} class="link mt-4 inline-flex min-h-11 items-center">{h.project}</a>
+      </div>
+    </section>
+  )}
+</Base>
+<script>
+  import { setScene } from '../../lib/setScene';
+  const pick = document.querySelector<HTMLElement>('#pick')!;
+  const see = document.querySelector<HTMLAnchorElement>('#see')!;
+  const sets = JSON.parse(pick.dataset.sets!) as Record<string, { ids: string[]; small: string[] }>;
+  const show = () => {
+    const input = pick.querySelector<HTMLInputElement>(':checked')!;
+    const set = sets[input.value]!;
+    setScene(document.querySelector<HTMLElement>('#scene')!, set.ids, set.small);
+    see.href = input.dataset.href!;
+    see.textContent = (input.value === 'all' ? pick.dataset.all : pick.dataset.see)!;
+  };
+  pick.addEventListener('change', show);
+  if (!pick.querySelector<HTMLInputElement>('input')!.checked) show(); // the browser may restore a choice
+</script>

@@ -1,0 +1,476 @@
+{
+  "languageName": "Français",
+  "languageShort": "FR",
+  "skip": "Aller au contenu",
+  "nav": {
+    "label": "Navigation principale",
+    "menu": "Menu",
+    "fleet": "Matériel",
+    "terms": "Location et vente",
+    "projects": "Chantiers",
+    "quote": "Devis"
+  },
+  "meta": {
+    "home": {
+      "title": "location et vente d’engins de chantier à Tanger",
+      "description": "Pelles, grues, nacelles, rouleaux et groupes électrogènes à louer ou à acheter à Tanger. Comparez les machines à l’échelle et demandez un devis par WhatsApp."
+    },
+    "fleet": {
+      "title": "Engins à louer ou à acheter",
+      "description": "Tout le parc, dessiné à l’échelle : filtrez par travail, par capacité, en location ou à l’achat, puis comparez jusqu’à trois machines."
+    },
+    "compare": {
+      "title": "Comparer les machines",
+      "description": "Jusqu’à trois machines côte à côte, dessinées à la même échelle, avec leurs dimensions, leurs capacités et leurs tarifs."
+    },
+    "terms": {
+      "title": "Louer ou acheter un engin",
+      "description": "Ce que comprend la location, avec ou sans conducteur, comment nous livrons, et comment se passe l’achat d’une machine neuve ou d’occasion."
+    },
+    "projects": {
+      "title": "Chantiers de notre région",
+      "description": "Un quai, une carrière, un réseau, une plateforme, un immeuble : ce que nos machines y ont fait, combien de temps et avec quel matériel."
+    },
+    "quote": {
+      "title": "Demander un devis",
+      "description": "Quatre étapes courtes : les machines, le chantier, vos coordonnées, la vérification. Votre demande s’ouvre ensuite dans WhatsApp."
+    }
+  },
+  "kinds": {
+    "mini-pelle": "Mini-pelle",
+    "pelle": "Pelle sur chenilles",
+    "tractopelle": "Tractopelle",
+    "chargeuse": "Chargeuse sur pneus",
+    "bulldozer": "Bulldozer",
+    "telescopique": "Chariot télescopique",
+    "grue-mobile": "Grue mobile",
+    "grue-tour": "Grue à montage rapide",
+    "ciseaux": "Nacelle à ciseaux",
+    "nacelle": "Nacelle articulée",
+    "tandem": "Rouleau tandem",
+    "monobille": "Compacteur monobille",
+    "dumper": "Dumper de chantier",
+    "tombereau": "Tombereau articulé",
+    "groupe": "Groupe électrogène",
+    "eclairage": "Mât d’éclairage"
+  },
+  "measures": {
+    "weight": {
+      "label": "Poids en service",
+      "unit": "t"
+    },
+    "power": {
+      "label": "Puissance",
+      "unit": "kW"
+    },
+    "digDepth": {
+      "label": "Profondeur de fouille",
+      "unit": "m"
+    },
+    "digReach": {
+      "label": "Portée au sol",
+      "unit": "m"
+    },
+    "bucket": {
+      "label": "Volume du godet ou de la lame",
+      "unit": "m³"
+    },
+    "breakout": {
+      "label": "Force d’arrachement",
+      "unit": "kN"
+    },
+    "blade": {
+      "label": "Largeur de lame",
+      "unit": "m"
+    },
+    "load": {
+      "label": "Charge maximale",
+      "unit": "t"
+    },
+    "liftHeight": {
+      "label": "Hauteur de levage",
+      "unit": "m"
+    },
+    "forwardReach": {
+      "label": "Portée avant",
+      "unit": "m"
+    },
+    "boom": {
+      "label": "Longueur de flèche",
+      "unit": "m"
+    },
+    "workHeight": {
+      "label": "Hauteur de travail",
+      "unit": "m"
+    },
+    "platformLoad": {
+      "label": "Charge dans le panier",
+      "unit": "kg"
+    },
+    "sideReach": {
+      "label": "Déport",
+      "unit": "m"
+    },
+    "drum": {
+      "label": "Largeur de bille",
+      "unit": "m"
+    },
+    "payload": {
+      "label": "Charge utile",
+      "unit": "t"
+    },
+    "skip": {
+      "label": "Volume de benne",
+      "unit": "m³"
+    },
+    "kva": {
+      "label": "Puissance électrique",
+      "unit": "kVA"
+    },
+    "tank": {
+      "label": "Réservoir",
+      "unit": "L"
+    },
+    "autonomy": {
+      "label": "Autonomie",
+      "unit": "h"
+    },
+    "noise": {
+      "label": "Bruit à 7 m",
+      "unit": "dB(A)"
+    },
+    "lamps": {
+      "label": "Projecteurs",
+      "unit": ""
+    },
+    "width": {
+      "label": "Largeur",
+      "unit": "m"
+    },
+    "length": {
+      "label": "Longueur",
+      "unit": "m"
+    },
+    "height": {
+      "label": "Hauteur",
+      "unit": "m"
+    },
+    "heightUp": {
+      "label": "Hauteur déployée",
+      "unit": "m"
+    }
+  },
+  "line": {
+    "label": "Machines dessinées à l’échelle, à côté d’une personne de 1,75 m",
+    "person": "1,75 m",
+    "metre": "m",
+    "pick": "Que faut-il faire ?",
+    "all": "Tout",
+    "see": "Voir ces machines",
+    "seeAll": "Voir tout le matériel"
+  },
+  "home": {
+    "title": "L’engin à la taille du chantier.",
+    "lead": "{count} à louer ou à acheter, prêtes à partir de Tanger.",
+    "jobs": "Vous connaissez le travail, pas la machine",
+    "jobsText": "Les équipes que nous envoyons le plus souvent ensemble.",
+    "rent": "Louer",
+    "rentText": "À la journée ou au mois, avec ou sans conducteur. L’entretien et les pannes sont pour nous.",
+    "rentLink": "Voir ce qui se loue",
+    "buy": "Acheter",
+    "buyText": "Neuf, ou sorti de notre propre parc avec son carnet d’entretien. Vous l’essayez avant de signer.",
+    "buyLink": "Voir ce qui se vend",
+    "project": "Voir nos chantiers"
+  },
+  "fleet": {
+    "title": "Le parc",
+    "filters": "Filtrer le matériel",
+    "family": "Travail",
+    "mode": "Louer ou acheter",
+    "any": "Les deux",
+    "rent": "Louer",
+    "buy": "Acheter",
+    "capacity": "Capacité",
+    "capacityFirst": "Choisissez d’abord un travail : la capacité se compte en tonnes, en mètres ou en kVA selon la machine.",
+    "below": "Moins de {b}",
+    "between": "{a} à {b}",
+    "above": "{a} et plus",
+    "count": {
+      "zero": "Aucune machine",
+      "one": "{n} machine",
+      "two": "{n} machines",
+      "few": "{n} machines",
+      "many": "{n} machines",
+      "other": "{n} machines"
+    },
+    "none": "Aucune machine ne correspond.",
+    "noneText": "Nous en trouvons souvent une chez un confrère. Décrivez-nous le travail.",
+    "reset": "Effacer les filtres",
+    "ask": "Nous écrire"
+  },
+  "card": {
+    "day": "/ jour",
+    "month": "/ mois",
+    "sale": "À vendre",
+    "rent": "Location",
+    "new": "neuve",
+    "used": "{year}, {hours} h",
+    "onRequest": "Sur devis",
+    "rentOnly": "Location uniquement",
+    "noTax": "Prix hors taxes, transport en plus.",
+    "add": "Ajouter au devis",
+    "added": "Dans le devis",
+    "addName": "Ajouter au devis : {name}",
+    "removeName": "Retirer du devis : {name}",
+    "compare": "Comparer",
+    "compareName": "Comparer : {name}"
+  },
+  "tray": {
+    "label": "Comparaison",
+    "count": {
+      "zero": "",
+      "one": "{n} machine choisie",
+      "two": "{n} machines choisies",
+      "few": "{n} machines choisies",
+      "many": "{n} machines choisies",
+      "other": "{n} machines choisies"
+    },
+    "more": "Ajoutez-en une autre pour comparer",
+    "full": "Trois au maximum. Retirez-en une d’abord.",
+    "go": "Comparer",
+    "clear": "Vider"
+  },
+  "compare": {
+    "title": "Côte à côte",
+    "empty": "Rien à comparer pour l’instant.",
+    "emptyText": "Cochez « Comparer » sur deux ou trois machines du parc.",
+    "one": "Ajoutez une deuxième machine pour voir les écarts.",
+    "table": "Caractéristiques comparées",
+    "remove": "Retirer",
+    "removeName": "Retirer de la comparaison : {name}",
+    "add": "Ajouter une machine",
+    "differences": "Seulement les différences",
+    "feature": "Caractéristique",
+    "day": "Location, par jour",
+    "month": "Location, par mois",
+    "sale": "Prix de vente",
+    "noScript": "Activez JavaScript pour comparer, ou écrivez-nous les modèles qui vous intéressent."
+  },
+  "machine": {
+    "specs": "Fiche technique",
+    "feature": "Caractéristique",
+    "value": "Valeur",
+    "drawnUp": "Dessin en position déployée.",
+    "rent": "La louer",
+    "buy": "L’acheter",
+    "addRent": "Ajouter en location",
+    "addBuy": "Ajouter à l’achat",
+    "inQuote": "Dans le devis",
+    "notRent": "Cette machine n’est pas proposée en location.",
+    "notBuy": "Cette machine n’est pas à vendre.",
+    "operator": {
+      "always": "Toujours avec conducteur, compris dans le prix.",
+      "option": "Avec ou sans conducteur.",
+      "none": "Mise en route comprise, sans conducteur."
+    },
+    "new": "Machine neuve",
+    "used": "Occasion de {year}, {hours} heures",
+    "size": "Même travail, autre taille",
+    "smaller": "Plus petit",
+    "larger": "Plus grand",
+    "question": "Poser une question",
+    "message": "Bonjour {company}, j’ai une question sur cette machine : {name}",
+    "description": "{name} à louer ou à acheter à Tanger : {capacity}. {text}"
+  },
+  "terms": {
+    "title": "Louer ou acheter",
+    "rent": "En location",
+    "buy": "À l’achat",
+    "rows": [
+      {
+        "name": "Engagement",
+        "rent": "Un jour minimum. Le tarif au mois s’applique dès le vingtième jour.",
+        "buy": "Acompte de 30 % à la commande, solde à la livraison."
+      },
+      {
+        "name": "Conducteur",
+        "rent": "En option sur la plupart des engins, obligatoire sur les grues mobiles et les machines de plus de 20 tonnes.",
+        "buy": "Une demi-journée de prise en main avec votre conducteur."
+      },
+      {
+        "name": "Entretien",
+        "rent": "À notre charge. Vous faites le plein et le graissage du matin.",
+        "buy": "Première révision offerte, puis contrat au choix."
+      },
+      {
+        "name": "Panne",
+        "rent": "Un mécanicien sur place dans la journée, ou une machine de remplacement.",
+        "buy": "Neuf : garantie 12 mois. Occasion : garantie 3 mois sur le moteur et l’hydraulique."
+      },
+      {
+        "name": "Caution et papiers",
+        "rent": "Chèque de caution, registre de commerce ou carte nationale, attestation d’assurance du chantier.",
+        "buy": "Facture, certificat de conformité et carnet d’entretien."
+      }
+    ],
+    "transport": "Le transport",
+    "transportText": "Nos porte-engins partent du dépôt à six heures. Nous vérifions l’accès avec vous la veille : largeur, pente, câbles.",
+    "zones": [
+      {
+        "place": "Tanger et Gzenaya",
+        "text": "Le jour même"
+      },
+      {
+        "place": "Tétouan, Ksar Sghir, Assilah",
+        "text": "Le lendemain"
+      },
+      {
+        "place": "Larache, Chefchaouen, Al Hoceima",
+        "text": "Sous 48 heures"
+      },
+      {
+        "place": "Reste du Maroc",
+        "text": "Sur devis"
+      }
+    ],
+    "depot": "Le dépôt",
+    "depotText": "Venez voir la machine avant de décider. Prévenez-nous une heure avant : nous la sortons."
+  },
+  "projects": {
+    "title": "Ce qu’elles ont fait",
+    "lead": "Cinq chantiers entre Larache et Tétouan.",
+    "duration": "Durée",
+    "machines": "Machines",
+    "ask": "Un chantier semblable ?"
+  },
+  "quote": {
+    "title": "Votre devis",
+    "steps": {
+      "machines": "Machines",
+      "site": "Chantier",
+      "you": "Vous",
+      "check": "Vérifier"
+    },
+    "stepOf": "Étape {n} sur 4 : {name}",
+    "empty": "Aucune machine choisie. Décrivez le travail, nous proposerons le matériel.",
+    "browse": "Parcourir le parc",
+    "rent": "Louer",
+    "buy": "Acheter",
+    "mode": "Louer ou acheter : {name}",
+    "quantity": "Quantité : {name}",
+    "less": "Une de moins : {name}",
+    "more": "Une de plus : {name}",
+    "removeOne": "Retirer {name}",
+    "need": "Le travail à faire",
+    "needOptional": "Précisions sur le travail (facultatif)",
+    "needHint": "Par exemple : tranchée de 80 m, 1,20 m de profondeur, sol rocheux.",
+    "needMissing": "Choisissez une machine ou décrivez le travail.",
+    "city": "Ville ou commune du chantier",
+    "cityMissing": "Indiquez la ville du chantier.",
+    "start": "Date de début",
+    "startMissing": "Choisissez une date de début.",
+    "startPast": "Choisissez une date à partir d’aujourd’hui.",
+    "duration": "Durée de location",
+    "durationMissing": "Indiquez une durée, de 1 à 99.",
+    "unit": "Unité de durée",
+    "units": {
+      "day": "Jours",
+      "week": "Semaines",
+      "month": "Mois"
+    },
+    "durations": {
+      "day": {
+        "one": "{n} jour",
+        "two": "{n} jours",
+        "few": "{n} jours",
+        "many": "{n} jours",
+        "other": "{n} jours"
+      },
+      "week": {
+        "one": "{n} semaine",
+        "two": "{n} semaines",
+        "few": "{n} semaines",
+        "many": "{n} semaines",
+        "other": "{n} semaines"
+      },
+      "month": {
+        "one": "{n} mois",
+        "two": "{n} mois",
+        "few": "{n} mois",
+        "many": "{n} mois",
+        "other": "{n} mois"
+      }
+    },
+    "operator": "Conducteur",
+    "operators": {
+      "with": "Avec conducteur",
+      "without": "Sans conducteur",
+      "advise": "À voir ensemble"
+    },
+    "operatorAlways": "Certaines machines choisies partent toujours avec leur conducteur.",
+    "transport": "Transport",
+    "transports": {
+      "deliver": "Livrer sur le chantier",
+      "collect": "Je viens au dépôt"
+    },
+    "name": "Votre nom",
+    "nameMissing": "Indiquez votre nom.",
+    "company": "Entreprise (facultatif)",
+    "phone": "Téléphone (facultatif)",
+    "phoneHint": "Utile si le chantier est géré par quelqu’un d’autre.",
+    "phoneWrong": "Ce numéro semble incomplet.",
+    "next": "Continuer",
+    "back": "Retour",
+    "edit": "Modifier",
+    "editName": "Modifier : {name}",
+    "checkText": "Relisez, puis ouvrez la demande dans WhatsApp.",
+    "send": "Ouvrir dans WhatsApp",
+    "after": "Il reste à appuyer sur Envoyer",
+    "afterText": "WhatsApp s’est ouvert avec votre demande. Envoyez-la depuis WhatsApp pour que nous la recevions.",
+    "nothing": "Rien ne s’est ouvert ?",
+    "openWhatsapp": "Ouvrir WhatsApp",
+    "openEmail": "Ouvrir l’e-mail",
+    "copy": "Copier le texte",
+    "copied": "Texte copié",
+    "copyFailed": "La copie a échoué. Sélectionnez le texte ci-dessus.",
+    "noScript": "Ce formulaire a besoin de JavaScript. Vous pouvez aussi nous écrire directement :",
+    "subject": "Demande de devis, {name}",
+    "message": {
+      "hello": "Bonjour {company}, je voudrais un devis.",
+      "rent": "À louer :",
+      "buy": "À acheter :",
+      "line": "{n} × {name} ({capacity})",
+      "need": "Travail : {x}",
+      "city": "Chantier : {x}",
+      "start": "Début : {x}",
+      "duration": "Durée : {x}",
+      "operator": "Conducteur : {x}",
+      "transport": "Transport : {x}",
+      "name": "Nom : {x}",
+      "company": "Entreprise : {x}",
+      "phone": "Téléphone : {x}"
+    }
+  },
+  "contact": {
+    "hours": "Horaires",
+    "reach": "Nous joindre",
+    "address": "Dépôt",
+    "closed": "Fermé",
+    "hello": "Bonjour {company}, je cherche une machine.",
+    "whatsapp": "Écrire sur WhatsApp",
+    "phone": "Téléphone",
+    "phonePlaceholder": "numéro à compléter",
+    "directions": "Itinéraire",
+    "showMap": "Afficher la carte",
+    "mapNote": "La carte vient d’OpenStreetMap et ne se charge que si vous la demandez.",
+    "mapTitle": "Carte du dépôt"
+  },
+  "footer": {
+    "by": "Site réalisé par"
+  },
+  "notFound": {
+    "title": "Cette page n’est pas au dépôt.",
+    "text": "L’adresse a changé ou la machine a été vendue.",
+    "link": "Voir le matériel"
+  }
+}
