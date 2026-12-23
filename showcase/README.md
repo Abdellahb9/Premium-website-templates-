@@ -36,6 +36,8 @@ All in `src/config/site.ts`. The build prints what is still missing.
 
 `node tools/collection.mjs --url https://demos.my-agency.com` prepares the folder `collection/`: the showcase at the root and each demo in its own folder. Upload it as it is to any static host (set its "not found" page to `404.html`). The demos stay hidden from search engines.
 
+**On Vercel** this is already set up: `vercel.json` at the root of the collection installs and builds everything, and finds the address by itself. Every push to `main` publishes again. After a domain change, redeploy once so the pages carry the new address. `node tools/live.mjs https://your-address` checks the published site.
+
 If the demos have their own domains instead, put the full addresses in `demos` in the config.
 
 ## Change what is shown

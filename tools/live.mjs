@@ -1,0 +1,15 @@
+// Usage: node live.mjs https://my-address.vercel.app   Checks the published collection: every page answers, stays hidden from search engines, and the main pages work in a real browser.
+import { chromium } from 'playwright'; import fs from 'node:fs/promises'; import path from 'node:path';
+const url = process.argv[2].replace(/\/$/, ''), root = path.resolve('../collection'), local = JSON.parse(JSON.stringify((await fs.readdir(root, { recursive: true })).filter((f) => f.endsWith('index.html')).map((f) => '/' + f.replaceAll('\\', '/').replace(/index\.html$/, ''))));
+let failed = 0; const ok = (c, m, x = '') => { if (!c) { failed++; console.log('FAIL', m, x); } };
+const pool = async (items, n, fn) => { const q = [...items]; await Promise.all(Array.from({ length: n }, async () => { for (let i; (i = q.shift()) !== undefined; ) await fn(i); })); };
+await pool(local, 10, async (p) => { const r = await fetch(url + p, { redirect: 'manual' }), t = await r.text(); ok(r.status === 200, 'page', `${r.status} ${p}`); ok(/name="robots" content="noindex/.test(t), 'noindex', p); ok(t.includes(`rel="canonical" href="${url}${p}"`), 'canonical', p + ' ' + t.match(/rel="canonical" href="([^"]*)"/)?.[1]); });
+console.log('pages:', local.length); ok((await fetch(url + '/nope/')).status === 404, '404');
+const b = await chromium.launch({ channel: 'chrome' }), main = ['', 'restaurant/', 'clinic/', 'bookshop/', 'auto-parts/', 'construction-equipment/'].flatMap((s) => [`/${s}`, `/${s}ar/`]).concat(['/restaurant/carte/', '/clinic/rendez-vous/', '/bookshop/livres/', '/auto-parts/catalogue/', '/construction-equipment/materiel/', '/construction-equipment/devis/']);
+await pool(main, 3, async (p) => {
+  const page = await b.newPage({ viewport: { width: 390, height: 844 } }); page.on('console', (m) => ok(m.type() !== 'error', 'console ' + p, m.text())); page.on('pageerror', (e) => ok(false, 'script ' + p, e.message)); page.on('response', (r) => ok(r.status() < 400, 'file ' + p, `${r.status()} ${r.url()}`));
+  await page.goto(url + p, { waitUntil: 'load' }); await page.waitForTimeout(400); ok(await page.locator('h1').count() === 1, 'h1 ' + p); ok((await page.evaluate(() => document.documentElement.dir)) === (p.endsWith('/ar/') ? 'rtl' : 'ltr'), 'direction ' + p); ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'width ' + p); await page.close();
+});
+const page = await b.newPage(); await page.goto(url); for (const id of ['restaurant', 'clinic', 'bookshop', 'auto-parts', 'construction-equipment']) { const [demo] = await Promise.all([page.context().waitForEvent('page'), page.locator(`section#${id} a.btn`).click()]); await demo.waitForLoadState(); ok(demo.url() === `${url}/${id}/` && await demo.locator('h1').count() === 1, 'demo opens', demo.url()); await demo.close(); }
+await fs.mkdir('output', { recursive: true }); await page.setViewportSize({ width: 1440, height: 900 }); await page.goto(url, { waitUntil: 'networkidle' }); await page.screenshot({ path: 'output/live.png' });
+await b.close(); console.log('browser pages:', main.length, failed ? `${failed} FAILED` : 'ALL PASSED'); process.exit(failed ? 1 : 0);

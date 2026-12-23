@@ -75,6 +75,10 @@ Site-specific tests are in `tools/flows/<site>.mjs`.
 - Installs and builds alone in another folder. Filling in the agency details through the config only was tried on a copy.
 - Not tested: real phones, Safari, Firefox, a screen reader, sending a WhatsApp message. Arabic needs a native proofread.
 
+## Online (2026-12-23)
+- Vercel project `premium-website-templates`, built from GitHub (`Abdellahb9/Premium-website-templates-`, branch `main`) with the root `vercel.json`: showcase at `/`, demos in their folders. All pages are still `noindex`.
+- Check it with `node tools/live.mjs <address>` (needs a local `collection/` to know the list of pages).
+
 ## Remaining
 - Real agency details in `showcase/src/config/site.ts`, and the agency's WhatsApp number in each demo.
-- Put `collection/` online.
+- Check that the Vercel plan allows commercial use (the account is on Hobby), or move `collection/` to another static host.

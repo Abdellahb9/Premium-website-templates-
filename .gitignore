@@ -5,3 +5,5 @@ dist/
 *.log
 tools/output/
 collection/
+.vercel
+.env*
